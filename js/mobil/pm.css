@@ -1,0 +1,108 @@
+/* Paraguay 1864 för telefonen – stilen (js/mobil/pm.css).
+   Allt som ändrar originalets utseende börjar med html.pm, så att det vinner över stilarna som momenten lägger in själva. */
+:root { --natt: #0f0c08; --bok: #1d160c; --guld: #f0d48a; --papper: #f4ead0; --damm: #cbbb95; --gron: #4a7a38; --gron2: #2f5524; --rod: #8c2f22; --kant: #8a7444; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--natt); color: var(--papper); font-family: Georgia, "Times New Roman", serif; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+button { font-family: inherit; }
+
+/* ── startsidan ── */
+#pm { min-height: 100%; padding: 0 0 max(28px, env(safe-area-inset-bottom)); }
+.pm-hjalte { position: relative; min-height: 38vh; padding: max(20px, env(safe-area-inset-top)) 18px 14px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(rgba(15,12,8,.1) 0%, rgba(15,12,8,.25) 45%, var(--natt) 100%), url(../../bild/framsida.jpg) 50% 30% / cover; }
+.pm-hjalte h1 { margin: 0; font-size: clamp(34px, 11vw, 56px); line-height: 1; color: #ffe9b0; font-weight: normal; letter-spacing: -.01em; text-shadow: 0 2px 14px #000; }
+.pm-hjalte p { margin: 8px 0 0; font-size: 19px; line-height: 1.4; max-width: 34ch; text-shadow: 0 1px 8px #000; }
+.pm-inne { max-width: 620px; margin: 0 auto; padding: 0 16px; }
+.pm-inne h2 { font-size: 22px; font-weight: normal; color: var(--guld); margin: 20px 0 10px; }
+.pm-resor { display: grid; gap: 10px; }
+.pm-knapp { display: block; width: 100%; text-align: left; border: 1px solid var(--kant); border-radius: 12px; background: #3a2c17; color: var(--papper); font-size: 20px; padding: 14px 16px; min-height: 60px; line-height: 1.25; cursor: pointer; }
+.pm-knapp small { display: block; font-size: 16px; color: #dfcfa6; margin-top: 3px; line-height: 1.35; }
+.pm-knapp.gron { background: var(--gron); border-color: #9cc97f; } .pm-knapp.gron small { color: #e6f3d6; }
+.pm-knapp.mitt { text-align: center; }
+.pm-knapp:active { filter: brightness(1.2); } .pm-knapp:focus-visible, .pm-rad:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+.pm-rad { display: grid; grid-template-columns: 112px 1fr; gap: 12px; width: 100%; text-align: left; align-items: center; background: none; border: 0; border-top: 1px solid #3b2f1b; color: var(--papper); padding: 12px 0; cursor: pointer; }
+.pm-rad img { width: 112px; height: 78px; object-fit: cover; border-radius: 8px; display: block; background: #2a2012; }
+.pm-rad b { display: block; font-size: 19px; font-weight: normal; color: #ffe9b0; line-height: 1.2; } .pm-rad span { display: block; font-size: 16px; line-height: 1.35; margin-top: 3px; color: #e2d6b6; }
+.pm-rad em { font-style: normal; font-size: 15px; color: #b9c99a; }
+.pm-rad .pm-18 { color: #f0a08a; }
+.pm-lank { background: none; border: 0; color: #d9c48f; font-size: 17px; text-decoration: underline; text-underline-offset: 3px; padding: 14px 6px; min-height: 48px; cursor: pointer; }
+.pm-fot { font-size: 16px; line-height: 1.45; color: var(--damm); margin: 22px 0 0; }
+
+/* ── mellankortet: nästa stopp ── */
+#pm-mellan { position: fixed; inset: 0; z-index: 99955; background: var(--natt); overflow-y: auto; display: flex; flex-direction: column; }
+#pm-mellan .pm-bild { flex: 1 1 120px; min-height: 120px; max-height: 46vh; background: #2a2012 50% 50% / cover; position: relative; }
+#pm-mellan .pm-bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--natt)); }
+#pm-mellan .pm-ner { max-width: 620px; width: 100%; margin: 0 auto; padding: 4px 16px max(18px, env(safe-area-inset-bottom)); }
+#pm-mellan h2 { margin: 2px 0 6px; font-size: 30px; line-height: 1.1; font-weight: normal; color: #ffe9b0; } #pm-mellan p { font-size: 19px; line-height: 1.42; margin: 0 0 14px; }
+.pm-stopp { font-size: 16px; color: #b9c99a; margin: 0; }
+.pm-tva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .pm-tva .pm-knapp { font-size: 17px; text-align: center; padding: 12px 8px; min-height: 54px; }
+#pm-mellan .pm-gor { margin: 0 0 16px; } #pm-mellan.berattar .pm-gor, #pm-mellan.berattar .pm-tva, #pm-mellan.berattar .pm-stopp { display: none; } #pm-mellan.berattar .pm-ett { font-size: 21px; line-height: 1.4; min-height: 8.4em; }
+.pm-tva.tre { grid-template-columns: 1fr 1fr 1fr; } .pm-tva.tre .pm-knapp { font-size: 16px; padding: 10px 4px; }
+.pm-prickar { display: flex; gap: 7px; margin: 0 0 8px; } .pm-prickar i { width: 100%; max-width: 44px; height: 5px; border-radius: 3px; background: #46381f; } .pm-prickar i.klar { background: #8fbf73; } .pm-prickar i.nu { background: var(--guld); }
+#pm-vrid { position: fixed; inset: 0; z-index: 99999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(12,9,5,.96); text-align: center; padding: 24px; font-size: 22px; line-height: 1.35; }
+#pm-vrid .tel { width: 54px; height: 92px; border: 4px solid var(--guld); border-radius: 12px; animation: pmvrid 1.8s infinite ease-in-out; } @keyframes pmvrid { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) { body.pm-ligg #pm-vrid.syns { display: flex; } }
+
+/* ── momentens skal ── */
+html.pm .mo-topp { padding-top: max(4px, env(safe-area-inset-top)); font-size: 16px; }
+html.pm .mo-topp b { display: none; } html.pm .mo-topp span { font-size: 17px; color: #f4ead0; text-shadow: 0 1px 4px #000; white-space: normal; line-height: 1.2; }
+html.pm .mo-topp button { width: 48px; height: 48px; font-size: 20px; }
+html.pm .mo-vrid { display: none !important; }
+html.pm .mo-lager { padding: 10px; } html.pm .mo-kort { padding: 16px 16px 14px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+html.pm .mo-kort > .pm-rull { overflow-y: auto; min-height: 0; flex: 1 1 auto; } html.pm .mo-kort .mo-rad { flex: none; margin-top: 12px; }
+html.pm .mo-kort h2 { font-size: 27px; line-height: 1.12; margin-bottom: 6px; } html.pm .mo-kort p { font-size: 19px; line-height: 1.42; margin: 8px 0; } html.pm .mo-kort li { font-size: 18px; }
+html.pm .mo-b { font-size: 19px; min-height: 54px; border-radius: 11px; padding: 12px 16px; } html.pm .mo-b.liten { font-size: 17px; min-height: 50px; padding: 10px 14px; }
+html.pm .mo-kort .mo-rad .mo-b.gron:first-child { flex: 1 1 100%; font-size: 21px; min-height: 60px; }
+html.pm .mo-toast { font-size: 19px; line-height: 1.35; top: max(60px, calc(env(safe-area-inset-top) + 56px)); width: 92%; padding: 10px 14px; background: rgba(12,9,5,.93); }
+html.pm .mo-val small, html.pm .mo-liten { font-size: 16px; }
+html.pm .mo-bladinne { font-size: 19px; line-height: 1.42; padding-left: 16px; padding-right: 16px; } html.pm .mo-bladinne p { font-size: 19px; }
+.pm-gor { list-style: none; margin: 12px 0 2px; padding: 0; display: grid; gap: 10px; } .pm-gor li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; font-size: 18px !important; line-height: 1.32; margin: 0 !important; color: #f4ead0; }
+.pm-gor svg { width: 46px; height: 46px; display: block; }
+.pm-mer { margin: 10px 0 0; } .pm-mer summary { font-size: 17px; color: #d9c48f; min-height: 44px; display: flex; align-items: center; cursor: pointer; } .pm-mer summary::before { content: "+"; font-size: 22px; width: 22px; } .pm-mer[open] summary::before { content: "–"; } .pm-mer p { font-size: 17px !important; color: #e2d6b6; }
+
+/* ── berättelserna: en replik i taget, stor undertext, valen alltid framme ── */
+html.pm .mo-under { padding: 0; }
+html.pm .sg-ruta { max-width: 680px; max-height: 70vh; max-height: 70dvh; border-radius: 16px 16px 0 0; border-width: 1px 0 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; overflow: hidden; background: rgba(12,9,5,.94); }
+html.pm .sg-text { overflow-y: auto; flex: 0 0 auto; max-height: 44vh; } html.pm .sg-text p { font-size: 21px; line-height: 1.38; margin: 0 0 8px; color: #fbf3dc; } html.pm .sg-text p.sg-rost { color: #ffe3a3; }
+html.pm .sg-rad { font-size: 16px; margin-bottom: 4px; }
+html.pm .sg-val { flex: 0 1 auto; min-height: 96px; overflow-y: auto; gap: 8px; margin-top: 8px; padding: 2px; } html.pm .sg-val .mo-b { font-size: 19px; line-height: 1.25; min-height: 56px; flex: none; } html.pm .sg-val .mo-b small { font-size: 16px; line-height: 1.3; }
+html.pm .sg-val .mo-b.sg-fram { align-self: stretch; min-height: 54px; background: rgba(107,83,48,.45); }
+@media (max-height: 460px) {
+  html.pm .mo-under { padding: 0; display: flex; justify-content: flex-end; } html.pm .sg-ruta { width: 54%; max-width: none; margin: 0; max-height: 100vh; max-height: 100dvh; border-radius: 16px 0 0 0; border-width: 1px 0 0 1px; padding-right: max(14px, env(safe-area-inset-right)); }
+  html.pm .sg-text p { font-size: 19px; } .pm-hjalte { min-height: 60vh; }
+}
+/* prologen */
+html.pm #kt-text p { font-size: clamp(20px, 5.8vw, 26px); line-height: 1.38; } html.pm .kt-knapp { font-size: 17px; min-height: 48px; min-width: 48px; } html.pm #kt-tips { font-size: 16px; }
+/* Åskstenens samtal och rop */
+html.pm #av-rot #av-prat p { font-size: 21px; line-height: 1.35; } html.pm #av-rot #av-prat b { font-size: 17px; } html.pm #av-rot #av-prat small { font-size: 16px; } html.pm #av-rot #av-prat img { width: 76px; height: 96px; } html.pm #av-rot #av-prat .hoppa { font-size: 16px; min-height: 48px; }
+html.pm #av-rot.pek #av-replik { font-size: 18px; line-height: 1.3; width: min(520px, 60vw); } html.pm #av-mal { font-size: 18px; } html.pm #av-kort > div { font-size: 18px; } html.pm #av-rot #av-knappar button { font-size: 15px !important; }
+
+/* samtalen */
+html.pm .mo-prat .pr-rad, html.pm .mo-prat .pr-rad span { font-size: 19px; line-height: 1.4; } html.pm .mo-prat .pr-rad small { font-size: 14px; } html.pm .mo-prat .pr-ber { font-size: 18px; }
+/* bara det senaste sagda syns: din replik och svaret */
+html.pm .mo-prat .pr-logg .pr-rad:not(:nth-last-child(-n+2)) { display: none; }
+html.pm .mo-prat .pr-scen canvas { height: 21vh; min-height: 120px; } html.pm .mo-prat .pr-rad { margin: 8px 0; } html.pm .mo-prat .pr-han img { width: 40px; height: 40px; } html.pm .mo-prat .pr-han { margin-right: 0; } html.pm .mo-prat .pr-in { margin-top: 6px; padding-top: 4px; }
+html.pm .mo-prat .mo-val { font-size: 19px; line-height: 1.3; min-height: 58px; }
+html.pm .mo-bladtopp b { font-size: 18px; }
+
+/* delad skärm: bild för sig, text för sig */
+html.pm #mo.pm-delad canvas.mo-duk { inset: auto; left: 0; top: 0; } html.pm #mo.pm-delad { background: #0c0905; }
+html.pm #mo.pm-delad .mo-under { top: var(--ph); bottom: 0; display: flex; } html.pm #mo.pm-delad .sg-ruta { width: 100%; max-width: none; max-height: none; margin: 0; border-radius: 0; background: #0c0905; }
+html.pm #mo.pm-delad .sg-text { flex: 0 1 auto; max-height: none; min-height: 2.8em; } html.pm #mo.pm-delad .sg-val { margin-top: auto; padding-top: 8px; flex: 0 1 auto; min-height: 120px; justify-content: flex-start; }
+html.pm #mo.pm-delad .sg-val:has(> :only-child) { min-height: 0; flex: none; }
+@media (orientation: landscape) { html.pm #mo.pm-delad .mo-under { top: 0; left: var(--pb); padding-top: 52px; } }
+
+.pm-parad { display: grid !important; grid-template-rows: repeat(3, 1fr); gap: 8px; margin: 0 !important; flex: 1 1 auto; min-height: 0; } .pm-parad .mo-b { width: 100%; font-size: 21px !important; min-height: 60px; }
+
+/* floden: hela skärmen svänger, en stor knapp */
+html.pm #av-tips { display: none !important; }
+html.pm #av-rot #av-spak { width: 100%; top: 64px; } html.pm #av-rot #av-titta { display: none; } html.pm #av-rot #av-spak i { opacity: 0; } html.pm #av-rot #av-spak i:has(+ *), html.pm #av-rot #av-spak:active i { opacity: 1; }
+html.pm #av-rot #av-knappar button { font-size: 19px !important; line-height: 1.15; background: rgba(28,60,84,.82) !important; border-width: 3px !important; } html.pm #av-rot #av-knappar button.bett { background: #b3261a !important; border-color: #ffd76a !important; font-size: 27px !important; animation: pmbett .35s infinite alternate; }
+@keyframes pmbett { to { transform: scale(1.09); } }
+html.pm #av-rot #av-matare { width: 170px; } html.pm .av-m span { font-size: 15px; } html.pm #av-stor { font-size: 27px; top: 26%; } html.pm #av-paus { width: 48px; height: 48px; }
+html.pm #av-rot.pek #av-replik { left: 8px; right: 8px; width: auto; transform: none; bottom: 172px; font-size: 20px; } html.pm #av-rot #av-replik img { width: 54px; height: 64px; }
+
+.sg-vem { font: 600 16px/1.2 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--guld); margin: 0 0 4px; }
+.pm-nu { box-shadow: 0 0 0 3px #ffd76a, 0 0 22px rgba(255,215,106,.55) !important; filter: brightness(1.18); }
+html.pm #pm-rad { font-size: 20px; font-style: normal; color: #fbf3dc; min-height: 2.6em; line-height: 1.3; }
+/* undertexterna: rak och tydlig stil som går att läsa i en bil som skumpar */
+html.pm .sg-text p, html.pm #pm-mellan.berattar .pm-ett, html.pm #av-rot #av-prat p, html.pm #av-rot #av-replik span, html.pm .mo-toast { font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-style: normal !important; font-weight: 500; letter-spacing: .002em; }
+html.pm .sg-text p { font-size: 20px; line-height: 1.36; }
