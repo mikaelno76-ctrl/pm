@@ -11,7 +11,7 @@ window.EliteMelee = window.EliteMelee || {};
     'use strict';
     const EM = window.EliteMelee;
     const URL_RP = 'https://relationspiloten.pages.dev/';
-    const arkad = () => document.body.classList.contains('arkad');
+    const arkad = () => !!document.body && document.body.classList.contains('arkad');
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 

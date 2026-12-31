@@ -6,7 +6,7 @@ try { L.pa = localStorage.getItem('falttag_askstenen_ljud') !== 'av'; } catch (e
 function ctx() {
   if (AV.TEST && !AV._ljudTest) return null;
   if (!ac) {
-    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+    try { ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'balanced' }); } catch (e) { return null; }
     var n = ac.sampleRate, i, b = ac.createBuffer(1, n * 2, n), d = b.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; brus = b;
     b = ac.createBuffer(1, n * 4, n); d = b.getChannelData(0); var l = 0; for (i = 0; i < d.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; } for (i = 0; i < n * 0.2; i++) { var k = i / (n * 0.2); d[i] = d[i] * k + d[d.length - Math.floor(n * 0.2) + i] * (1 - k); } brun = b;
     var ko = ac.createDynamicsCompressor(); ko.threshold.value = -16; ko.ratio.value = 5; ko.connect(ac.destination);
@@ -14,6 +14,7 @@ function ctx() {
     torr = ac.createGain(); torr.connect(ut);
     var eko = ac.createConvolver(), ir = ac.createBuffer(2, n * 2.4, n); for (var c = 0; c < 2; c++) { d = ir.getChannelData(c); for (i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); }
     eko.buffer = ir; vat = ac.createGain(); vat.gain.value = 0.1; torr.connect(vat); vat.connect(eko); eko.connect(ut);
+    window.LJUD.varm(ac, ['skott', 'plask0', 'plask1', 'kanon', 'kreve']);
   }
   if (ac.state === 'suspended') ac.resume().catch(function () {});
   return ac;
@@ -36,15 +37,17 @@ function sus(dur, f0, f1, Q, vol, t0, typ, pan, att) {
   s.connect(f); f.connect(g); panna(g, pan); s.start(t, Math.random()); s.stop(t + dur + 0.05);
 }
 L.ton = ton; L.sus = sus;
+// En smäll ur ljudverkstaden (js/ljudbas.js), genom samma rum och eko som resten
+function slag(namn, vol, takt, t0, pan, tak) { var a = ctx(); if (a && L.pa && vol > 0.002) window.LJUD.slag(a, window.LJUD.en(namn), Math.min(1.2, vol), { dit: torr, takt: takt * (0.96 + Math.random() * 0.08), t0: t0, pan: pan, tak: tak }); }
 function r(a, b) { return a + Math.random() * (b - a); }
 // v = styrka 0–1 (avstånd), p = sida −1..1
 L.blad = function () { sus(0.12, 2600, 1200, 0.8, 0.05); };
 L.klick = function () { ton(700, 500, 0.05, 'triangle', 0.07); };
 L.steg = function (v, typ) { v = v || 1; if (typ === 'sten') { sus(0.06, 900, 400, 1, 0.12 * v); ton(140, 70, 0.06, 'sine', 0.12 * v); } else if (typ === 'lera') { sus(0.14, 380, 160, 1.4, 0.16 * v); sus(0.08, 1500, 500, 1, 0.04 * v, 0.05); } else { sus(0.1, 1400, 500, 0.7, 0.08 * v); sus(0.08, 260, 140, 1, 0.12 * v); } };
-L.revolver = function (v, p) { v = v || 1; sus(0.05, 5200, 2200, 0.5, 0.5 * v, 0, 'highpass', p, 0.001); sus(0.24, 1500, 260, 0.6, 0.55 * v, 0, 'bandpass', p, 0.001); ton(210, 48, 0.17, 'triangle', 0.5 * v, 0, p); sus(0.7, 500, 140, 0.4, 0.09 * v, 0.05, 'lowpass', p); };
-L.gevar = function (v, p) { v = v || 1; sus(0.05, 4200, 1500, 0.5, 0.6 * v, 0, 'highpass', p, 0.001); sus(0.4, 1100, 160, 0.5, 0.75 * v, 0, 'bandpass', p, 0.001); ton(150, 34, 0.32, 'triangle', 0.7 * v, 0, p); sus(1.3, 420, 90, 0.4, 0.16 * v, 0.06, 'lowpass', p); };
-L.hagel = function (v, p) { v = v || 1; sus(0.06, 3400, 900, 0.4, 0.7 * v, 0, 'highpass', p, 0.001); sus(0.55, 800, 110, 0.4, 0.95 * v, 0, 'bandpass', p, 0.001); ton(120, 28, 0.45, 'triangle', 0.85 * v, 0, p); };
-L.explosion = function (v, p) { v = v || 1; ton(90, 20, 1.5, 'sine', 0.9 * v, 0, p); sus(1.7, 700, 50, 0.35, 0.95 * v, 0, 'lowpass', p, 0.002); sus(0.3, 3000, 500, 0.5, 0.5 * v, 0, 'bandpass', p, 0.001); for (var i = 0; i < 12; i++) sus(0.06, r(1200, 3500), 700, 2, 0.12 * v, 0.35 + Math.random() * 1.5, 'bandpass', r(-1, 1)); };
+L.revolver = function (v, p) { v = v || 1; slag('skott', 0.5 * v, 1.22, 0, p); };
+L.gevar = function (v, p) { v = v || 1; slag('skott', 0.6 * v, 0.92, 0, p); };
+L.hagel = function (v, p) { v = v || 1; slag('skott', 0.58 * v, 0.72, 0, p); slag('kreve', 0.2 * v, 1.2, 0.01, p, 2600); };
+L.explosion = function (v, p) { v = v || 1; slag('kanon', 0.46 * v, 0.78, 0, p); slag('kreve', 0.24 * v, 0.8, 0.03, p); };
 L.hane = function () { ton(1500, 900, 0.03, 'square', 0.05); sus(0.03, 3200, 2000, 3, 0.1); ton(900, 600, 0.03, 'square', 0.04, 0.07); };
 L.ladda = function () { sus(0.05, 2400, 1800, 4, 0.12); sus(0.05, 1800, 1200, 4, 0.12, 0.28); ton(1200, 800, 0.03, 'square', 0.04, 0.55); };
 L.stot = function () { sus(0.22, 900, 1800, 2.5, 0.08); };
@@ -57,7 +60,7 @@ L.ont = function () { ton(190, 110, 0.2, 'sawtooth', 0.09); sus(0.16, 700, 350, 
 L.rop = function (v, p) { v = v || 1; var f = r(170, 260); ton(f * 1.3, f * 0.7, 0.28, 'sawtooth', 0.07 * v, 0, p); sus(0.25, f * 5, f * 3, 3, 0.09 * v, 0, 'bandpass', p); };
 L.dodskalle = function (v, p) { v = v || 1; ton(82, 58, 0.9, 'sawtooth', 0.09 * v, 0, p); ton(86, 55, 0.9, 'square', 0.045 * v, 0, p); sus(0.9, 420, 220, 4, 0.13 * v, 0, 'bandpass', p, 0.15); };
 L.ryt = function (v, p) { v = v || 1; ton(130, 62, 1.0, 'sawtooth', 0.2 * v, 0, p); ton(97, 45, 1.1, 'square', 0.09 * v, 0, p); sus(1.0, 500, 200, 1.4, 0.26 * v, 0, 'bandpass', p, 0.05); };
-L.plask = function (v, p) { v = v || 1; sus(0.38, 1700, 420, 0.7, 0.3 * v, 0, 'bandpass', p, 0.01); sus(0.6, 3400, 1300, 0.7, 0.1 * v, 0.06, 'bandpass', p, 0.05); };
+L.plask = function (v, p) { slag('plask', 0.34 * (v || 1), 1.05, 0, p); };
 L.simtag = function (v) { sus(0.42, 620, 1500, 0.8, 0.11 * v, 0, 'bandpass', r(-0.3, 0.3), 0.12); };
 L.bubblor = function () { for (var i = 0; i < 5; i++) ton(r(260, 520), r(700, 1250), 0.07, 'sine', 0.05, i * r(0.05, 0.09)); };
 L.kippa = function () { sus(0.5, 1100, 2400, 1.4, 0.24, 0, 'bandpass', 0, 0.2); };

@@ -379,20 +379,18 @@ Kr.tavla = function (cv, opt) {
 
 // ═════════ Ljudet ═════════
 Kr.ljud = function (pa) {
-  var L = { pa: pa !== false }, ac = null, ut, bk, bg, sk, sg, mod = 0;
+  var L = { pa: pa !== false }, ac = null, ut, hand = null;
   function start() {
     if (ac || !L.pa) return !!ac;
-    try { ac = FT.Ljud && FT.Ljud.vack ? FT.Ljud.vack() : new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } if (!ac) return false;
+    try { ac = FT.Ljud && FT.Ljud.vack ? FT.Ljud.vack() : window.LJUD.ctx(); } catch (e) { ac = null; } if (!ac) return false;
     var n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), r = rng(8), i, x = 0; for (i = 0; i < n; i++) { x = r() * 2 - 1; d[i] = x * (0.55 + 0.45 * Math.sin(i * 0.013 + 3 * Math.sin(i * 0.0011))); } L.brus = b;
-    ut = ac.createGain(); ut.gain.value = 0.9; ut.connect(ac.destination);
-    function kedja(typ, f, q, f2) { var s = ac.createBufferSource(), a = ac.createBiquadFilter(), h = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; s.loop = true; a.type = typ; a.frequency.value = f; a.Q.value = q; h.type = 'peaking'; h.frequency.value = f2; h.gain.value = 9; h.Q.value = 2; g.gain.value = 0; s.connect(a); a.connect(h); h.connect(g); g.connect(ut); s.start(0, Math.random()); return [s, g]; }
-    var k = kedja('bandpass', 3400, 0.7, 5200); bk = k[0]; bg = k[1]; k = kedja('lowpass', 900, 0.6, 420); sk = k[0]; sg = k[1];
+    ut = ac.createGain(); ut.gain.value = 0.9; ut.connect(window.LJUD.ut(ac)); hand = window.LJUD.hand(ac, ut); hand.vol = 0.17; hand.svampvol = 0.16;
     return true;
   }
   L.start = start;
-  L.lage = function (ritar, svamp, dt) { if (!ac || !L.pa) return; mod += dt * 7; var t = ac.currentTime, v = ritar ? 0.02 + 0.03 * Math.abs(Math.sin(mod * 1.7) * Math.sin(mod * 0.63 + 1)) : 0; bg.gain.setTargetAtTime(v, t, 0.05); bk.playbackRate.setTargetAtTime(0.85 + 0.35 * Math.abs(Math.sin(mod)), t, 0.08); sg.gain.setTargetAtTime(svamp ? 0.16 + 0.08 * Math.sin(mod * 1.3) : 0, t, 0.1); };
-  var sist = 0;
-  L.tick = function (k) { if (!ac || !L.pa) return; var t = ac.currentTime; if (t - sist < 0.055) return; sist = t; bit(0.028, 2600 + Math.random() * 1500, 1.2, 0.09 * k); bit(0.05, 700, 1, 0.05 * k); };
+  // Kritan hörs drag för drag, med paus emellan (js/ljudbas.js). Den låg förut som ett jämnt brus så länge något ritades, och det blev sprak i telefonen.
+  L.lage = function (ritar, svamp) { if (ac && L.pa && hand) hand.lage(ritar, svamp); };
+  L.tick = function () {};
   function bit(dur, f, q, vol, t0, typ) { if (!ac || !L.pa) return; var s = ac.createBufferSource(), a = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + (t0 || 0); s.buffer = L.brus; a.type = typ || 'bandpass'; a.frequency.value = f; a.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(a); a.connect(g); g.connect(ut); s.start(t, Math.random() * 1.5, dur + 0.05); }
   function ton(f0, f1, dur, typ, vol, t0, inn) { if (!ac || !L.pa) return; var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (t0 || 0); o.type = typ; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + (inn || 0.008)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(ut); o.start(t); o.stop(t + dur + 0.05); }
   L.tuff = function (v) { bit(0.16, 420, 0.8, 0.14 * (v == null ? 1 : v), 0, 'lowpass'); bit(0.1, 1900, 0.7, 0.03 * (v == null ? 1 : v)); };
@@ -405,7 +403,7 @@ Kr.ljud = function (pa) {
   L.fall = function () { [0, 0.16, 0.27, 0.34].forEach(function (t, i) { bit(0.03, 2300 - i * 200, 4, 0.16 / (i + 1), t); ton(1900 - i * 150, 1500, 0.05, 'triangle', 0.05 / (i + 1), t); }); };
   L.ton = ton; L.bit = bit;
   L.tyst = function (v) { L.pa = !v; if (ut) ut.gain.setTargetAtTime(v ? 0 : 0.9, ac.currentTime, 0.05); if (!v) start(); };
-  L.stang = function () { if (!ac) return; try { ut.gain.setTargetAtTime(0, ac.currentTime, 0.15); var a = bk, b = sk, u = ut; setTimeout(function () { try { a.stop(); b.stop(); u.disconnect(); } catch (e) {} }, 700); } catch (e) {} ac = null; };
+  L.stang = function () { if (!ac) return; try { ut.gain.setTargetAtTime(0, ac.currentTime, 0.15); var u = ut; hand = null; setTimeout(function () { try { u.disconnect(); } catch (e) {} }, 700); } catch (e) {} ac = null; };
   return L;
 };
 })();

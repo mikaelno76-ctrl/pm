@@ -15,7 +15,7 @@ var laddat = TEST ? Promise.resolve({}) : fetch(MAPP + 'manifest.json', { cache:
   .then(function (m) { manifest = (m && m.rader) || {}; return manifest; });
 function ljudPa() { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } }
 function fil(id) { var r = manifest && manifest[id]; return r ? MAPP + (r.fil || (id + '.mp3')) : null; }
-function meddela() { lyss.forEach(function (f) { try { f(aktivId); } catch (e) {} }); }
+function meddela() { if (window.LJUD) window.LJUD.rost(!!aktivId); lyss.forEach(function (f) { try { f(aktivId); } catch (e) {} }); }
 T.klar = laddat;
 T.finns = function (id) { return laddat.then(function () { return !!fil(id); }); };
 T.finnsNu = function (id) { return !!fil(id); };

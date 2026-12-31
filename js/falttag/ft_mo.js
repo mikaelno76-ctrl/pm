@@ -61,25 +61,34 @@ U.brus = function (n, fro, ljus, kontrast) { var d = U.duk(n, n), c = d.getConte
 function ljudPa() { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } }
 
 // ═════════ Ljud ═════════
+// namn i momenten: [väv, styrka mot de gamla siffrorna, tak för diskanten]
+var VAV = { regn: ['regn', 0.2, 11000], regn2: ['regnbas', 0.05], vind: ['vind', 0.16], natt: ['natt', 0.13], rum: ['rum', 0.08], sal: ['rum', 0.08], flod: ['flod', 0.17], hamn: ['flod', 0.13, 2600], back: ['back', 0.22, 4200], hav: ['hav', 0.24], eld: ['eld', 0.36], syrsor: ['syrsor', 0.12], bin: ['bin', 0.16], kedja: ['kedja', 0.16] };
 Mo.Ljud = function () {
   var L = { pa: ljudPa() && !TEST }, ac = null, ut = null, brus = null, slingor = {};
   function start() {
     if (ac || !L.pa) return !!ac;
-    try { ac = FT.Ljud && FT.Ljud.vack ? FT.Ljud.vack() : new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } if (!ac) return false;
+    try { ac = FT.Ljud && FT.Ljud.vack ? FT.Ljud.vack() : window.LJUD.ctx(); } catch (e) { ac = null; } if (!ac) return false;
     var n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), r = U.rng(31); for (var i = 0; i < n; i++) d[i] = r() * 2 - 1; brus = b;
-    ut = ac.createGain(); ut.gain.value = 0.9; ut.connect(ac.destination); return true;
+    ut = ac.createGain(); ut.gain.value = 0.9; ut.connect(window.LJUD.ut(ac)); return true;
   }
   L.start = start; L.ac = function () { return ac; }; L.ut = function () { return ut; };
   L.ton = function (f0, f1, dur, typ, vol, t0, inn) { if (!start()) return; var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (t0 || 0); o.type = typ || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 || f0), t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + (inn || 0.01)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(ut); o.start(t); o.stop(t + dur + 0.05); };
   L.brus = function (dur, frek, qv, vol, t0, typ) { if (!start()) return; var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + (t0 || 0); s.buffer = brus; f.type = typ || 'bandpass'; f.frequency.value = frek; f.Q.value = qv || 1; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(ut); s.start(t, Math.random() * 1.5, dur + 0.05); };
-  // en slinga av filtrerat brus (regn, flod, eld) vars styrka kan ändras medan den går
-  L.slinga = function (namn, frek, qv, typ) { if (slingor[namn] || !start()) return; var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = brus; s.loop = true; f.type = typ || 'bandpass'; f.frequency.value = frek; f.Q.value = qv || 0.7; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(ut); s.start(0, Math.random()); slingor[namn] = { s: s, f: f, g: g }; };
-  L.styrka = function (namn, v, tid) { var x = slingor[namn]; if (x && ac) x.g.gain.setTargetAtTime(v, ac.currentTime, tid || 0.3); };
-  L.frek = function (namn, f, tid) { var x = slingor[namn]; if (x && ac) x.f.frequency.setTargetAtTime(f, ac.currentTime, tid || 0.3); };
-  L.kanon = function (v, t0) { v = v == null ? 1 : v; L.ton(140, 30, 0.6, 'sine', 0.5 * v, t0); L.brus(0.55, 220, 0.6, 0.45 * v, t0, 'lowpass'); L.brus(0.1, 2200, 0.7, 0.16 * v, t0); };
-  L.fjarran = function (v) { L.ton(70, 28, 0.9, 'sine', 0.22 * (v || 1)); L.brus(1.1, 120, 0.5, 0.2 * (v || 1), 0, 'lowpass'); };
-  L.klang = function (v) { L.ton(1500, 900, 0.16, 'square', 0.05 * (v || 1)); L.ton(2300, 1500, 0.12, 'square', 0.035 * (v || 1), 0.02); L.brus(0.05, 3000, 2, 0.1 * (v || 1)); };
-  L.plask = function (v) { L.brus(0.35, 900, 0.8, 0.22 * (v || 1)); L.brus(0.5, 300, 0.7, 0.16 * (v || 1), 0.05, 'lowpass'); };
+  // Miljöljud som går runt och vars styrka kan ändras medan de går. Namnet väljer väv i ljudverkstaden (js/ljudbas.js), med den
+  // styrka som gör att gamla siffror i momenten fortfarande stämmer. Okända namn blir filtrerat brus som förr.
+  L.slinga = function (namn, frek, qv, typ) {
+    if (slingor[namn] || !start()) return; var v = VAV[namn];
+    if (v) { var x = window.LJUD.vav(ac, v[0], ut, v[2]); x.k = v[1]; x.vav = true; slingor[namn] = x; return; }
+    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = brus; s.loop = true; f.type = typ || 'bandpass'; f.frequency.value = frek; f.Q.value = qv || 0.7; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(ut); s.start(0, Math.random()); slingor[namn] = { s: s, f: f, g: g, k: 1 };
+  };
+  L.styrka = function (namn, v, tid) { var x = slingor[namn]; if (x && ac) x.g.gain.setTargetAtTime(v * x.k, ac.currentTime, tid || 0.3); };
+  L.frek = function (namn, f, tid) { var x = slingor[namn]; if (x && ac) x.f.frequency.setTargetAtTime(x.vav ? f * 4.2 : f, ac.currentTime, tid || 0.3); };
+  function slag(namn, vol, t0) { if (start()) window.LJUD.slag(ac, window.LJUD.en(namn), Math.min(1, vol), { dit: ut, t0: t0 }); }
+  L.slag = slag;
+  L.kanon = function (v, t0) { slag('kanon', 0.34 * (v == null ? 1 : v), t0); };
+  L.fjarran = function (v) { slag('fjarran', 0.34 * (v || 1)); };
+  L.klang = function (v) { slag('klang', 0.17 * (v || 1)); };
+  L.plask = function (v) { slag('plask', 0.26 * (v || 1)); };
   L.klick = function () { L.ton(660, 520, 0.05, 'triangle', 0.07); };
   L.bra = function () { [523, 659, 784].forEach(function (f, i) { L.ton(f, f, 0.18, 'triangle', 0.1, i * 0.1); }); };
   L.illa = function () { L.ton(200, 120, 0.25, 'square', 0.05); };

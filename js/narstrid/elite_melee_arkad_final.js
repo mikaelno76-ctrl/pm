@@ -17,7 +17,7 @@ window.EliteMelee = window.EliteMelee || {};
     const TAU = Math.PI * 2;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-    const arkad = () => document.body.classList.contains('arkad');
+    const arkad = () => !!document.body && document.body.classList.contains('arkad');
     const rnd = (i) => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
 
     // ───────────── ljud ─────────────
