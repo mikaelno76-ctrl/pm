@@ -675,7 +675,8 @@ function duellbild(M, b, stilla) {
   if (panel !== b.panel) {
     b.startY = panel && b.panel ? b.fri : 0;
     b.panel = panel;
-    b.malY = panel ? panel.getBoundingClientRect().top - M.cv.getBoundingClientRect().top : M.H * 0.78;
+    // telefonen: i liggande läge står panelen bredvid bilden och skymmer ingenting
+    b.malY = !panel ? M.H * 0.78 : panel.getBoundingClientRect().left >= M.cv.getBoundingClientRect().right - 6 ? M.H : panel.getBoundingClientRect().top - M.cv.getBoundingClientRect().top;
     b.pan = M.t;
   }
   if (S.runda !== b.runda || S.fas !== b.fas) {

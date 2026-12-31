@@ -15,7 +15,7 @@
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 var XC = 1300, VY = 500, FLOD0 = 268, FLOD1 = 728, GRYNING = 118, FART = 42, SS = 1.4;      // SS: skeppens skala
 // Avvägningen. Siffrorna är satta med en skjutande testspelare (se docs/HUMAITA.md).
-var P = { ladd: 1.9, tross: 2, backa: 9, lak: 0.05, over: 12, skorsten: 0.16, angaMin: 0.35, angaUpp: 0.02, stun: 2.2, skydd: 8, port: [6, 9], chans: 0.55, nere: 8, tol: 7, vila: 3.5, slitTryck: 0.03, slitForbi: 0.25, slitK: 1.2 };
+var P = { ladd: 1.9, tross: 2, backa: 7, lak: 0.05, over: 12, skorsten: 0.16, angaMin: 0.35, angaUpp: 0.02, stun: 2.2, skydd: 8, port: [6, 9], chans: 0.55, nere: 8, tol: 7, vila: 3.5, slitTryck: 0.03, slitForbi: 0.25, slitK: 1.2 };
 var LADD = P.ladd;
 var PAR = [{ namn: 'Barroso', mon: 'Rio Grande', start: 0.4 }, { namn: 'Bahia', mon: 'Alagoas', start: 25 }, { namn: 'Tamandaré', mon: 'Pará', start: 50 }];      // telefonen: tätare mellan paren
 // de svaga punkterna, räknat från pansarskeppets mitt (x) och vattenlinje (y)

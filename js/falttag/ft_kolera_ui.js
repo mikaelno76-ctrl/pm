@@ -268,7 +268,7 @@ Mo.spel.kolera = function (opt) {
     ner: function (m, p) {
       if (nattFas || G.flytt) return; var wx = (p.x - kx) / sk, wy = (p.y - ky) / sk; if (wx < 0 || wy < 0 || wx > 1000 || wy > 1000) return;
       var b = null, bd = 1e9, minr = 42 / sk; mal().forEach(function (o) { if (o.typ !== 'komp') return; var d = Math.hypot(o.x - wx, o.y - wy); if (d < Math.max(o.r, minr) && d < bd) { bd = d; b = o; } });
-      vald = b ? { typ: b.typ, id: b.id } : null; if (b) { M.ljud.klick(); if (!K.komp(G, b.id).fragad && K.kanFraga(G, b.id)) K.fraga(G, b.id); }      // telefonen: ett tryck räcker för att fråga
+      vald = b ? { typ: b.typ, id: b.id } : null; if (b) { M.ljud.klick(); if (!K.komp(G, b.id).fragad && K.kanFraga(G, b.id)) { K.fraga(G, b.id); Mo.las(K.svar(G, K.komp(G, b.id))); } }      // telefonen: ett tryck räcker för att fråga
       nyaNot = 0; ban = ''; panelen();
     },
     tangent: function (m, k, ner) { if (ner && (k === 'Enter' || k === 'n')) natten(); }

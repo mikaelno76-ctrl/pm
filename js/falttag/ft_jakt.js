@@ -104,10 +104,10 @@ function rita() {
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   var g = c.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#05070f'); g.addColorStop(0.18, '#0c1424'); g.addColorStop(0.2, '#0a1018'); g.addColorStop(0.8, '#0d1a22'); g.addColorStop(0.81, '#1a140c'); g.addColorStop(1, '#0e0a06');
   c.fillStyle = g; c.fillRect(0, 0, cw, ch);
-  c.fillStyle = '#f4ecd0'; c.beginPath(); c.arc(cw * 0.62, ch * 0.08, ch * 0.04, 0, 7); c.fill();
+  c.fillStyle = '#f4ecd0'; c.beginPath(); c.arc(cw * 0.76, ch * 0.07, ch * 0.026, 0, 7); c.fill();
   for (i = 0; i < 40; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.3 * Math.sin(t * 2 + i)) + ')'; c.fillRect((i * 97) % cw, (i * 53) % (ch * 0.14), 1.2, 1.2); }
   c.fillStyle = '#04060a'; c.beginPath(); c.moveTo(0, ch * 0.17); for (var x = 0; x <= cw; x += 10) c.lineTo(x, ch * 0.16 - Math.abs(Math.sin(x * 0.07)) * ch * 0.04 - Math.abs(Math.sin(x * 0.013)) * ch * 0.03); c.lineTo(cw, ch * 0.17); c.fill();
-  c.strokeStyle = 'rgba(244,236,208,0.25)'; c.lineWidth = 2; for (i = 0; i < 8; i++) { var yy = ch * (0.22 + i * 0.05), xx = cw * 0.62 + Math.sin(t * 1.5 + i) * 8; c.beginPath(); c.moveTo(xx - 14 + i * 2, yy); c.lineTo(xx + 14 - i * 2, yy); c.stroke(); }
+  c.strokeStyle = 'rgba(244,236,208,0.25)'; c.lineWidth = 2; for (i = 0; i < 8; i++) { var yy = ch * (0.22 + i * 0.05), xx = cw * 0.76 + Math.sin(t * 1.5 + i) * 8; c.beginPath(); c.moveTo(xx - 14 + i * 2, yy); c.lineTo(xx + 14 - i * 2, yy); c.stroke(); }
   // facklans ljuskägla
   var fx = cw * 0.18, fy = ch * 0.84, mx = vx(J.sikte, 0.45), my = vy(0.45);
   c.save(); c.globalCompositeOperation = 'lighter';

@@ -141,3 +141,10 @@ html.pm .ko-ruta { position: relative; min-height: 56px; padding: 5px 6px 5px 24
 #j-slut { position: absolute; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); background: #221a0f; border: 1px solid var(--kant); border-radius: 14px; padding: 16px; } #j-slut h2 { margin: 0 0 6px; font-size: 28px; font-weight: normal; color: #ffe9b0; } #j-slut p { font: 500 19px/1.4 system-ui, sans-serif; margin: 0 0 14px; }
 .pm-knapp.stor { text-align: center; font-size: 23px; min-height: 66px; }
 html.pm .mo-b:disabled { opacity: .5; }
+/* små skärmar: startknappen ska synas utan att man rullar */
+@media (max-height: 600px) {
+  #pm-mellan .pm-bild { min-height: 76px; } #pm-mellan h2 { font-size: 26px; } #pm-mellan p { font-size: 18px; margin-bottom: 10px; } #pm-mellan .pm-gor { gap: 5px; margin-bottom: 10px; } #pm-mellan .pm-gor li { grid-template-columns: 36px 1fr; font-size: 17px !important; line-height: 1.22; } #pm-mellan .pm-gor svg { width: 36px; height: 36px; }
+  #pm-mellan .pm-knapp { min-height: 52px; padding-top: 9px; padding-bottom: 9px; } #pm-mellan .pm-ner { padding-bottom: 10px; }
+}
+@media (max-height: 400px) { #pm-mellan .pm-gor li { grid-template-columns: 28px 1fr; font-size: 16px !important; } #pm-mellan .pm-gor svg { width: 28px; height: 28px; } #pm-mellan h2 { font-size: 24px; } #pm-mellan .pm-knapp { min-height: 48px; } .pm-hjalte::before { max-height: 38vh; } .pm-hjalte p { display: none; } }
+@media (orientation: landscape) and (max-height: 430px) { html.pm .pm-delad .sg-val { gap: 5px; } html.pm .pm-delad .sg-val .mo-b, html.pm .sg-val .mo-b { min-height: 44px; padding: 6px 12px; font-size: 16.5px; line-height: 1.18; } html.pm .sg-text p { font-size: 18px; line-height: 1.28; margin: 0 0 5px; } }
