@@ -116,7 +116,7 @@ K.svar = function (G, c) {
   if (c.mate) t += ' Men sergeant ' + c.serg + ' säger att kallt vatten är för hästar. Vi dricker maté, kokhet, morgon och kväll. Ingen tereré i hans kompani.';
   else if (c.langt) t += ' Det är längre att gå än till ' + K.PLATS[c.hem].kort + ', men ' + (c.v === 'C' ? 'brunnsvattnet är kallast i hela lägret' : c.v === 'D' ? 'där slipper man köa, och vattnet står stilla och klart' : 'där kan man tvätta skjortan på samma gång') + '.';
   else if (c.id === 2 && !G.sjukhusFlyttat) t += ' Sjukvårdarna sover hos oss. Två av dem har själva blivit sjuka.';
-  else t += ' ' + c.prat;
+  else t += ' ' + (c.prat || 'Mer än så har vi inte att säga.');
   return t;
 };
 K.fraga = function (G, id) {

@@ -42,10 +42,10 @@ function stigP(s, t) { var u = 1 - t; return { x: u * u * s.ax + 2 * u * t * s.k
 
 Mo.spel.kolera = function (opt) {
   var krig = opt.krig || {}, tek = krig.tek || {}, G = null, vald = null, panel, rull, fot, bg = null, bgSmuts = true, kx = 0, ky = 0, sida = 300, sk = 0.3, natt = 0, nattFas = 0, nyaNot = 0, visaNya = 0, ban = '', M;
-  function nyttSpel() { G = K.nytt(Mo.TEST ? 4242 : ((Date.now() & 0xfffff) + Math.floor(Math.random() * 9999)), { hygien: tek.hygien, kokt: tek.kokt, karantan: tek.karantan }, Mo.TEST ? 'B' : null); vald = null; bgSmuts = true; natt = 0; nattFas = 0; nyaNot = 0; visaNya = 3; ban = ''; }
+  function nyttSpel() { G = K.nytt(Mo.TEST ? 4242 : ((Date.now() & 0xfffff) + Math.floor(Math.random() * 9999)), { hygien: true, kokt: tek.kokt, karantan: tek.karantan }, Mo.TEST ? 'B' : null); vald = null; bgSmuts = true; natt = 0; nattFas = 0; nyaNot = 0; visaNya = 3; ban = ''; }
   function plats(M) {
     var topp = 46, por = M.H > M.B * 1.12;
-    if (por) { sida = Math.floor(Math.min(M.B, (M.H - topp) * 0.54)); kx = Math.floor((M.B - sida) / 2); ky = topp; panel.className = 'ko-panel'; panel.style.cssText = 'left:0;right:0;bottom:0;top:' + (topp + sida) + 'px'; }
+    if (por) { sida = Math.floor(Math.min(M.B, (M.H - topp) * 0.47)); kx = Math.floor((M.B - sida) / 2); ky = topp; panel.className = 'ko-panel'; panel.style.cssText = 'left:0;right:0;bottom:0;top:' + (topp + sida) + 'px'; }
     else { sida = Math.floor(Math.min(M.H - topp, M.B * 0.6)); kx = 0; ky = topp + Math.floor((M.H - topp - sida) / 2); panel.className = 'ko-panel sida'; panel.style.cssText = 'top:' + topp + 'px;bottom:0;right:0;left:' + sida + 'px'; }
     sk = sida / 1000; bgSmuts = true;
   }
@@ -131,21 +131,18 @@ Mo.spel.kolera = function (opt) {
   function panelen() {
     if (!G) return; var s = K.summa(G), h;
     M.status('Dag ' + Math.min(G.dag, K.DAGAR) + ' av ' + K.DAGAR + ' · ' + s.sjuk + ' sjuka · ' + s.dod + ' döda');
-    if (G.flytt) h = '<h3>Lägret bryts upp</h3><p>Tälten rivs, och de sjuka bärs på bårar och oxkärror till ny mark uppströms. ' + (G.flytt === 2 ? 'Det tar två dagar.' : 'I morgon står det nya lägret.') + '</p><p class="ko-tal">Under flytten hinner varken Gómez eller arbetslagen med något annat.</p>';
-    else if (vald) h = valdHtml();
-    else {
-      var j = G.journal, senaste = j.slice(-Math.max(2, visaNya)).reverse();
-      h = senaste.map(function (x, i) { return notHtml(x, i < nyaNot); }).join('') + (j.length > senaste.length ? '<details><summary>Äldre anteckningar</summary>' + j.slice(0, -senaste.length).reverse().map(function (x) { return notHtml(x); }).join('') + '</details>' : '') + '<h3 style="margin-top:10px">Gómez bok</h3>' + bokHtml();
-    }
-    rull.innerHTML = (ban ? '<div class="ko-ban" role="status">' + e(ban) + '</div>' : '') + h;
-    fot.innerHTML = '<div class="ko-kvar"><span style="white-space:nowrap">Frågor ' + prickar(G.fragor, K.fragorPerDag(G)) + '</span> &nbsp; <span style="white-space:nowrap">Arbetslag ' + prickar(G.arbete, K.ARBETE) + '</span></div>' +
-      (G.flytt ? '' : knapp('tjara', 'Tjärtunnor', K.kan(G, 'tjara')) + knapp('flytta', 'Flytta lägret', K.kan(G, 'flytta'))) + knapp('natt', G.dag >= K.DAGAR ? 'Sista natten ›' : 'Nästa morgon ›', true);
+    // telefonen: ett besked överst och fyra vattenplatser med var sin knapp
+    var k = vald && vald.typ === 'komp' ? K.komp(G, vald.id) : null, ny = nyaNot > 0 ? G.journal.slice(-nyaNot).filter(function (x) { return x.vem !== 'lakare'; }).pop() : null, bok = K.bok(G), fr = bok.some(function (b) { return b.komp.length; });
+    h = '<div class="ko-besked">' + (k ? '<b>' + e(K.kompNamn(k.id).replace(/^./, function (x) { return x.toUpperCase(); })) + ', ' + (k.sjuk + k.dod) + ' drabbade</b> ' + (k.fragad ? '”' + e(K.svar(G, k)) + '”' : 'Gómez hinner inte fråga fler i dag.') : ban ? e(ban) + (ny ? ' ' + e(ny.text) : '') : fr ? 'Vilket vatten gör dem sjuka? Fråga fler, eller stäng en plats.' : 'Tryck på ett tält och fråga var de hämtar sitt vatten.') + '</div>';
+    h += '<div class="ko-platser">' + bok.map(function (b) { var sj = 0, vk = G.plats[b.plats].vakt; b.komp.forEach(function (x) { sj += x.sjuka; }); return '<button class="mo-b ko-ruta' + (vk ? ' stangd' : '') + '" data-a="' + (vk ? 'vaktbort' : 'vakt') + '" data-m="' + b.plats + '"' + (K.kan(G, vk ? 'vaktbort' : 'vakt', b.plats) ? '' : ' disabled') + '><i style="background:' + PF[b.plats] + '"></i><b>' + (vk ? 'Öppna' : 'Stäng') + ' ' + e({ A: 'vadet', B: 'tvättstenarna', C: 'brunnen', D: 'lagunen' }[b.plats]) + '</b><small>' + (vk ? 'Vakter står där' : b.komp.length ? sj + ' sjuka i ' + b.komp.length + (b.komp.length === 1 ? ' kompani' : ' kompanier') : 'Ingen utfrågad än') + '</small></button>'; }).join('') + '</div>';
+    rull.innerHTML = h; void valdHtml; void bokHtml; void notHtml; void lag;
+    fot.innerHTML = '<div class="ko-kvar">Frågor kvar i dag ' + prickar(G.fragor, K.fragorPerDag(G)) + '</div>' + knapp('natt', G.dag >= K.DAGAR ? 'Sista natten ›' : 'Nästa morgon ›', true);
     rull.scrollTop = 0;
   }
   function gor(a, m) {
     if (M.paus || M.slut || nattFas) return;
     if (a === 'avmarkera') { vald = null; return panelen(); }
-    ban = '';
+    ban = ''; vald = null; nyaNot = 0;
     if (a === 'fraga') { var t = K.fraga(G, +m); if (t) M.ljud.klick(); return panelen(); }
     if (a === 'natt') return natten();
     if (a === 'flytta') return M.kort('<h2>Flytta hela lägret?</h2><p>' + e(K.ATGARD.flytta.text) + '</p><p>Det löser saken var felet än sitter, men det är den dyraste utvägen.</p>', [['Bryt upp lägret', function () { M.fortsatt(); var t2 = K.gor(G, 'flytta'); if (t2) { ban = t2; vald = null; bgSmuts = true; } panelen(); }, 'gron'], ['Nej, vänta', function () { M.fortsatt(); }]]);
@@ -228,7 +225,7 @@ Mo.spel.kolera = function (opt) {
     c.restore();
     // skyltar i skärmens egen skala, så att de går att läsa på en telefon
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    var liten = sida < 500, fs = liten ? 10.5 : 13;
+    var liten = sida < 500, fs = liten ? 13 : 14;
     K.PLATSER.forEach(function (p) {
       var P = K.PLATS[p], x = X(P.x), y = Y(P.y) + (liten ? 15 : 22), namn = liten ? { A: 'Vadet', B: 'Tvättstenarna', C: 'Brunnen', D: 'Lagunen' }[p] : P.namn; c.font = 'italic ' + fs + 'px Georgia, serif'; var b = c.measureText(namn).width + 16;
       if (p === 'D') y = Y(P.y) + (liten ? 13 : 18);
@@ -236,7 +233,7 @@ Mo.spel.kolera = function (opt) {
       if (G.plats[p].vakt) { c.fillStyle = '#ffb090'; c.font = 'bold ' + fs + 'px Georgia, serif'; c.fillText('✕', x + b / 2 + 7, y); }
     });
     c.font = 'italic ' + (liten ? 9.5 : 12) + 'px Georgia, serif'; c.fillStyle = 'rgba(244,236,214,.85)';
-    [['Kök', KOK.x, KOK.y - 34], ['Sjukhus', K.var(G, 'sjukhus').x, K.var(G, 'sjukhus').y - 38], ['Latrin', K.var(G, 'latrin1').x, K.var(G, 'latrin1').y - 22], ['Latrin', K.var(G, 'latrin2').x, K.var(G, 'latrin2').y - 22]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
+    [['Sjukhus', K.var(G, 'sjukhus').x, K.var(G, 'sjukhus').y - 38], ['Latrin', K.var(G, 'latrin1').x, K.var(G, 'latrin1').y - 22], ['Latrin', K.var(G, 'latrin2').x, K.var(G, 'latrin2').y - 22]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
     G.komp.forEach(function (k) {
       var x = X(k.x), y = Y(k.y) - (liten ? 15 : 24), nr = String(k.id), b1 = liten ? 17 : 21, hh = liten ? 15 : 18;
       c.font = 'bold ' + (liten ? 11 : 13) + 'px Georgia, serif'; var sj = k.sjuk, b2 = sj ? c.measureText(String(sj)).width + 10 : 0, tot = b1 + (sj ? b2 + 2 : 0), x0 = x - tot / 2;
@@ -270,8 +267,9 @@ Mo.spel.kolera = function (opt) {
     rita: rita,
     ner: function (m, p) {
       if (nattFas || G.flytt) return; var wx = (p.x - kx) / sk, wy = (p.y - ky) / sk; if (wx < 0 || wy < 0 || wx > 1000 || wy > 1000) return;
-      var b = null, bd = 1e9, minr = 24 / sk; mal().forEach(function (o) { var d = Math.hypot(o.x - wx, o.y - wy); if (d < Math.max(o.r, minr) && d < bd) { bd = d; b = o; } });
-      vald = b ? { typ: b.typ, id: b.id } : null; if (b) M.ljud.klick(); nyaNot = 0; ban = ''; panelen();
+      var b = null, bd = 1e9, minr = 42 / sk; mal().forEach(function (o) { if (o.typ !== 'komp') return; var d = Math.hypot(o.x - wx, o.y - wy); if (d < Math.max(o.r, minr) && d < bd) { bd = d; b = o; } });
+      vald = b ? { typ: b.typ, id: b.id } : null; if (b) { M.ljud.klick(); if (!K.komp(G, b.id).fragad && K.kanFraga(G, b.id)) K.fraga(G, b.id); }      // telefonen: ett tryck räcker för att fråga
+      nyaNot = 0; ban = ''; panelen();
     },
     tangent: function (m, k, ner) { if (ner && (k === 'Enter' || k === 'n')) natten(); }
   };

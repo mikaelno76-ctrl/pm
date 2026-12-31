@@ -46,7 +46,7 @@ Mo.spel.kanoter = function (opt) {
     if (!ensam) { S.ljus.push({ typ: 'fast', u: 2010, v: RV - 26, sw: 0.45, amp: 0.07, r: 350, h: 0.32, a0: -Math.PI / 2 + 0.22, fas: 1 }); S.ljus.push({ typ: 'granne', u: GRANNAR[0].u, v: GRANNAR[0].v + 20, sw: 0.6, amp: 0.62, r: 440, h: 0.2, a0: Math.PI / 2 + 0.25, fas: 1 }); }
     for (i = 0; i < 18; i++) S.oar.push({ u: -150 + r() * 2600, v: (r() - 0.5) * 520, r: 18 + r() * 24, s: r() * 9 });
     S.ord = [[1.2, 'Kapten Genes', 'Mina män kan dö tyst. Kan dina paddla tyst?'], [5.2, 'Cuatí', 'Vi har paddlat tyst förbi ert folk i tvåhundra år.'], [10.5, 'Cuatí', 'Paddla inte när ljuset ser dig. Då är du en ö.']];
-    S.vakter = BL.vaktlista(ensam ? 4 : 6, r).map(function (g) { return { p: g.p || 0, fart: g.fart || BL.P.vaktFart, post: g.post == null ? null : g.post, ru: g.ru || 1, utkik: g.utkik || null, nere: false, vaken: false, faller: 0 }; });
+    S.vakter = BL.vaktlista(4, r).map(function (g) { return { p: g.p || 0, fart: g.fart || BL.P.vaktFart, post: g.post == null ? null : g.post, ru: g.ru || 1, utkik: g.utkik || null, nere: false, vaken: false, faller: 0 }; });
     vyA = null; byggd = false;
   }
   function andel() { return S && (S.fas === 'dack' || S.fas === 'kniv' || S.fas === 'klart') ? 0.5 : 0.56; }      // hur stor del av höjden bilden får i stående format
@@ -127,7 +127,8 @@ Mo.spel.kanoter = function (opt) {
     S.oar.forEach(function (o) { o.u += STROM * dt; }); S.skydd = S.oar.some(function (o) { return Math.hypot(o.v - S.v, o.u - S.u) < o.r + 6; });
     S.lyst = belyst(S.t);
     // En svepande lykta hinner inte se efter. Vaktbåten som ligger still gör det: där måste man ligga bland riktiga öar, eller på den mörka sidan.
-    var okning = 0; if (S.lyst) okning = S.paddlar ? 1.1 : Math.abs(S.vv) > 9 ? 0.45 : S.lyst === 2 ? 0.13 : 0.015; if (S.skydd) okning *= S.paddlar ? 0.5 : 0.25;
+    var okning = 0; if (S.lyst) okning = S.paddlar ? 1.1 : Math.abs(S.vv) > 9 ? 0.45 : S.lyst === 2 ? 0.13 : 0.015; if (S.skydd) okning *= S.paddlar ? 0.5 : 0.25; okning *= 0.6;      // telefonen: lyktorna är snällare, och strömmen hjälper till på slutet
+    if (S.u > UB - 620 && S.mal == null) S.v += -S.v * 0.45 * dt;
     S.misst = U.klam(S.misst + (S.lyst ? okning : -0.04) * dt, 0, 1);
     if (S.lyst && (S.paddlar || S.lyst === 2) && r() < dt * 4) m.ljud.ton(880, 660, 0.06, 'triangle', 0.025);
     // Ka'aguy Póra: ugglan ropar strax innan ljuset når fram
@@ -142,12 +143,12 @@ Mo.spel.kanoter = function (opt) {
   }
   function fanga(m) {
     var av = Math.abs(S.v), trosk = tek.skog ? [0.9, 0.65, 0.4] : [0.75, 0.5, 0.25], folj = Math.max(0, (S.larm ? 0 : trosk.filter(function (x) { return S.misst < x; }).length) - S.tappade);
-    S.fangst = av <= 24 ? 'hel' : av <= 54 ? 'halv' : 'miss';      // de bakom följer den första kanoten: missar den stäven gör alla det
+    S.fangst = av <= 44 ? 'hel' : av <= 110 ? 'halv' : 'miss';      // de bakom följer den första kanoten: missar den stäven gör alla det
     S.folk = S.fangst === 'miss' ? [] : BL.ombord(S.fangst, folj); S.man = S.folk.length;
     S.par = 1 + folj; S.v = U.klam(S.v, -54, 54); S.vv = 0; m.ljud.brus(0.3, 300, 0.8, 0.12, 0, 'lowpass');
     if (!S.man) { S.fas = 'forbi'; S.slutT = 0; sag('', 'Repet tar inte. Strömmen bär er förbi skrovet och ut i mörkret.', 5); return; }
     sag('Cuatí', S.fangst === 'hel' ? 'Nu. Repet tar, och floden lägger oss längs sidorna.' : 'Bara din kanot tog. Silvestre driver förbi i mörkret.', 4.5);
-    if (S.larm) { S.vakter = []; for (var i = 0; i < (ensam ? 8 : 12); i++) S.vakter.push({ p: i / 12, fart: 0.05, post: null, ru: 1, utkik: null, nere: false, vaken: true, faller: 0 }); }
+    if (S.larm) { S.vakter = []; for (var i = 0; i < 7; i++) S.vakter.push({ p: i / 7, fart: 0.05, post: null, ru: 1, utkik: null, nere: false, vaken: true, faller: 0 }); }
     S.fas = 'plan'; S.kamT = 0; matt(m); panelen();
     S.eftersag = [4.6, 'Kapten Genes', 'Luckorna först. Järn går inte att slå in, men det går att kila.'];
   }
@@ -171,7 +172,7 @@ Mo.spel.kanoter = function (opt) {
   // ── uppför repstegen, och mötet vid relingen ──
   function borda(m) {
     var kvar = vakterKvar();
-    S.D = BL.nytt({ folk: S.folk, vakter: kvar.map(function (g) { return { p: g.p, fart: g.fart, post: g.post, ru: g.ru, utkik: g.utkik, vaken: g.vaken || S.larm }; }), larm: S.larm ? 1 : S.misst * 0.5, stal: !!tek.stal, ensam: ensam, par: S.par, forst: S.forst, sida: sidan() });
+    S.D = BL.nytt({ folk: S.folk, vakter: kvar.map(function (g) { return { p: g.p, fart: g.fart, post: g.post, ru: g.ru, utkik: g.utkik, vaken: g.vaken || S.larm }; }), larm: S.larm ? 1 : S.misst * 0.5, stal: true, ensam: ensam, par: S.par, forst: S.forst, sida: sidan() });
     S.vald = S.folk.filter(function (id) { return id !== 'du'; })[0] || 'du'; S.igang = false; S.rv = {};
     if (Mo.TEST && !S.medScener) { uppe({}); return; }
     S.fas = 'stege'; sub(BU.Stege({ S: S, m: m, harVakt: kvar.some(function (g) { return g.utkik === 'for'; }) && !S.larm, man: S.folk.length - 1 }), uppe);
@@ -183,11 +184,12 @@ Mo.spel.kanoter = function (opt) {
   function kniv(v) {
     var D = S.D, du = BL.mannen(D, 'du');
     if (Mo.TEST && !S.medScener) { S.fas = 'kniv'; return; }      // provspelaren svarar själv med BL.duUtfall eller Mo._test.kniv
-    S.fas = 'kniv'; S.knivN = (S.knivN || 0) + 1;
+    S.fas = 'kniv'; S.sistV = v; S.knivN = (S.knivN || 0) + 1;
     sub(BU.Kniv({ m: M, ovetande: v.ovetande, hjalp: v.hjalp, stal: !!tek.stal, sar: du.sar, tyg: !D.forst, forsta: S.knivN === 1 }), knivKlar);
   }
   function knivKlar(res) {
-    var D = S.D; BL.duUtfall(D, res); handelser(M, true);
+    var D = S.D; if (res && !res.nere) { S.sistV.ovetande = false; kniv(S.sistV); return; }      // telefonen: den som faller får försöka igen
+    BL.duUtfall(D, res); handelser(M, true);
     if (D.slut) { S.fas = 'klart'; S.slutT = 0; panelen(); matt(M); } else tillDack();
   }
   function tillDack() {
@@ -227,6 +229,7 @@ Mo.spel.kanoter = function (opt) {
     if (!S.igang || S.skriver || S.vantarAI) return;
     if (D.veva && !D.loss && D.vevar) { S.vevT = (S.vevT || 0) - dt; if (S.vevT <= 0) { S.vevT = 0.28; m.ljud.brus(0.07, 1400, 3, 0.05, 0, 'bandpass'); } }
     BL.steg(D, dt, m.rnd);
+    if (D.loss && !S.pmRoder) { S.pmRoder = true; BL.utfor(D, BL.plan(D, 'tyst')); BL.order(D, 'du', BL.kan(BL.mannen(D, 'practico')) ? 'lucka' : 'roder'); }      // telefonen: när ankaret har gått tar alla sina platser själva
     var hande = handelser(m);
     if (D.vantar) { kniv(D.vantar); return; }
     if (hande) uppdatera(); else if (Math.floor(S.t * 4) !== Math.floor((S.t - dt) * 4)) uppdatera(true);
@@ -263,20 +266,13 @@ Mo.spel.kanoter = function (opt) {
     flyt('');
     if (S.fas === 'plan') {
       kvar = vakterKvar().length; var borta = BL.NAMNGIVNA.filter(function (id) { return S.folk.indexOf(id) < 0; }), med = S.folk.filter(function (id) { return id !== 'du'; });
-      h = '<h3>Under stäven</h3><p>' + (med.length ? 'Med dig: <b class="ka-g">' + med.map(function (id) { return e(BL.FOLK[id].kort); }).join(', ') + '</b>.' : '<b class="ka-g">Du är ensam.</b>') + (borta.length ? ' ' + borta.map(function (id) { return e(BL.FOLK[id].kort); }).join(' och ') + ' kom aldrig fram.' : '') + '</p>' +
-        '<p>På däck går <b class="ka-g">' + kvar + ' ' + (kvar === 1 ? 'vakt' : 'vakter') + '</b>.' + (S.larm ? ' Larmet har gått, och de väntar på er.' : ' En står utkik i stäven, där repstegen ska upp.') + '</p>' +
-        (tek.bage && !S.larm && S.pilar > 0 && kvar ? '<p class="ka-liten">Blockbågen är ljudlös. Gevär hade väckt hela floden. Pilar kvar: ' + S.pilar + '.' + (tek.curare ? ' De är doppade i curare: den som träffas hinner inte ropa.' : '') + '</p>' : '') +
-        '<div class="ka-rad">' + (tek.bage && !S.larm && S.pilar > 0 && kvar ? '<button class="mo-b" data-a="sikta">Spänn bågen ›</button>' : '') + '<button class="mo-b gron" data-a="borda">Upp för repstegen ›</button>' + (tek.torped ? '<button class="mo-b" data-a="torped">Fäst stångtorpeden i stället</button>' : '') + '</div>' +
-        (tek.torped ? '<p class="ka-liten">Torpeden sänker skeppet. Det blir inte ert, och det hörs till Asunción.</p>' : '') +
-        '<p class="ka-liten" style="margin-top:8px">Ombord ger du var och en hans order. Tyst så länge det går: vakterna, sedan luckorna. Ankarspelet väcker skeppet, så det går först när du säger till.</p>';
+      h = '<div class="sg-text"><p>' + (med.length ? med.map(function (id) { return e(BL.FOLK[id].kort); }).join(', ').replace(/, ([^,]*)$/, ' och $1') + ' är med dig.' : 'Du är ensam.') + ' På däck går ' + kvar + (kvar === 1 ? ' vakt.' : ' vakter.') + (S.larm ? ' De väntar på er.' : ' De har inte sett er.') + '</p></div><div class="ka-stora"><button class="mo-b gron" data-a="borda">Upp för repstegen ›</button></div>'; void borta;
       panel.innerHTML = h; byggd = false;
     } else if (S.fas === 'dack' || S.fas === 'klart' || S.fas === 'kniv') {
       if (!byggd) {
-        panel.innerHTML = '<div class="ka-lage"><span data-m="lagetext"></span><div class="ka-larm"><span class="ka-liten">Larmet</span><div class="ka-matare"><i data-m="larm"></i></div></div><div class="ka-ankar"><div><span data-m="ankartext" class="ka-liten"></span><div class="ka-matare"><i data-m="ankare" style="background:#8fd08a"></i></div></div><span data-m="vevknapp"></span></div></div>' +
-          '<div class="ka-folk" data-m="folk"></div><div data-m="vald" class="ka-vald"></div><div class="ka-order" data-m="order"></div><div class="ka-grupp" data-m="grupp"></div>' +
-          '<div class="ka-egen"><textarea data-m="text" rows="2" maxlength="400" placeholder="Egen order, till exempel: Ramón kilar luckorna, Silvestre tar vakten i aktern, resten väntar" aria-label="Egen order"></textarea><div class="ka-egenkn">' + (H && H.kanRost && H.kanRost() ? '<button class="mo-b liten" data-a="mik" aria-label="Prata in ordern">🎤</button>' : '') + '<button class="mo-b liten gron" data-a="egen">Ge order</button></div></div><div class="ka-liten" data-m="svar" aria-live="polite"></div>';
+        // telefonen: läget i ord, två mätare och tre knappar. Den som är klok just nu lyser.
+        panel.innerHTML = '<div class="ka-lage"><span data-m="lagetext"></span><div class="ka-larm"><span class="ka-liten">Larmet</span><div class="ka-matare"><i data-m="larm"></i></div></div><div class="ka-larm"><span class="ka-liten">Ankaret</span><div class="ka-matare"><i data-m="ankare" style="background:#8fd08a"></i></div></div></div><div class="ka-stora" data-m="grupp"></div>';
         byggd = true;
-        var ta = panel.querySelector('[data-m=text]'); ta.addEventListener('focus', function () { S.skriver = true; }); ta.addEventListener('blur', function () { S.skriver = false; }); ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); egen(); } });
       }
       uppdatera();
     } else { panel.innerHTML = ''; byggd = false; }
@@ -291,12 +287,18 @@ Mo.spel.kanoter = function (opt) {
     if (at) at.textContent = D.loss ? (D.rorsman ? kort(D.rorsman) + ' styr mot er strand.' : 'Kanoterna drar ensamma. Ingen står vid rodret.') : D.vevar ? (tunga < 3 ? 'Kättingen går in, sakta. Fler vid spakarna!' : 'Kättingen går in.') : D.veva ? 'Spelet väntar på folk.' : 'Ankaret ligger kvar.';
     var vk = q('vevknapp'); if (vk) { var vh = !D.veva && !D.loss && !klart ? '<button class="mo-b liten rod" data-a="veva">Lätta ankar!</button>' : ''; if (vk._h !== vh) { vk.innerHTML = vh; vk._h = vh; } }
     var fo = q('folk'); if (fo) { var hh = D.man.map(function (m) { var txt = m.id === 'du' && !S.igang ? 'väntar på backen' : BL.lage(D, m); return '<button class="ka-man' + (m.id === S.vald ? ' vald' : '') + (m.nere ? ' nere' : '') + (m.strid != null ? ' strid' : '') + '" data-a="valj" data-p="' + m.id + '"' + (m.nere ? ' disabled' : '') + '><img alt="" src="' + BR.portratt(m.id, 34) + '"><span><b>' + e(kort(m.id)) + '</b><small>' + e(txt) + '</small></span></button>'; }).join(''); if (fo._h !== hh) { var sl = fo.scrollLeft; fo.innerHTML = hh; fo._h = hh; fo.scrollLeft = sl; } }
+    var gr = q('grupp');
+    if (gr) {
+      var vk2 = BL.vakterKvar(D).length, lk2 = D.luckor.filter(function (l) { return l.kil >= 1; }).length, nu2 = !D.vakna && vk2 ? 'tyst' : lk2 < 3 && !D.veva ? 'luckor' : 'ankar', hs = '';
+      if (!klart && !D.loss) hs = [['tyst', 'Ta vakterna', 'Tyst, med kniv'], ['luckor', 'Kila luckorna', lk2 + ' av 3 är stängda'], ['ankar', 'Lätta ankar!', D.veva ? 'Kättingen går in' : 'Det väcker alla ombord']].map(function (x) { return '<button class="mo-b' + (x[0] === nu2 ? ' gron pm-nu' : '') + (S.pmPlan === x[0] ? ' pa' : '') + '" data-a="plan" data-p="' + x[0] + '">' + x[1] + '<small>' + x[2] + '</small></button>'; }).join('');
+      if (!klart && D.vakna && BL.kanSvara(D)) hs += '<button class="mo-b" data-a="svara">Ropa på portugisiska<small>Lugnar dem en stund. Går en gång.</small></button>';
+      if (gr._h !== hs) { gr.innerHTML = hs; gr._h = hs; }
+    }
     if (latt) return;
     var vm = BL.mannen(D, S.vald); if (!BL.kan(vm)) { var nasta = BL.uppe(D)[0]; S.vald = nasta ? nasta.id : null; vm = nasta; }
     var ve = q('vald'), oe = q('order'), ge = q('grupp');
     if (ve) ve.innerHTML = vm ? (vm.id === 'du' ? '<b>Du själv.</b> Möter du en vakt avgör du det med egen hand.' : '<b>' + e(BL.FOLK[vm.id].namn) + '.</b> ' + e(BL.FOLK[vm.id].formaga)) : '';
     if (oe) oe.innerHTML = vm && !klart ? BL.SYSSLOR.filter(function (s) { return !(s === 'folj' && vm.id === 'du') && !(s === 'ankare' && D.loss) && !(s === 'vakt' && !BL.vakterKvar(D).length); }).map(function (s) { return '<button class="mo-b liten' + (vm.order.typ === s ? ' pa' : '') + '" data-a="order" data-p="' + s + '">' + (s === 'vakt' && vm.id === 'du' ? 'Ta en vakt själv' : SYSSLA[s]) + '</button>'; }).join('') : '';
-    if (ge) ge.innerHTML = klart ? '' : '<button class="mo-b liten" data-a="plan" data-p="tyst" title="' + e(BL.PLANER.tyst.text) + '">Alla: ' + BL.PLANER.tyst.namn.toLowerCase() + '</button><button class="mo-b liten" data-a="plan" data-p="luckor" title="' + e(BL.PLANER.luckor.text) + '">Alla: luckorna</button>' + (BL.kanSvara(D) ? '<button class="mo-b liten" data-a="svara" title="Práctico ropar något lugnande på portugisiska. En gång.">Práctico svarar</button>' : '');
   }
   function kvittera(gjort, tolk, ai) {
     var D = S.D, sagt = [], n = 0;
@@ -323,7 +325,7 @@ Mo.spel.kanoter = function (opt) {
     else if (!D || D.slut || S.fas !== 'dack') return;
     else if (a === 'valj') { S.vald = p; M.ljud.klick(); uppdatera(); }
     else if (a === 'order') { if (S.vald && BL.order(D, S.vald, p)) kvittera([{ id: S.vald, typ: p }]); if (S.vald === 'du') { S.igang = true; uppdatera(); } }
-    else if (a === 'plan') kvittera(BL.utfor(D, BL.plan(D, p)));
+    else if (a === 'plan') { S.pmPlan = p; kvittera(BL.utfor(D, BL.plan(D, p))); BL.order(D, 'du', p === 'tyst' ? 'vanta' : p === 'luckor' ? 'lucka' : 'ankare'); S.igang = true; uppdatera(); }
     else if (a === 'veva') { if (BL.lattaAnkar(D)) { if (!D.man.some(function (x) { return BL.kan(x) && x.order.typ === 'ankare'; })) sag('', 'Ingen står vid ankarspelet. Skicka dit någon.', 3.4, 2); else sag('', 'Nu. Lätta ankar!', 2.4, 2); S.igang = true; M.ljud.klick(); uppdatera(); } }
     else if (a === 'svara') { if (BL.svara(D)) { handelser(M); uppdatera(); } }
     else if (a === 'egen') egen();
@@ -430,7 +432,7 @@ Mo.spel.kanoter = function (opt) {
     // ankarkättingen uppströms
     if (!D || !D.loss) { c.strokeStyle = '#59607a'; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(sv, su - 4); c.lineTo(sv + 2, su - 170); c.stroke(); c.setLineDash([]); }
     // lyktornas ljus
-    if (S.fas === 'drift') { SNAR.forEach(function (q) { c.strokeStyle = '#3a3226'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(q.v - 12, q.u + 8); c.lineTo(q.v + 10, q.u - 9); c.moveTo(q.v + 2, q.u - 3); c.lineTo(q.v + 14, q.u + 6); c.moveTo(q.v - 4, q.u + 2); c.lineTo(q.v - 13, q.u - 8); c.stroke(); c.strokeStyle = 'rgba(190,206,230,.3)'; c.lineWidth = 1.2; c.beginPath(); c.arc(q.v, q.u + 14, 13, 0.3, 2.84); c.stroke(); });
+    if (S.fas === 'drift') { SNAR.forEach(function (q) { c.strokeStyle = '#a08a62'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(q.v - 12, q.u + 8); c.lineTo(q.v + 10, q.u - 9); c.moveTo(q.v + 2, q.u - 3); c.lineTo(q.v + 14, q.u + 6); c.moveTo(q.v - 4, q.u + 2); c.lineTo(q.v - 13, q.u - 8); c.stroke(); c.strokeStyle = 'rgba(190,206,230,.3)'; c.lineWidth = 1.2; c.beginPath(); c.arc(q.v, q.u + 14, 13, 0.3, 2.84); c.stroke(); });
       S.ljus.forEach(function (l) { var p = kon(c, l, t, tek.skog); if (l.typ === 'fast' || l.typ === 'bat') vaktbat(c, l, t, p); }); }
     // däcket: luckor, ankarspel, ratt, vakter och de egna
     if (lyse) {
@@ -465,7 +467,7 @@ Mo.spel.kanoter = function (opt) {
     if (S.fas === 'drift' || S.fas === 'forbi') {
       c.strokeStyle = 'rgba(200,190,150,.3)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(S.v - 24, S.u); c.quadraticCurveTo(S.v, S.u + 9, S.v + 24, S.u); c.stroke();
       [-24, 24].forEach(function (o, n) { kanot(c, S.v + o, S.u, 1, S.paddlar, t, 0.31 + n * 0.2); });
-      if (!S.lyst) { c.strokeStyle = 'rgba(214,224,240,.22)'; c.lineWidth = 1.2; c.setLineDash([4, 7]); c.beginPath(); c.ellipse(S.v, S.u, 50, 30, 0, 0, 7); c.stroke(); c.setLineDash([]); }
+      if (!S.lyst) { c.strokeStyle = 'rgba(214,224,240,.6)'; c.lineWidth = 2; c.setLineDash([4, 7]); c.beginPath(); c.ellipse(S.v, S.u, 50, 30, 0, 0, 7); c.stroke(); c.setLineDash([]); }
       for (i = 1; i < 4; i++) { var fu = S.u - i * 210, fv = S.v * (1 - i * 0.12) + Math.sin(t * 0.4 + i) * 10; if (!S.larm || i < 2) [-24, 24].forEach(function (o, n) { kanot(c, fv + o, fu, 1, S.paddlar, t + i, 0.5 + i * 0.1 + n * 0.2); }); }
       if (S.lyst) { c.strokeStyle = 'rgba(255,' + (S.paddlar ? '110,90' : '226,150') + ',.85)'; c.lineWidth = 2; c.beginPath(); c.ellipse(S.v, S.u, 50, 30, 0, 0, 7); c.stroke(); }
     } else if (S.fas !== 'sprangd' || S.slutT < 0.4) {
@@ -485,8 +487,8 @@ Mo.spel.kanoter = function (opt) {
       c.fillStyle = 'rgba(232,224,200,.55)'; c.font = 'italic 12.5px Georgia, serif'; c.fillText(Math.max(0, Math.round((UB - S.u) / STROM)) + ' s till stäven', B / 2, by + 44);
     }
     var ty = H - (S.fas === 'drift' ? 86 : (por ? H - (46 + (H - 46) * andel()) + 40 : 60));
-    S.text.forEach(function (f2, n) { var a = U.klam(Math.min(f2.t / 0.25, (f2.T - f2.t) / 0.6), 0, 1), bred = Math.min(por || S.fas === 'drift' ? B - 28 : B * 0.58 - 24, 520), cx = S.fas === 'drift' || por ? B / 2 : B * 0.29; c.globalAlpha = a; c.font = 'italic 16px Georgia, serif'; var rad = (f2.vem ? f2.vem + ': ' : '') + f2.s, ord = rad.split(' '), rader = [], nu = ''; ord.forEach(function (o) { if (c.measureText(nu + ' ' + o).width > bred - 24 && nu) { rader.push(nu); nu = o; } else nu = nu ? nu + ' ' + o : o; }); rader.push(nu);
-      var hh = rader.length * 21 + 12, y0 = ty - n * 0 - hh - (S.text.length - 1 - n) * (hh + 6); c.fillStyle = 'rgba(8,11,18,.82)'; U.rund(c, cx - bred / 2, y0, bred, hh, 8); c.fill(); c.fillStyle = f2.vem ? '#f0d48a' : '#e4e8f0'; rader.forEach(function (r2, q) { c.fillText(r2, cx, y0 + 17 + q * 21); }); c.globalAlpha = 1; });
+    S.text.forEach(function (f2, n) { var a = U.klam(Math.min(f2.t / 0.25, (f2.T - f2.t) / 0.6), 0, 1), bred = Math.min(por || S.fas === 'drift' ? B - 28 : B * 0.58 - 24, 520), cx = S.fas === 'drift' || por ? B / 2 : B * 0.29; c.globalAlpha = a; c.font = '500 19px system-ui, sans-serif'; var rad = (f2.vem ? f2.vem + ': ' : '') + f2.s, ord = rad.split(' '), rader = [], nu = ''; ord.forEach(function (o) { if (c.measureText(nu + ' ' + o).width > bred - 24 && nu) { rader.push(nu); nu = o; } else nu = nu ? nu + ' ' + o : o; }); rader.push(nu);
+      var hh = rader.length * 26 + 12, y0 = ty - n * 0 - hh - (S.text.length - 1 - n) * (hh + 6); c.fillStyle = 'rgba(8,11,18,.88)'; U.rund(c, cx - bred / 2, y0, bred, hh, 8); c.fill(); c.fillStyle = f2.vem ? '#f0d48a' : '#e4e8f0'; rader.forEach(function (r2, q) { c.fillText(r2, cx, y0 + 20 + q * 26); }); c.globalAlpha = 1; });
   }
   var def = {
     id: 'kanoter', titel: 'Kanoterna',
@@ -507,7 +509,7 @@ Mo.spel.kanoter = function (opt) {
     stang: function () { if (rost) { try { rost.stopp(); } catch (e2) {} rost = null; } },
     borja: function (m) {
       m.ljud.slinga('flod', 380, 0.5, 'lowpass'); m.ljud.styrka('flod', 0.06, 1.5);
-      if (!Mo.TEST && !folkVisat) { folkVisat = true; m.kort(folkkort(), [['Ut på floden ›', function () { m.fortsatt(); }, 'gron']]); }
+      void folkVisat; void folkkort;      // telefonen: ut på floden direkt
     },
     steg: function (m, dt) {
       S.t += dt; rostSteg(dt); S.text = S.text.filter(function (f) { f.t += dt; return f.t < f.T; }); S.fx = S.fx.filter(function (f) { f.t += dt; return f.t < f.T; });

@@ -106,3 +106,27 @@ html.pm #pm-rad { font-size: 20px; font-style: normal; color: #fbf3dc; min-heigh
 /* undertexterna: rak och tydlig stil som går att läsa i en bil som skumpar */
 html.pm .sg-text p, html.pm #pm-mellan.berattar .pm-ett, html.pm #av-rot #av-prat p, html.pm #av-rot #av-replik span, html.pm .mo-toast { font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-style: normal !important; font-weight: 500; letter-spacing: .002em; }
 html.pm .sg-text p { font-size: 20px; line-height: 1.36; }
+
+/* kanoterna: tre stora knappar på däck */
+.ka-panel .ka-lage { font: 500 19px/1.3 system-ui, sans-serif; } .ka-panel .ka-lage > span { display: block; min-height: 2.6em; color: #fbf3dc; }
+.ka-panel .ka-liten { font-size: 16px; min-width: 68px; } .ka-panel .ka-larm .ka-matare { flex: 1; height: 12px; }
+.ka-stora { display: flex; flex-direction: column; gap: 6px; margin-top: auto; } .ka-stora .mo-b { min-height: 50px; padding: 4px 10px; width: 100%; font-size: 19px; line-height: 1.15; } .ka-stora .mo-b small { display: block; font: 15px/1.2 system-ui, sans-serif; opacity: .85; }
+.ka-stora .mo-b.pa { outline: 2px solid #f0d48a; }
+.ka-panel.sida .ka-stora .mo-b { min-height: 46px; }
+/* koleran: fyra vattenplatser, var sin knapp */
+.ko-panel .ko-rull { display: flex; flex-direction: column; padding: 8px 10px 6px; overflow: hidden; }
+.ko-besked { flex: 1; min-height: 0; overflow-y: auto; font: 500 17px/1.3 system-ui, sans-serif; color: #fbf3dc; } .ko-besked b { color: var(--guld); font-weight: 600; }
+.ko-platser { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 6px; }
+html.pm .ko-ruta { position: relative; min-height: 56px; padding: 5px 6px 5px 24px; text-align: left; line-height: 1.15; } .ko-ruta i { position: absolute; left: 8px; top: 12px; width: 11px; height: 11px; border-radius: 50%; } .ko-ruta b { display: block; font: 600 16px/1.2 system-ui, sans-serif; } .ko-ruta small { display: block; font: 14px/1.2 system-ui, sans-serif; opacity: .9; }
+.ko-ruta.stangd { background: #5a2018; border-color: #c8603c; }
+.ko-fot .mo-b.liten { min-height: 54px; font-size: 19px; padding: 0 20px; } .ko-fot .ko-kvar { font-size: 16px; }
+
+/* kajmanjakten */
+#s-jakt { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0b0a08; z-index: 5; }
+#j-box { position: relative; flex: 1; min-height: 0; touch-action: none; } #j-duk { display: block; touch-action: none; }
+.pm-ikon { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; width: 46px; height: 44px; border-radius: 9px; border: 1px solid var(--kant); background: rgba(24,18,10,.82); color: var(--papper); font-size: 20px; }
+#j-under { flex: none; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); background: #14100a; border-top: 1px solid var(--kant); }
+#j-text { font: 500 20px/1.3 system-ui, sans-serif; color: #fbf3dc; min-height: 2.6em; margin-bottom: 8px; }
+#j-stor { min-height: 76px; touch-action: none; } #j-stor:disabled { opacity: .4; }
+#j-slut { position: absolute; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); background: #221a0f; border: 1px solid var(--kant); border-radius: 14px; padding: 16px; } #j-slut h2 { margin: 0 0 6px; font-size: 28px; font-weight: normal; color: #ffe9b0; } #j-slut p { font: 500 19px/1.4 system-ui, sans-serif; margin: 0 0 14px; }
+.pm-knapp.stor { text-align: center; font-size: 23px; min-height: 66px; }

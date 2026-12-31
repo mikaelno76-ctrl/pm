@@ -24,7 +24,7 @@ PM.STOPP = {
   natten: { typ: 'mo', namn: 'Natten i skogen', min: 6, slag: 'Rysare', ett: 'En patrull kom inte tillbaka. Det enda som hördes var en vissling.', gor: [['lyssna', 'Bäst med ljud. Allt som sägs står också i text.'], ['val', 'Skogen har regler. Välj klokt.']] },
   jakt: { typ: 'jakt', namn: 'Kajmanjakten', min: 2, slag: 'Pricka rätt ögonblick', ett: 'Kvällsmat med tänder. Tre man, en fackla och ett rep.', gor: [['tryck', 'Kasta lazon när ögonen lyser.'], ['tid', 'Tryck igen när ringarna möts.']] },
   pampan: { typ: 'mo', namn: 'Lansar mot gevär', min: 2, slag: 'Våga vänta', ett: 'Sextio ryttare mot fyrahundra gevär. Men gevär måste laddas om.', gor: [['val', 'Locka fram deras salva.'], ['tid', 'Anfall medan de laddar om.']] },
-  kanoter: { typ: 'mo', namn: 'Ta pansarskeppet', min: 7, slag: 'Äventyr i fyra delar', ett: 'Fem man i kanoter ska ta ett pansarskepp. Med båge, kniv och rep.',
+  kanoter: { typ: 'mo', namn: 'Ta pansarskeppet', min: 7, slag: 'Äventyr i fyra delar', ett: 'Sex man i kanoter ska ta ett pansarskepp. Med kniv och rep.',
     gor: [['hall', 'Håll fingret där du vill paddla. Släpp och driv.'], ['tid', 'Ligg still när ljuset sveper över er.'], ['val', 'Styr mot skeppets stäv.']] },
   kolera: { typ: 'mo', namn: 'Vem dödar soldaterna?', min: 5, slag: 'Deckare', ett: 'Folk dör i lägret och ingen vet varför. Hitta källan innan den hittar fler.',
     gor: [['tryck', 'Tryck på ett kompani och hör hur de lever.'], ['val', 'Tryck på en vattenplats för att stänga den.'], ['tid', 'Varje natt kostar liv.']] },

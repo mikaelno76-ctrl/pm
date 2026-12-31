@@ -9,9 +9,9 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U, R = FT.BordRit, B = FT.Bord, BU = FT.B
 // En rad text i bildens nederkant (eller överkant), med mörk platta bakom
 function skylt(c, G, text, o) {
   o = o || {}; if (!text) return; var b = Math.min(G.B - 24, 560), x = G.B / 2, y = o.topp ? 64 : G.H - (o.y || 74);
-  c.save(); c.globalAlpha = o.a == null ? 1 : o.a; c.font = (o.kursiv === false ? '' : 'italic ') + (o.px || 16) + 'px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.save(); c.globalAlpha = o.a == null ? 1 : o.a; c.font = '500 20px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   var ord = String(text).split(' '), rader = [], nu = ''; ord.forEach(function (w) { if (c.measureText(nu + ' ' + w).width > b - 28 && nu) { rader.push(nu); nu = w; } else nu = nu ? nu + ' ' + w : w; }); rader.push(nu);
-  var h = rader.length * 22 + 12; c.fillStyle = 'rgba(6,9,14,.78)'; U.rund(c, x - b / 2, y - h / 2, b, h, 8); c.fill(); c.fillStyle = o.farg || '#e9e4d2'; rader.forEach(function (r, i) { c.fillText(r, x, y - h / 2 + 17 + i * 22); });
+  var h = rader.length * 27 + 14; if (!o.topp) y = Math.min(y, G.H - h / 2 - 16); c.fillStyle = 'rgba(6,9,14,.86)'; U.rund(c, x - b / 2, y - h / 2, b, h, 8); c.fill(); c.fillStyle = o.farg || '#e9e4d2'; rader.forEach(function (r, i) { c.fillText(r, x, y - h / 2 + 21 + i * 27); });
   c.restore();
 }
 BU.skylt = skylt;
@@ -178,7 +178,7 @@ BU.Kniv = function (x) {
   st.rita = function (mm, c) {
     var g = { B: mm.B, H: mm.H }; R.kniv(c, g, st);
     if (st.radT > 0) skylt(c, g, st.rad, { topp: true, a: Math.min(1, st.radT * 2), farg: '#ffd6c0' });
-    var tip = st.fas === 'smyg' ? 'Håll för att smyga. Stå still när han vänder sig om. Går du för länge i ett sträck knarrar plankorna.' : st.fas === 'hugg' ? 'Tryck när ringen ligger i det ljusa bandet.' : st.fas === 'kamp' && !st.vaktNere ? 'Tryck i samma ögonblick som bajonetten blänker.' : '';
+    var tip = st.fas === 'smyg' ? 'Håll fingret nere för att smyga. Släpp när han vänder sig om.' : st.fas === 'hugg' ? 'Tryck när ringen ligger i det ljusa bandet.' : st.fas === 'kamp' && !st.vaktNere ? 'Tryck i samma ögonblick som bajonetten blänker.' : '';
     if (tip && (st.tips > 0 || st.fas !== 'smyg')) skylt(c, g, tip, { y: 60, px: 14, a: st.fas === 'smyg' ? Math.min(1, st.tips) : 0.92 });
     if ((x.sar || 0) + sar > 0 && st.fas !== 'fall') { c.font = '13px Georgia, serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e08a7a'; c.fillText('Du är sårad', 14, 64); }
   };

@@ -112,7 +112,7 @@ PM.kor = function (id) {
   nu = id; var m = $('pm-mellan'); if (m) m.remove(); if (FT.Tal) FT.Tal.tyst(); $('pm').style.display = 'none'; ligg(s.ligg); rikta(); bak();
   if (s.typ === 'prolog') FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { klar({}); } });
   else if (s.typ === 'sida') { L.sist = id; spara(); location.href = s.url; }
-  else if (s.typ === 'jakt') FT.Jakt.starta(function () { klar({}); });
+  else if (s.typ === 'jakt') FT.Jakt.starta(klar);
   else if (s.typ === 'av') AV.starta({ fritt: true, bara: 'flod', klar: function (r) { klar(r); } });
   else if (s.typ === 'match') AV.starta({ fritt: true, strid: true, hjalte: 'bloom', ovning: PM.MATCH, titel: s.namn, klar: function (r) { klar(r); } });
   else {
@@ -126,7 +126,7 @@ var lagd = false;
 function bak() { if (lagd || TEST) return; try { history.pushState({ pm: 1 }, ''); lagd = true; } catch (e) {} }
 addEventListener('popstate', function () {
   lagd = false;
-  if (nu) { bak(); var p = document.querySelector('#mo [data-mo=paus], #av-paus, #ark-menu, #kt-over'); if (p && !document.querySelector('.mo-lager')) p.click(); }
+  if (nu) { bak(); var p = document.querySelector('#mo [data-mo=paus], #av-paus'); if (p && !document.querySelector('.mo-lager')) p.click(); else if (nu === 'jakt') { $('j-ut').click(); } }
   else if ($('pm-mellan')) PM.hem();
 });
 var d = /[?&]spel=([a-z_]+)/.exec(q); PM.hem(); if (d && PM.STOPP[d[1]]) { if (/[?&]direkt=1/.test(q)) PM.kor(d[1]); else PM.stopp(d[1]); }

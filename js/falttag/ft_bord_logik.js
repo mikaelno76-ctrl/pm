@@ -47,6 +47,9 @@ B.SLINGA = [[-18, 14], [18, 14], [20, 150], [18, 286], [-18, 286], [-20, 150]]; 
 B.P = { larmTyst: 0.006, larmVaken: 0.028, vaknar: 0.4, utfall: [14, 17, 20], vakenVid: 0.7, horRop: 90, uppe: 2, maxVakter: 9, ankarTid: 80, ankarMax: 4, strom: 40, paddel: 0.006, roder: 0.010,
   larmTid: 15, larmTidEnsam: 45, salva: 6, salvaTraff: 0.24, rackhall: 700, banken: 2200, stal: 1.5, vaktFart: 0.03, jaktFart: 30, syn: 55, upptack: 0.5, strid: 0.24,
   rop: 0.10, sedd: 0.12, kilLjud: 0.02, svar: 0.3, lugn: 6, nara: 9, sarad: 0.6, snubbla: 5, tung: 0.012, hor: 40, skottHall: 70, skottTraff: 0.35, skottLarm: [0.3, 0.12], ladda: 7 };
+// Telefonen: tre knappar i stället för tjugo, så männen klarar mer själva. Larmet växer långsammare och kilarna sitter längre.
+B.P.larmVaken = 0.014; B.P.larmTyst = 0.003; B.P.strid = 0.13; B.P.utfall = [26, 30, 34]; B.P.larmTid = 24; B.P.salvaTraff = 0.14; B.P.ankarTid = 60; B.P.uppe = 1; B.P.maxVakter = 5; B.P.upptack = 0.3;
+B.ORDNING.forEach(function (id) { var f = B.FOLK[id]; f.kil = Math.min(f.kil, 2.4); f.hall = Math.max(f.hall, 45); f.kraft = f.kraft ? f.kraft * 1.5 : 0; });
 
 // Vilka som kom fram. fangst: 'hel' (repet tog mitt i) eller 'halv' (bara din egen kanot). folj: 0–2 kanotpar till bakom er.
 B.ombord = function (fangst, folj) {

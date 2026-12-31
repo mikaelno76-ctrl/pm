@@ -451,7 +451,7 @@ function ritaStrid(M, c, hz, t) {
 }
 function rita(M, c) {
   var S = M.s, hz = M.H * (M.portratt ? 0.3 : 0.42), s = Math.max(0.7, Math.min(M.B / 560, M.H / 640)), t = lugn() ? 0 : M.t;
-  if (S.fas !== 'strid') ritaRitt(M, c, hz, s, t); else ritaStrid(M, c, hz, t);
+  if (!S.B) ritaRitt(M, c, hz, s, t); else ritaStrid(M, c, hz, t);
 }
 
 var DEF = {
@@ -475,7 +475,7 @@ var DEF = {
     M.dom('');
   },
   // telefonen: ritten är struken. Varela säger hur det går till, och sedan börjar striden.
-  borja: function (M) { var S = M.s; S.R = { tid: 7.5, ork: 88, vatten: 80, ryttare: 60, logg: [] }; S.etapp = ETAPPER.length; S.vag = S.vagMal = 1; framme(M); },
+  borja: function (M) { var S = M.s; S.R = { tid: 7.5, ork: 88, vatten: 80, ryttare: 60, logg: [] }; S.etapp = ETAPPER.length; S.vag = S.vagMal = 1; framme(M); var R = S.R; S.t0 = M.t; S.B = { ryttare: R.ryttare, start: R.ryttare, pos: 0, anfall: false, laddat: true, ladd: 0, laddtid: (S.lage === 'sent' ? 3.4 : 7.5) * (S.marg || 1), kors: (4 + (100 - R.ork) * 0.04) / (S.marg || 1), vind: S.lage === 'forst' ? 1 : S.lage === 'jamnt' ? 0.65 : 0.25, lock: 0, tid: 0, salvor: 0, slut: null, blixt: 0 }; },
   steg: function (M, dt) {
     var S = M.s; if (S.fas !== 'strid') { S.vag += ((S.vagMal || 0) - S.vag) * Math.min(1, dt * 1.5); return; }
     var b = S.B; if (b.slut) { b.efter += dt; if (b.efter > 1.6) stridSlut(M); return; }
