@@ -10,6 +10,11 @@ function $(id) { return document.getElementById(id); }
 var L = { klara: {}, sist: null };
 try { var sp = JSON.parse(localStorage.getItem(NYCKEL)); if (sp && sp.klara) L = sp; } catch (e) {}
 function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(L)); } catch (e) {} }
+// Anonym statistik till adminappen: hur långt ett besök kommer. klaraNu = hur många spel som spelats klart under besöket.
+var klaraNu = 0;
+function steg(namn) { if (!TEST && window.Tratt) window.Tratt.steg(namn); }
+function nyttBesok() { klaraNu = 0; if (!TEST && window.Tratt) { window.Tratt.start('pm'); steg('oppnad'); } }
+nyttBesok();
 function ljudPa() { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } }
 // nästa spel som inte är spelat, i resans ordning efter det senaste
 function nasta(efter) {
@@ -62,7 +67,7 @@ PM.hem = function () {
     (s ? '<button class="pm-knapp gron stor" data-a="spela" data-id="' + id + '">' + (n ? 'Fortsätt' : 'Spela') + '<small>' + esc(s.namn) + ', ' + s.min + ' min</small></button>' : '<p class="pm-alla">Du har spelat allihop. Välj en favorit och slå dig själv.</p>') +
     '<div class="pm-ljudrad"><button class="pm-knapp mitt" data-a="ljud">' + (ljudPa() ? '🔊 Ljudet är på' : '🔇 Ljudet är av') + '</button></div>' +
     '<h2>Alla spel</h2><div class="pm-rutnat">' + PM.LISTA.map(kort).join('') + '</div>' +
-    '<p class="pm-fot">Kriget pågick 1864 till 1870, och Paraguay miste en stor del av sitt folk. Personerna i elitstyrkan är påhittade.</p>' +
+    '<p class="pm-fot">Kriget pågick 1864 till 1870, och Paraguay miste en stor del av sitt folk. Personerna i elitstyrkan är påhittade.</p><p class="pm-fot">Anonym statistik: sidan räknar bara hur långt man kommer. Inga kakor, inget namn, inget klockslag.</p>' +
     '<div class="pm-lankar">' + (navigator.share ? '<button class="pm-lank" data-a="dela">Skicka länken till mig själv</button>' : '') + (n ? '<button class="pm-lank" data-a="ny">Ny spelare, börja om</button>' : '') + '</div></div>';
   $('pm').style.display = ''; scrollTo(0, 0);
 };
@@ -71,16 +76,19 @@ $('pm').addEventListener('click', function (ev) {
   if (a === 'ljud') { try { localStorage.setItem('falttag_resa_ljud', ljudPa() ? 'av' : 'pa'); } catch (e) {} b.textContent = ljudPa() ? '🔊 Ljudet är på' : '🔇 Ljudet är av'; return; }
   if (a === 'dela') { try { navigator.share({ title: 'Paraguay 1864', url: location.href.split('?')[0] }).catch(function () {}); } catch (e) {} return; }
   PM.vakna();
-  if (a === 'ny') { L = { klara: {}, sist: null }; spara(); PM.hem(); } else PM.stopp(a === 'spela' ? b.dataset.id : b.dataset.stopp);
+  if (a === 'ny') { L = { klara: {}, sist: null }; spara(); try { localStorage.removeItem('pm_betyg'); } catch (e) {} nyttBesok(); PM.hem(); } else PM.stopp(a === 'spela' ? b.dataset.id : b.dataset.stopp);
 });
 
 // ═════════ Ett spels egen sida: bild, en mening, vad fingret gör, Spela ═════════
-PM.stopp = function (id) {
+PM.stopp = function (id, efter) {      // efter = man har just spelat klart ett spel
   var g = $('pm-mellan'); if (g) g.remove(); ligg(false); nu = null; bak();
   var d = document.createElement('div'), s = PM.STOPP[id], I = PM.INTRO[id]; d.id = 'pm-mellan'; d.setAttribute('role', 'dialog');
   if (!s) d.innerHTML = '<div class="pm-bild" style="background-image:url(bild/duellen.jpg)"></div><div class="pm-ner"><h2>Det var alla</h2><p>Tack för sällskapet genom Paraguay. Vill du spela något en gång till finns allt kvar på startsidan.</p><button class="pm-knapp gron mitt" data-a="hem">Till startsidan</button></div>';
   else d.innerHTML = '<div class="pm-bild" style="background-image:url(bild/' + id + '.jpg)"></div><div class="pm-ner"><p class="pm-stopp">' + esc(s.slag) + ', ' + s.min + ' min</p><h2>' + esc(s.namn) + '</h2><p class="pm-ett" aria-live="polite">' + esc(s.ett) + '</p>' + PM.gor(id) +
       '<button class="pm-knapp gron mitt" data-a="spela">' + (s.vuxen ? 'Jag är över 18, spela' : 'Spela') + '</button><div class="pm-tva">' + (I ? '<button class="pm-knapp" data-a="beratta">Berätta först</button>' : '') + '<button class="pm-knapp" data-a="hem">Alla spel</button></div></div>';
+  if (s) steg('valde');
+  var betyg = efter && window.Betyg && window.Betyg.ruta({ spel: 'pm', rubrik: 'Vad ger du spelen hittills?', nyckel: 'pm_betyg' });
+  if (betyg) d.querySelector('.pm-ner').appendChild(betyg);
   document.body.appendChild(d); $('pm').style.display = 'none';
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'), a = b && b.dataset.a;
@@ -100,7 +108,7 @@ PM.stopp = function (id) {
 };
 function klar(res) {
   var id = nu; nu = null; ligg(false); if (!id) return PM.hem();
-  if (res) { L.klara[id] = 1; L.sist = id; spara(); PM.stopp(nasta(id)); } else PM.hem();
+  if (res) { L.klara[id] = 1; L.sist = id; spara(); klaraNu++; if (klaraNu === 1 || klaraNu === 2 || klaraNu === 4) steg('klar_' + klaraNu); PM.stopp(nasta(id), true); } else PM.hem();
 }
 PM.klar = klar;
 PM.nastaText = function () { var n = nu && nasta(nu); return n ? 'Nästa: ' + PM.STOPP[n].namn + ' ›' : 'Vidare ›'; };
@@ -109,7 +117,7 @@ function krig() {
 }
 PM.kor = function (id) {
   var s = PM.STOPP[id]; if (!s) return PM.hem();
-  nu = id; var m = $('pm-mellan'); if (m) m.remove(); if (FT.Tal) FT.Tal.tyst(); $('pm').style.display = 'none'; ligg(s.ligg); rikta(); bak();
+  nu = id; steg('valde'); steg('start'); var m = $('pm-mellan'); if (m) m.remove(); if (FT.Tal) FT.Tal.tyst(); $('pm').style.display = 'none'; ligg(s.ligg); rikta(); bak();
   if (s.typ === 'prolog') FT.Krita.prolog({ knapp: 'Vidare ›', klar: function () { klar({}); } });
   else if (s.typ === 'sida') { L.sist = id; spara(); location.href = s.url; }
   else if (s.typ === 'jakt') FT.Jakt.starta(klar);

@@ -33,7 +33,7 @@ Slagsmålsspelet `arkad.html` har åldersgräns 18 och kommer aldrig som ”näs
 
 ## För den som ändrar i koden
 
-- Ren HTML och JavaScript, inget byggsteg och inget nät under spelets gång.
+- Ren HTML och JavaScript, inget byggsteg. Under spelets gång skickas bara anonym statistik (`js/mobil/tratt.js`), och betyget om man trycker Skicka (`js/mobil/betyg.js`). Spelen fungerar utan nät. Siffrorna syns i adminappen i repot relationspiloten.
 - `js/mobil/` är mobilens eget: `pm_data.js` (spelen och deras ordning), `pm.js` (startsidan och flödet), `pm.css` (utseendet).
 - `js/falttag/`, `js/aventyr/` och `js/narstrid/` är kopior från Paraguay. Rader som är ändrade för telefonen är märkta med ordet `telefonen` i en kommentar.
 - Rösterna hittas via texten på skärmen. Ändras ett ord i en replik blir den raden tyst.

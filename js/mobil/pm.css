@@ -38,8 +38,10 @@ button { font-family: inherit; }
 #pm-mellan .pm-ner { max-width: 620px; width: 100%; margin: 0 auto; padding: 4px 16px max(18px, env(safe-area-inset-bottom)); }
 #pm-mellan h2 { margin: 2px 0 6px; font-size: 30px; line-height: 1.1; font-weight: normal; color: #ffe9b0; } #pm-mellan p { font: 500 19px/1.4 system-ui, sans-serif; margin: 0 0 14px; } #pm-mellan .pm-stopp { font-size: 16px; margin: 0; }
 .pm-stopp { font-size: 16px; color: #b9c99a; margin: 0; }
+/* betyget, längst ner när ett spel är slut (js/mobil/betyg.js) */
+#pm-mellan .bt { border-top: 1px solid #54452a; padding-top: 14px; } #pm-mellan .bt .bt-rubrik { font-size: 18px; margin: 0 0 4px; } #pm-mellan .bt .bt-not { font-size: 16px; margin: 8px 0 0; }
 .pm-tva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .pm-tva .pm-knapp { font-size: 17px; text-align: center; padding: 12px 8px; min-height: 54px; }
-#pm-mellan .pm-gor { margin: 0 0 16px; } #pm-mellan.berattar .pm-gor, #pm-mellan.berattar .pm-tva, #pm-mellan.berattar .pm-stopp { display: none; } #pm-mellan.berattar .pm-ett { font-size: 21px; line-height: 1.4; min-height: 8.4em; }
+#pm-mellan .pm-gor { margin: 0 0 16px; } #pm-mellan.berattar .pm-gor, #pm-mellan.berattar .bt, #pm-mellan.berattar .pm-tva, #pm-mellan.berattar .pm-stopp { display: none; } #pm-mellan.berattar .pm-ett { font-size: 21px; line-height: 1.4; min-height: 8.4em; }
 .pm-tva.tre { grid-template-columns: 1fr 1fr 1fr; } .pm-tva.tre .pm-knapp { font-size: 16px; padding: 10px 4px; }
 .pm-prickar { display: flex; gap: 7px; margin: 0 0 8px; } .pm-prickar i { width: 100%; max-width: 44px; height: 5px; border-radius: 3px; background: #46381f; } .pm-prickar i.klar { background: #8fbf73; } .pm-prickar i.nu { background: var(--guld); }
 #pm-vrid { position: fixed; inset: 0; z-index: 99999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(12,9,5,.96); text-align: center; padding: 24px; font-size: 22px; line-height: 1.35; }
