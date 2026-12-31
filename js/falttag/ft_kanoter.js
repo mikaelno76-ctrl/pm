@@ -185,10 +185,10 @@ Mo.spel.kanoter = function (opt) {
     var D = S.D, du = BL.mannen(D, 'du');
     if (Mo.TEST && !S.medScener) { S.fas = 'kniv'; return; }      // provspelaren svarar själv med BL.duUtfall eller Mo._test.kniv
     S.fas = 'kniv'; S.sistV = v; S.knivN = (S.knivN || 0) + 1;
-    sub(BU.Kniv({ m: M, ovetande: v.ovetande, hjalp: v.hjalp, stal: !!tek.stal, sar: du.sar, tyg: !D.forst, forsta: S.knivN === 1 }), knivKlar);
+    sub(BU.Kniv({ m: M, ovetande: v.ovetande, hjalp: v.hjalp, stal: !!tek.stal, sar: du.sar, tyg: !D.forst, forsta: S.knivN === 1, fall: S.knivFall || 0 }), knivKlar);
   }
   function knivKlar(res) {
-    var D = S.D; if (res && !res.nere) { S.sistV.ovetande = false; kniv(S.sistV); return; }      // telefonen: den som faller får försöka igen
+    var D = S.D; if (res && !res.nere) { S.knivFall = (S.knivFall || 0) + 1; S.sistV.ovetande = false; kniv(S.sistV); return; }      // telefonen: den som faller får försöka igen
     BL.duUtfall(D, res); handelser(M, true);
     if (D.slut) { S.fas = 'klart'; S.slutT = 0; panelen(); matt(M); } else tillDack();
   }

@@ -35,7 +35,7 @@ PM.STOPP = {
 PM.RESA = ['duellen', 'bron', 'logn', 'floden', 'urquiza', 'vakten', 'passagen', 'natten', 'jakt', 'pampan', 'kanoter', 'kolera'];
 PM.LISTA = PM.RESA.concat(['prolog', 'arkad']);
 // Andelen av höjden som bilden får i de spel som delar skärmen mellan bild och text
-PM.DELAD = { natten: 0.48, bron: 0.5, duellen: 0.44, chile: 0.42, pampan: 0.56 };
+PM.DELAD = { natten: 0.48, bron: 0.4, duellen: 0.44, chile: 0.42, pampan: 0.56 };
 // Hur mycket närmare bilden går i de delade scenerna: k = förstoring, x och y = vad som hamnar i mitten
 PM.ZOOM = { chile: { k: 1.62, x: 0.44, y: 0.44 }, natten: { k: 1.25, x: 0.47, y: 0.42 } };
 // Vänskapsmatchen, texterna ur Chileresan (C.VAKTEN i js/falttag/ft_chile_manus2.js)

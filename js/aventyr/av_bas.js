@@ -298,7 +298,8 @@ function kopplaInmatning() {
   function slapp(e) { if (e.pointerId !== id) return; id = null; I.spak = null; knopp.style.transform = ''; ring.style.left = ring.style.top = ring.style.bottom = ring.style.marginTop = ''; }
   sp.addEventListener('pointerup', slapp); sp.addEventListener('pointercancel', slapp);
   AV._blick($('av-titta'));
-  $('av-prat').addEventListener('click', function (e) { if (e.target.closest('.hoppa')) slutaPrata(); else nastaReplik(); });
+  // telefonen: ett tryck var som helst går vidare i samtalet
+  $('av-rot').addEventListener('click', function (e) { if (!pratar || kortSyns()) return; if (e.target.closest('.hoppa')) slutaPrata(); else if (!e.target.closest('button')) { if (performance.now() - (pratar.t0 || 0) > 350) nastaReplik(); } });
 }
 AV._blick = function (el) {   // dra för att titta. Används också av skjutknappen, så att man kan sikta och skjuta med samma tumme
   var m = {};
@@ -360,7 +361,8 @@ AV.pil = function (v) { var h = $('av-hot'), p = document.createElement('div'); 
 var pratar = null;
 function tala(text, avbryt) {
   var id = AV.MANUS && AV.MANUS.tal && AV.MANUS.tal(text); if (!L_pa() || !window.FT || !FT.Tal || AV.TEST) return;
-  if (id) FT.Tal.spela(id, { avbryt: avbryt }); else if (FT.Tal.sagText) { if (avbryt && FT.Tal.tyst) FT.Tal.tyst(); FT.Tal.sagText(text); }      // övningarna på Chileresan har sina repliker i resans manus: de slås upp på texten
+  if (id) { var hos = pratar, har = pratar && pratar.i, sp = FT.Tal.spela(id, { avbryt: avbryt }); if (sp && sp.then && hos) sp.then(function (ok) { if (ok) setTimeout(function () { if (pratar === hos && pratar && pratar.i === har && !AV.pausad) nastaReplik(); }, 600); }); }      // telefonen: samtalet går vidare av sig självt när rösten är klar
+  else if (FT.Tal.sagText) { if (avbryt && FT.Tal.tyst) FT.Tal.tyst(); FT.Tal.sagText(text); }      // övningarna på Chileresan har sina repliker i resans manus: de slås upp på texten
 }
 // läs upp stycken som står på ett kort eller mitt i bilden, om de finns inspelade
 AV.sag = function (texter) { if (!L_pa() || !window.FT || !FT.Tal || !FT.Tal.sagFlera || AV.TEST) return; FT.Tal.sagFlera([].concat(texter)); };   // spelas bara om rösterna är gjorda
@@ -373,12 +375,12 @@ AV.prat = function (lista, klar) {
 AV.iPrat = function () { return !!pratar; };
 function nastaReplik() {
   if (!pratar) return;
-  pratar.i++;
+  pratar.i++; pratar.t0 = performance.now();
   if (pratar.i >= pratar.l.length) { slutaPrata(); return; }
   var r = pratar.l[pratar.i], v = AV.VEM[r[0]] || {}, p = $('av-prat'), im = p.querySelector('img');
   im.style.display = v.bild ? '' : 'none'; if (v.bild) im.src = ROT + v.bild;
   p.querySelector('b').textContent = v.namn || ''; p.querySelector('p').textContent = r[1];
-  p.querySelector('small').textContent = (AV.PEK ? 'Tryck för att fortsätta' : 'Mellanslag eller klick för att fortsätta') + ' (' + (pratar.i + 1) + ' av ' + pratar.l.length + ')';
+  p.querySelector('small').textContent = 'Tryck för att fortsätta';
   if (AV.Ljud) AV.Ljud.blad();
   tala(r[1], true);
   if (AV.nu && AV.nu.replik) AV.nu.replik(r[0], pratar.i);

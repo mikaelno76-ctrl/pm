@@ -118,7 +118,7 @@ BU.Stege = function (x) {
 // x: { m, ovetande (han vet inte att du finns), hjalp (id på den som är med dig, eller null), stal, sar (sår du redan har), tyg (visa tygbiten när han har fallit), forsta (förklara handgreppen) }
 // svaret: { nere (vakten föll), tyst (utan ett ljud), sar (nya sår du fick) }
 BU.Kniv = function (x) {
-  var m = x.m, st = { t: 0, d: 0, gang: 0, fas: x.ovetande ? 'smyg' : 'kamp', ft: 0, vrid: 0, tell: 0, ring: null, band: x.stal ? [0.2, 0.5] : [0.25, 0.46], hot: 0, glimt: 0, parad: 0, blod: 0, tyg: !!x.tyg, knarr: 0, hjalp: null, jagFall: 0, skada: 0, vaktNere: 0,
+  var m = x.m, st = { t: 0, d: 0, gang: 0, fas: x.ovetande ? 'smyg' : 'kamp', ft: 0, vrid: 0, tell: 0, ring: null, band: [0.15, 0.55], hot: 0, glimt: 0, parad: 0, blod: 0, tyg: !!x.tyg, knarr: 0, hjalp: null, jagFall: 0, skada: 0, vaktNere: 0,
     nere: false, klar: false, res: null, rad: '', radT: 0, tips: x.forsta ? 6 : 2.5 };
   var lyss = { lage: 'gar', t: 2.2 + m.rnd() * 2 }, strak = 0, stegT = 0, rorT = 0, sar = 0, tyst = false, rond = null, pulsT = 0, last = false;
   function sag(t, tid) { st.rad = t; st.radT = tid || 2.6; }
@@ -126,7 +126,7 @@ BU.Kniv = function (x) {
     st.fas = 'kamp'; st.ft = 0; st.ring = null; st.vrid = 0; st.tell = 0; tyst = false; st.dMal = 0.7; nyRond(0.9);
     m.ljud.ton(330, 220, 0.3, 'sawtooth', 0.05); m.ljud.ton(280, 190, 0.35, 'sawtooth', 0.04, 0.12); sag(varfor || 'Alarma!', 2.2);
   }
-  function nyRond(vanta) { rond = { vanta: vanta == null ? 0.5 + m.rnd() * 0.5 : vanta, dra: 0.55 + m.rnd() * 0.5, fon: (x.stal ? 0.4 : 0.3) + (x.hjalp ? 0.06 : 0), t: 0, avgjord: false, last: false }; st.hot = 0; st.glimt = 0; }
+  function nyRond(vanta) { rond = { vanta: vanta == null ? 0.5 + m.rnd() * 0.5 : vanta, dra: 0.9 + m.rnd() * 0.5 + 0.2 * Math.min(3, x.fall || 0), fon: 0.6 + 0.2 * Math.min(3, x.fall || 0)      /* telefonen: längre tid på sig, och ännu längre för den som har fallit */, t: 0, avgjord: false, last: false }; st.hot = 0; st.glimt = 0; }
   if (!x.ovetande) { st.d = 0.5; st.dMal = 0.7; nyRond(1.3); sag('Han har sett dig.', 2.4); }      // han väntar redan på dig
   function vaktFaller(utanLjud) { st.fas = 'dod'; st.ft = 0; st.ring = null; tyst = !!utanLjud; m.ljud.brus(0.12, 700, 1.2, 0.12, 0, 'bandpass'); m.ljud.ton(120, 60, 0.35, 'sine', 0.12, 0.25); m.ljud.brus(0.25, 180, 0.9, 0.16, 0.55, 'lowpass'); }
   st.steg = function (mm, dt) {

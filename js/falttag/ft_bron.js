@@ -248,7 +248,7 @@ var DEF = {
     if (!M.under._bron) { M.under._bron = true; M.under.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-b]'), S = M.s; if (!b || M.paus) return; var a = b.getAttribute('data-b'); M.ljud.start(); M.ljud.klick();
       if (a === 'om') { S.kaggar = []; S.knappar(); } else if (a === 'tid') morgon(M, +b.getAttribute('data-t'));
-      else if (a === 'tand' && S.tand == null && !S.star) { S.tand = M.t; b.disabled = true; var o = M.under.querySelector('[data-b=star]'); if (o) o.disabled = true; M.ljud.brus(S.brinn, 5200, 2, 0.05); }
+      else if (a === 'tand' && S.tand == null && !S.star) { S.tand = M.t; b.disabled = true; b.textContent = 'Stubinen brinner …'; var o = M.under.querySelector('[data-b=star]'); if (o) o.disabled = true; M.ljud.brus(S.brinn, 5200, 2, 0.05); }
       else if (a === 'star' && S.tand == null) { S.star = true; S.starT = M.t; M.dom(''); }
     }); }
     M.dom('');
