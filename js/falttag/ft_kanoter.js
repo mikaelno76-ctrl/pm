@@ -517,7 +517,7 @@ Mo.spel.kanoter = function (opt) {
       if (S.eftersag && S.fas !== 'dack') { S.eftersag[0] -= dt; if (S.eftersag[0] <= 0) { if (S.fas === 'plan') sag(S.eftersag[1], S.eftersag[2], 4.5); S.eftersag = null; } }
       if (S.fas === 'drift') drift(m, dt); else if (S.fas === 'plan') S.kamT = Math.min(1, S.kamT + dt / 1.2); else if (S.fas === 'dack') dack(m, dt);
       if (S.slutT >= 0) { S.slutT += dt; if (S.fas === 'forbi') S.u += STROM * dt; if (S.slutT > (Mo.TEST ? 0.05 : S.fas === 'klart' ? 2.6 : 2.4)) { if (S.fas === 'klart' && S.D && S.D.slut === 'grund' && !S.tygKlar && (!Mo.TEST || S.medScener)) { S.slutT = -1; tygscen(m); } else slut(m); } }
-      var D = S.D; m.status(S.fas === 'drift' ? 'Färden nerför floden' : D ? BL.uppe(D).length + ' man ombord · ' + BL.vakterKvar(D).length + ' vakter' : S.man + ' man framme');
+      var D = S.D; m.status(S.fas === 'drift' ? 'Färden nerför floden' : D ? BL.uppe(D).length + ' man ombord · ' + BL.vakterKvar(D).length + (BL.vakterKvar(D).length === 1 ? ' vakt' : ' vakter') : S.man + ' man framme');
     },
     rita: function (m, c) { if (S.sub) S.sub.rita(m, c); else rita(m, c); },
     ner: function (m, p) { if (S.sub) { S.sub.ner(m, p); return; } if (S.fas === 'drift') S.mal = tillVarld(vyA || vy(m), p.x, p.y).v; else if (S.fas === 'dack') dackTryck(m, p); },

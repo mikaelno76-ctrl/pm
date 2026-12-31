@@ -386,7 +386,7 @@ B.aiSystem = function (D) {
     'Ombord finns: ' + ombord.join('; ') + '. Sergeanten själv heter "du" i svaret.\n' +
     'En man kan göra en av dessa saker (gor): "vakt" (ta en däcksvakt med kniv), "lucka" (kila en lucka och hålla den; mal "for", "mitt" eller "akter", eller null för den som behöver det mest), "ankare" (gå till ankarspelet), "roder" (gå till ratten i aktern), "folj" (hålla sig intill sergeanten), "vanta" (ligga still). För "vakt" kan mal vara "for" eller "akter", annars null.\n' +
     '"veva": true betyder att ankarspelet ska börja gå nu. Sätt det bara om ordern säger att ankaret ska upp nu. "svara": true betyder att Práctico ska ropa något lugnande på portugisiska.\n' +
-    'Läget: ' + B.vakterKvar(D).length + ' vakter på däck, ' + B.kilade(D) + ' av 3 luckor kilade, ankaret ' + (D.loss ? 'har gått' : D.veva ? 'vevas' : 'ligger kvar') + ', besättningen ' + (D.vakna ? 'är vaken' : 'sover') + '.\n' +
+    'Läget: ' + B.vakterKvar(D).length + (B.vakterKvar(D).length === 1 ? ' vakt' : ' vakter') + ' på däck, ' + B.kilade(D) + ' av 3 luckor kilade, ankaret ' + (D.loss ? 'har gått' : D.veva ? 'vevas' : 'ligger kvar') + ', besättningen ' + (D.vakna ? 'är vaken' : 'sover') + '.\n' +
     'Tolka bara det som står i ordern. Hitta inte på order åt den som inte nämns, utom när ordern säger "resten" eller "alla". Är något obegripligt, skriv det kort i "oklart".\n' +
     'Varje man som får en order svarar med en kort replik på svenska (högst tio ord), viskande och i sin egen ton. Ingen säger något lustigt om döden.\n' +
     'Svara med enbart JSON: {"order":[{"vem":"ramon","gor":"lucka","mal":null}],"veva":false,"svara":false,"svar":{"ramon":"…"},"oklart":""}';
