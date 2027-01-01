@@ -24,9 +24,9 @@ window.EliteMelee = window.EliteMelee || {};
 
     // ───────── Hjältens anfall (sekunder, skada, räckvidd i pixlar) ─────────
     const HERO_MOVES = {
-        punch:   { startup: 0.07, active: 0.08, recovery: 0.17, dmg: 9,  range: 168, rage: 6,  blockable: true,  knock: 14, stun: 0.26, name: 'Käkslag' },
-        kick:    { startup: 0.13, active: 0.09, recovery: 0.27, dmg: 13, range: 198, rage: 8,  blockable: true,  knock: 28, stun: 0.32, name: 'Knäspark' },
-        grapple: { startup: 0.10, active: 0.07, recovery: 0.38, dmg: 17, range: 138, rage: 10, blockable: false, knock: 10, stun: 0.42, name: 'Grepp' },
+        punch:   { startup: 0.07, active: 0.08, recovery: 0.17, dmg: 9,  range: 168, rage: 6,  blockable: true,  knock: 14, stun: 0.26, name: Txt('Käkslag') },
+        kick:    { startup: 0.13, active: 0.09, recovery: 0.27, dmg: 13, range: 198, rage: 8,  blockable: true,  knock: 28, stun: 0.32, name: Txt('Knäspark') },
+        grapple: { startup: 0.10, active: 0.07, recovery: 0.38, dmg: 17, range: 138, rage: 10, blockable: false, knock: 10, stun: 0.42, name: Txt('Grepp') },
         furia:   { startup: 0.20, active: 0.10, recovery: 0.42, dmg: 32, range: 195, rage: 0,  blockable: false, knock: 46, stun: 0.6,  name: 'Golpe de Furia' }
     };
 
@@ -35,21 +35,21 @@ window.EliteMelee = window.EliteMelee || {};
     // react = hur offret reagerar (huvudet knycks bakåt, viker sig om magen, snurrar runt ...)
     // lunge = hjälten tar ett kort kliv framåt under uppladdningen så närkampsrörelser når fram.
     const PUNCH_CHAIN = {
-        jab:      { startup: 0.06, active: 0.07, recovery: 0.15, dmg: 8,  range: 168, rage: 5,  blockable: true, knock: 10, stun: 0.24, name: 'Rak vänster', react: 'head' },
-        haymaker: { startup: 0.17, active: 0.09, recovery: 0.27, dmg: 13, range: 178, rage: 8,  blockable: true, knock: 26, stun: 0.38, name: 'Rallarsving', react: 'spin', lunge: 26 },
-        elbow:    { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.32, name: 'Armbåge', react: 'head', lunge: 46 },
-        elbowLow: { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.36, name: 'Armbåge i magen', react: 'body', lunge: 46 },
-        uppercut: { startup: 0.12, active: 0.08, recovery: 0.29, dmg: 15, range: 166, rage: 9,  blockable: true, knock: 22, stun: 0.45, name: 'Uppercut', react: 'up', lunge: 22 },
-        headbutt: { startup: 0.13, active: 0.07, recovery: 0.27, dmg: 14, range: 150, rage: 9,  blockable: true, knock: 18, stun: 0.48, name: 'Skallning', react: 'head', lunge: 46 }
+        jab:      { startup: 0.06, active: 0.07, recovery: 0.15, dmg: 8,  range: 168, rage: 5,  blockable: true, knock: 10, stun: 0.24, name: Txt('Rak vänster'), react: 'head' },
+        haymaker: { startup: 0.17, active: 0.09, recovery: 0.27, dmg: 13, range: 178, rage: 8,  blockable: true, knock: 26, stun: 0.38, name: Txt('Rallarsving'), react: 'spin', lunge: 26 },
+        elbow:    { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.32, name: Txt('Armbåge'), react: 'head', lunge: 46 },
+        elbowLow: { startup: 0.08, active: 0.07, recovery: 0.21, dmg: 11, range: 150, rage: 7,  blockable: true, knock: 12, stun: 0.36, name: Txt('Armbåge i magen'), react: 'body', lunge: 46 },
+        uppercut: { startup: 0.12, active: 0.08, recovery: 0.29, dmg: 15, range: 166, rage: 9,  blockable: true, knock: 22, stun: 0.45, name: Txt('Uppercut'), react: 'up', lunge: 22 },
+        headbutt: { startup: 0.13, active: 0.07, recovery: 0.27, dmg: 14, range: 150, rage: 9,  blockable: true, knock: 18, stun: 0.48, name: Txt('Skallning'), react: 'head', lunge: 46 }
     };
     const KICK_CHAIN = {
-        frontkick:  { startup: 0.12, active: 0.09, recovery: 0.26, dmg: 12, range: 198, rage: 8,  blockable: true, knock: 30, stun: 0.32, name: 'Framspark', react: 'body' },
-        roundhouse: { startup: 0.17, active: 0.10, recovery: 0.31, dmg: 16, range: 206, rage: 9,  blockable: true, knock: 26, stun: 0.42, name: 'Rundspark', react: 'spin' },
-        knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: 'Knä i magen', react: 'body', lunge: 30 },
-        knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: 'Knä i skrevet', react: 'groin', lunge: 30 }
+        frontkick:  { startup: 0.12, active: 0.09, recovery: 0.26, dmg: 12, range: 198, rage: 8,  blockable: true, knock: 30, stun: 0.32, name: Txt('Framspark'), react: 'body' },
+        roundhouse: { startup: 0.17, active: 0.10, recovery: 0.31, dmg: 16, range: 206, rage: 9,  blockable: true, knock: 26, stun: 0.42, name: Txt('Rundspark'), react: 'spin' },
+        knee:       { startup: 0.10, active: 0.08, recovery: 0.24, dmg: 14, range: 166, rage: 8,  blockable: true, knock: 14, stun: 0.44, name: Txt('Knä i magen'), react: 'body', lunge: 30 },
+        knee_groin: { startup: 0.11, active: 0.08, recovery: 0.30, dmg: 15, range: 166, rage: 10, blockable: true, knock: 14, stun: 1.15, name: Txt('Knä i skrevet'), react: 'groin', lunge: 30 }
     };
     // Villalbas flygande knä när hon blivit nobbad av El Pombero (öppnar bossstriden)
-    const LEAP_MOVE = { startup: 0.46, active: 0.10, recovery: 0.42, dmg: 18, range: 200, rage: 14, blockable: false, knock: 44, stun: 1.0, name: 'Flygande knä', react: 'up', v: 'leap' };
+    const LEAP_MOVE = { startup: 0.46, active: 0.10, recovery: 0.42, dmg: 18, range: 200, rage: 14, blockable: false, knock: 44, stun: 1.0, name: Txt('Flygande knä'), react: 'up', v: 'leap' };
     Object.keys(PUNCH_CHAIN).forEach(k => { PUNCH_CHAIN[k].v = k; });
     HERO_MOVES.grapple.react = 'spin'; HERO_MOVES.furia.react = 'up';
     EM._CHAINS = { PUNCH_CHAIN, KICK_CHAIN, HERO_MOVES };
@@ -294,8 +294,8 @@ window.EliteMelee = window.EliteMelee || {};
                 hero._react = { kind: 'kneeOuch', at: performance.now() };
                 this.playHollowKnock(); this.hitStop = 0.07; this.camShake = Math.max(this.camShake, 3);
                 this.addFloat(e.x - 25, e.y - 190, 'KLONK', '#d7ccc8', 26);
-                this.addFloat(e.x + 70, e.y - 250, '...ingenting där', '#b0bec5', 16);
-                this.addFloat(hero.x - 60, hero.y - 320, 'AJ, KNÄT!', '#ffab91', 18);
+                this.addFloat(e.x + 70, e.y - 250, Txt('...ingenting där'), '#b0bec5', 16);
+                this.addFloat(hero.x - 60, hero.y - 320, Txt('AJ, KNÄT!'), '#ffab91', 18);
                 this.speakLine && this.speakLine('¿Hm?', 'es-ES', 0.3, 0.7);
                 setTimeout(() => { this.speakLine && this.speakLine('¡Ay, mi rodilla!', 'es-ES', 1.4, 1.05); }, 350);
                 // conquistadoren blir stående och tittar ner en stund (han vet inte riktigt vad som hände)
@@ -325,7 +325,7 @@ window.EliteMelee = window.EliteMelee || {};
                 e.hp = Math.max(1, e.hp - chip);
                 e.x += 12;
                 this.playBlockClang(); this.camShake = Math.max(this.camShake, 4);
-                this.addFloat(e.x - 20, e.y - 270, 'PARERAT', '#80deea', 18);
+                this.addFloat(e.x - 20, e.y - 270, Txt('PARERAT'), '#80deea', 18);
                 this.comboHits = 0;
                 this.updateTopBars();
                 return;
@@ -338,7 +338,7 @@ window.EliteMelee = window.EliteMelee || {};
                 mult *= 1.3;
                 this.addFloat(e.x - 10, e.y - 300, '¡CONTRA!', '#ffd54f', 20);
                 // Lätta fiender avbryts; tunga har rustning under uppladdningen och slår ändå
-                if (heavy && atk.type !== 'furia') { armored = true; this.addFloat(e.x + 30, e.y - 330, 'RUSTNING', '#b0bec5', 15); }
+                if (heavy && atk.type !== 'furia') { armored = true; this.addFloat(e.x + 30, e.y - 330, Txt('RUSTNING'), '#b0bec5', 15); }
                 else { ai.state = 'idle'; ai.cd = 0.5; }
             }
             mult *= 1 + 0.15 * this.comboHits;
@@ -403,7 +403,7 @@ window.EliteMelee = window.EliteMelee || {};
                 hero.atk = null; hero.buffer = null; hero.stun = 0.3; hero.x -= 46;
                 hero._react = { kind: 'shove', at: performance.now() };
                 this.camShake = Math.max(this.camShake, 8);
-                this.addFloat(e.x - 20, e.y - 290, 'SLITER SIG LOSS!', '#ff8a65', 18);
+                this.addFloat(e.x - 20, e.y - 290, Txt('SLITER SIG LOSS!'), '#ff8a65', 18);
             }
             this.updateTopBars();
         },
@@ -476,7 +476,7 @@ window.EliteMelee = window.EliteMelee || {};
                 hero._react = { kind: 'blocked', at: performance.now() };
             } else {
                 hero._react = { kind: ENEMY_REACT[(e.ai && e.ai.variant) || ''] || 'head', at: performance.now() };
-                if (hero.atk && hero.atk.phase === 'startup') { dmg *= 1.25; this.addFloat(hero.x, hero.y - 300, 'KONTRAD!', '#ff8a80', 18); }
+                if (hero.atk && hero.atk.phase === 'startup') { dmg *= 1.25; this.addFloat(hero.x, hero.y - 300, Txt('KONTRAD!'), '#ff8a80', 18); }
                 dmg = Math.round(dmg);
                 hero.hp = Math.max(0, hero.hp - dmg);
                 hero.stun = 0.32; hero.atk = null; hero.buffer = null;

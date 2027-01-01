@@ -46,8 +46,8 @@ function rittPanel(M) {
 }
 function framme(M) {
   var S = M.s, R = S.R, l = lage(R); S.fas = 'framme'; S.lage = l;
-  var t = l === 'forst' ? 'Ni är först på plats. Varela ställer upp sina lansiärer med vinden i ryggen, så att dammet driver mot fienden.' : l === 'jamnt' ? 'Kolonnen kommer fram samtidigt som ni. Ingen hinner välja mark, och vinden kommer från sidan.' : 'Kolonnen är redan uppställd när ni kommer fram, i två led som skjuter i tur och ordning, med vinden i ryggen. Dammet blåser i era ögon, inte i deras.';
-  void t; void R; M.dom('<div class="sg-ruta"><div class="sg-vem">Varela</div><div class="sg-text"><p class="sg-rost">– Ett gevär är ett spjut som måste laddas om, säger Varela. Locka fram deras salva. Och rid sedan, i dammet, innan laddstockarna är nere.</p></div><div class="sg-val"><button class="mo-b gron" data-p="strid">Ställ upp</button></div></div>');
+  var t = l === 'forst' ? Txt('Ni är först på plats. Varela ställer upp sina lansiärer med vinden i ryggen, så att dammet driver mot fienden.') : l === 'jamnt' ? Txt('Kolonnen kommer fram samtidigt som ni. Ingen hinner välja mark, och vinden kommer från sidan.') : Txt('Kolonnen är redan uppställd när ni kommer fram, i två led som skjuter i tur och ordning, med vinden i ryggen. Dammet blåser i era ögon, inte i deras.');
+  void t; void R; M.dom(Txt('<div class="sg-ruta"><div class="sg-vem">Varela</div><div class="sg-text"><p class="sg-rost">– Ett gevär är ett spjut som måste laddas om, säger Varela. Locka fram deras salva. Och rid sedan, i dammet, innan laddstockarna är nere.</p></div><div class="sg-val"><button class="mo-b gron" data-p="strid">Ställ upp</button></div></div>'));
 }
 
 // ═════════ Striden ═════════
@@ -59,7 +59,7 @@ function stridStart(M) {
 function damm(M) { var S = M.s, b = S.B; return U.klam((0.5 + 0.5 * Math.sin(b.tid * 0.55 + 1)) * b.vind + (b.anfall ? 0.12 : 0), 0, 1); }
 function stridPanel(M) {
   var b = M.s.B;
-  M.dom('<div class="sg-ruta"><div class="sg-rad" id="pm-rad"></div><div class="mo-kn" style="margin:0"><button class="mo-b" data-p="locka" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>Locka fram salvan</button><button class="mo-b gron" data-p="anfall" style="flex:1"' + (b.anfall ? ' disabled' : '') + '>Anfall!</button></div></div>');
+  M.dom(Txt('<div class="sg-ruta"><div class="sg-rad" id="pm-rad"></div><div class="mo-kn" style="margin:0"><button class="mo-b" data-p="locka" style="flex:1"{0}>Locka fram salvan</button><button class="mo-b gron" data-p="anfall" style="flex:1"{1}>Anfall!</button></div></div>', b.anfall ? ' disabled' : '', b.anfall ? ' disabled' : ''));
 }
 function salva(M, vid) {
   var S = M.s, b = S.B, d = damm(M), n;
@@ -67,15 +67,15 @@ function salva(M, vid) {
   if (vid === 'lock') n = d > 0.5 ? 0 : 2;
   else n = Math.round(b.start * (0.12 + 0.5 * b.pos) * (1 - 0.8 * d));          // ju närmare och ju klarare sikt, desto värre
   b.ryttare = Math.max(0, b.ryttare - n); b.fall = n;
-  M.toast(n ? 'Salvan tar ' + n + (vid === 'lock' ? ' av dem som visade sig.' : ' ryttare.') : 'Salvan går i dammet. Ingen faller.', 2.2);
+  M.toast(n ? Txt('Salvan tar {0}{1}', n, vid === 'lock' ? Txt(' av dem som visade sig.') : Txt(' ryttare.')) : Txt('Salvan går i dammet. Ingen faller.'), 2.2);
 }
 function stridSlut(M) {
   var S = M.s, b = S.B, kvar = b.ryttare / 60, bruten = b.slut === 'fram', grad, rader;
-  if (bruten && kvar >= 0.8) { grad = 'lysande'; rader = ['Lansarna är framme innan laddstockarna är nere. Linjen brister på mitten, och fyrahundra man kastar gevären och springer.', 'Nästan ingen av de era föll. I Buenos Aires får Mitre dra regementen från fronten.']; }
-  else if (bruten && kvar >= 0.6) { grad = 'seger'; rader = ['Lansarna når fram genom dammet, och linjen brister. Det kostade, men pampan är Varelas i kväll.', 'I Buenos Aires talar tidningarna om fred.']; }
-  else if (bruten && kvar >= 0.42) { grad = 'taktisk'; rader = ['Ni når fram, men för få, och det blir en lång och ful strid man mot man innan kolonnen drar sig tillbaka i ordning.', 'Varela håller fältet. Han har inte folk kvar att göra något med det.']; }
-  else { grad = 'nederlag'; rader = [b.slut === 'tid' ? 'Kolonnens kanoner hinner fram medan ni väntar. Mot kartescher hjälper inget damm.' : bruten ? 'Ni når fram, men ni är för få. Linjen sluter sig om lansarna.' : 'Anfallet bryts i gevärselden, långt från linjen.', 'Montoneros sprids över slätten. Som det gick i historien, vid Pozo de Vargas.']; }
-  M.klar({ grad: grad, rubrik: 'Pozo de Vargas', rader: rader.concat([b.ryttare + ' av 60 ryttare sitter kvar i sadeln.']), data: { skadad: 'takeda', saker: grad === 'lysande' || grad === 'seger' ? ['yerba'] : [] } });
+  if (bruten && kvar >= 0.8) { grad = 'lysande'; rader = [Txt('Lansarna är framme innan laddstockarna är nere. Linjen brister på mitten, och fyrahundra man kastar gevären och springer.'), Txt('Nästan ingen av de era föll. I Buenos Aires får Mitre dra regementen från fronten.')]; }
+  else if (bruten && kvar >= 0.6) { grad = 'seger'; rader = [Txt('Lansarna når fram genom dammet, och linjen brister. Det kostade, men pampan är Varelas i kväll.'), Txt('I Buenos Aires talar tidningarna om fred.')]; }
+  else if (bruten && kvar >= 0.42) { grad = 'taktisk'; rader = [Txt('Ni når fram, men för få, och det blir en lång och ful strid man mot man innan kolonnen drar sig tillbaka i ordning.'), Txt('Varela håller fältet. Han har inte folk kvar att göra något med det.')]; }
+  else { grad = 'nederlag'; rader = [b.slut === 'tid' ? Txt('Kolonnens kanoner hinner fram medan ni väntar. Mot kartescher hjälper inget damm.') : bruten ? Txt('Ni når fram, men ni är för få. Linjen sluter sig om lansarna.') : Txt('Anfallet bryts i gevärselden, långt från linjen.'), Txt('Montoneros sprids över slätten. Som det gick i historien, vid Pozo de Vargas.')]; }
+  M.klar({ grad: grad, rubrik: Txt('Pozo de Vargas'), rader: rader.concat([Txt('{0} av 60 ryttare sitter kvar i sadeln.', b.ryttare)]), data: { skadad: 'takeda', saker: grad === 'lysande' || grad === 'seger' ? ['yerba'] : [] } });
 }
 
 // ═════════ Bilden ═════════
@@ -446,8 +446,8 @@ function ritaStrid(M, c, hz, t) {
   var sl = c.createLinearGradient(0, gy - 74 * s, 0, gy + 52 * s); sl.addColorStop(0, 'rgba(230,214,170,0)'); sl.addColorStop(0.28, 'rgba(230,214,170,' + 0.5 * d + ')'); sl.addColorStop(0.78, 'rgba(226,208,160,' + 0.5 * d + ')'); sl.addColorStop(1, 'rgba(226,208,160,0)'); c.fillStyle = sl; c.fillRect(0, gy - 74 * s, B, 126 * s);
   // laddstocken: en mätare över linjen
   var bw = 90 * s; c.fillStyle = 'rgba(0,0,0,0.5)'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, bw, 8 * s, 4); c.fill(); c.fillStyle = b.laddat ? '#d9584a' : '#9fbf5a'; U.rund(c, fx - bw + 20 * s, gy - 62 * s, Math.max(3, bw * (b.laddat ? 1 : b.ladd)), 8 * s, 4); c.fill();
-  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? 'laddat' : 'laddar om', fx + 20 * s, gy - 67 * s);
-  M.status(b.anfall ? 'Anfall!' : 'Vänta på dammet');
+  c.fillStyle = '#2a2010'; c.font = Math.max(10.5, 12 * s) + 'px Georgia, serif'; c.textAlign = 'right'; c.fillText(b.laddat ? Txt('laddat') : Txt('laddar om'), fx + 20 * s, gy - 67 * s);
+  M.status(b.anfall ? Txt('Anfall!') : Txt('Vänta på dammet'));
 }
 function rita(M, c) {
   var S = M.s, hz = M.H * (M.portratt ? 0.3 : 0.42), s = Math.max(0.7, Math.min(M.B / 560, M.H / 640)), t = lugn() ? 0 : M.t;
@@ -455,7 +455,7 @@ function rita(M, c) {
 }
 
 var DEF = {
-  id: 'pampan', titel: 'Ner till pampan',
+  id: 'pampan', titel: Txt('Ner till pampan'),
   intro: ['April 1867. I Argentinas västra provinser har Felipe Varela rest fem tusen montoneros mot kriget, under fanan "Union Americana". Regeringen skickar en kolonn för att krossa honom.', 'Elitstyrkan rider med hans förtrupp. Först gäller det att hinna före. Sedan gäller det lansar mot gevär.'],
   hjalp: ['Ritten: välj gångart för varje sträcka. Galopp tär på orken, mest i hettan. En törstig häst hämtar sig inte.', 'Den som är först på plats får vinden i ryggen.', 'Striden: ett gevär måste laddas om efter varje salva. Locka fram salvan när dammet ligger tätt, och anfall genast.', 'Trötta hästar behöver längre tid över fältet än fienden behöver för att ladda.'],
   init: function (M) {
@@ -469,7 +469,7 @@ var DEF = {
         S.etapp++; S.vagMal = S.etapp / ETAPPER.length; for (var i = 0; i < 3; i++) M.ljud.brus(0.08, 200, 0.8, 0.14, i * 0.16, 'lowpass'); rittPanel(M);
       } else if (S.fas === 'framme' && v === 'strid') stridStart(M);
       else if (S.fas === 'strid') { var b = S.B; if (b.anfall || b.slut) return;
-        if (v === 'locka') { if (b.laddat) salva(M, 'lock'); else M.toast('De laddar redan. Rid!', 1.6); }
+        if (v === 'locka') { if (b.laddat) salva(M, 'lock'); else M.toast(Txt('De laddar redan. Rid!'), 1.6); }
         else if (v === 'anfall') { b.anfall = true; stridPanel(M); M.ljud.ton(300, 500, 0.5, 'sawtooth', 0.06); } }
     }); }
     M.dom('');
@@ -487,7 +487,7 @@ var DEF = {
       if (b.pos >= 1) { b.slut = 'fram'; b.efter = 0; M.dom(''); M.ljud.klang(1); M.ljud.klang(0.8); return; }
     }
     if (b.tid > 75 && !b.anfall) { b.slut = 'tid'; b.efter = 0; M.dom(''); return; }
-    var e = document.getElementById('pm-rad'); if (e) { var lagd = b.laddat ? (damm(M) > 0.5 ? 'Dammet skymmer er. Locka fram salvan nu!' : 'Gevären är laddade. Vänta på dammet.') : b.anfall ? 'Rid!' : (1 - b.ladd) * b.laddtid > b.kors - 0.6 ? 'De laddar om. Anfall nu!' : 'För sent, de är snart klara.'; if (e.textContent !== lagd) e.textContent = lagd; M.status(b.ryttare + ' ryttare kvar'); var a1 = M.under.querySelector('[data-p=anfall]'), l1 = M.under.querySelector('[data-p=locka]'), nu = !b.laddat && !b.anfall && (1 - b.ladd) * b.laddtid > b.kors - 0.6; if (a1) a1.classList.toggle('pm-nu', nu); if (l1) l1.classList.toggle('pm-nu', b.laddat && !b.anfall && damm(M) > 0.5); }
+    var e = document.getElementById('pm-rad'); if (e) { var lagd = b.laddat ? (damm(M) > 0.5 ? Txt('Dammet skymmer er. Locka fram salvan nu!') : Txt('Gevären är laddade. Vänta på dammet.')) : b.anfall ? Txt('Rid!') : (1 - b.ladd) * b.laddtid > b.kors - 0.6 ? Txt('De laddar om. Anfall nu!') : Txt('För sent, de är snart klara.'); if (e.textContent !== lagd) e.textContent = lagd; M.status(Txt('{0} ryttare kvar', b.ryttare)); var a1 = M.under.querySelector('[data-p=anfall]'), l1 = M.under.querySelector('[data-p=locka]'), nu = !b.laddat && !b.anfall && (1 - b.ladd) * b.laddtid > b.kors - 0.6; if (a1) a1.classList.toggle('pm-nu', nu); if (l1) l1.classList.toggle('pm-nu', b.laddat && !b.anfall && damm(M) > 0.5); }
   },
   rita: function (M, c) { rita(M, c); }
 };

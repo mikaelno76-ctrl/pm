@@ -114,8 +114,8 @@ M.bygg = function () {
   rep = { n: 44, r: 5 }; var rg = new T.BufferGeometry(), ri = []; rg.setAttribute('position', new T.BufferAttribute(new Float32Array((rep.n + 1) * rep.r * 3), 3).setUsage(T.DynamicDrawUsage)); rg.setAttribute('normal', new T.BufferAttribute(new Float32Array((rep.n + 1) * rep.r * 3), 3).setUsage(T.DynamicDrawUsage)); for (i = 0; i < rep.n; i++) for (var j = 0; j < rep.r; j++) { var a = i * rep.r + j, b2 = i * rep.r + (j + 1) % rep.r; ri.push(a, a + rep.r, b2, b2, a + rep.r, b2 + rep.r); } rg.setIndex(ri); rep.m = new T.Mesh(rg, new T.MeshStandardMaterial({ color: C('#c9a86a'), roughness: .9 })); rep.m.frustumCulled = false; scen.add(rep.m);
   P = N.partiklar(scen, 500); P.ljus = 1.1; var pts = scen.children.filter(function (o) { return o.isPoints; }); P.dolj = function (d) { pts.forEach(function (o) { o.visible = !d; }); };
   fas = 'prat'; ft = 0; skak = plask = under = 0; ks = { x: 0, y: 3, z: 4 }; simT = 0;
-  AV.matare([{ id: 'kraft', namn: 'Kraft', farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }, { id: 'luft', namn: 'Luft', farg: 'linear-gradient(90deg,#3b7fa8,#a9dcee)' }]);
-  AV.knappar([{ k: 'dyk', t: 'Håll för<br>att dyka', x: 0, y: 0, d: 128 }]);      // telefonen: en enda knapp. Den blir HUGG! när kajmanen har bitit sig fast.
+  AV.matare([{ id: 'kraft', namn: Txt('Kraft'), farg: 'linear-gradient(90deg,#8c1f14,#e2573a)' }, { id: 'luft', namn: Txt('Luft'), farg: 'linear-gradient(90deg,#3b7fa8,#a9dcee)' }]);
+  AV.knappar([{ k: 'dyk', t: Txt('Håll för<br>att dyka'), x: 0, y: 0, d: 128 }]);      // telefonen: en enda knapp. Den blir HUGG! när kajmanen har bitit sig fast.
   AV.knappar.dold = true; $('av-pek').style.display = 'none'; L.miljo('flod');
   AV.prat([2, 10, 11].map(function (i) { return AV.MANUS.flod[i]; }), function () { fas = 'hopp'; ft = 0; $('av-pek').style.display = ''; });
 };
@@ -138,12 +138,12 @@ function handelser() {
     if (h.typ === 'rop') { var l = R[h.vad]; AV.ropa(AV.MANUS.flodVem(h.vad), l[Math.random() * l.length | 0], { bradska: /^kaj|^stock|grepp/.test(h.vad) }); }
     if (h.typ === 'dyk') { L.plask(.6); L.under(true); P.moln('stank', S.x, .1, S.z, 14); } if (h.typ === 'upp') { L.kippa(); L.under(false); P.moln('stank', S.x, .1, S.z, 16); plask = 1; }
     if (h.typ === 'anfall') { L.vas(.7, pan); P.moln('stank', h.k.x, .05, h.k.z, 10); }
-    if (h.typ === 'grepp') { L.kaft(1); L.plask(1); L.ont(); skak = 1; P.moln('stank', S.x, .1, S.z, 40); P.moln('blod', S.x, .1, S.z, 14); skadeT = 1; AV.stor('Hugg! Tryck fort!', 1.6); }
+    if (h.typ === 'grepp') { L.kaft(1); L.plask(1); L.ont(); skak = 1; P.moln('stank', S.x, .1, S.z, 40); P.moln('blod', S.x, .1, S.z, 14); skadeT = 1; AV.stor(Txt('Hugg! Tryck fort!'), 1.6); }
     if (h.typ === 'hugg') { L.hugg(); if (S.grepp) { L.kottraff(.8); L.plask(.35); P.moln('stank', S.x, .1, S.z, 8); P.moln('blod', S.x, .1, S.z, 4); skak = Math.max(skak, .4); } else P.moln('stank', S.x + Math.cos(S.rikt), .1, S.z + Math.sin(S.rikt), 6); }
     if (h.typ === 'fri' || h.typ === 'nos') { L.ryt(.4); L.plask(1); P.moln('stank', S.x, .1, S.z, 34); AV.ropa('bloom', R.fri[Math.random() * R.fri.length | 0], { bradska: 1 }); AV.stat().hugg++; }
     if (h.typ === 'slapp') { L.plask(1); } if (h.typ === 'grepp') AV.stat().bett++;
-    if (h.typ === 'kippa') { L.kippa(); AV.stor('Luften tog slut', 1.4); skadeT = .7; } if (h.typ === 'trott') AV.stor('För trött för att hugga. Vila bakom en sten.', 1.4);
-    if (h.typ === 'stock') { L.kaft(.6); L.plask(1); skak = 1; skadeT = 1; } if (h.typ === 'pirajer') { L.kok(1); AV.stor('Pirajer!', 1.2); }
+    if (h.typ === 'kippa') { L.kippa(); AV.stor(Txt('Luften tog slut'), 1.4); skadeT = .7; } if (h.typ === 'trott') AV.stor(Txt('För trött för att hugga. Vila bakom en sten.'), 1.4);
+    if (h.typ === 'stock') { L.kaft(.6); L.plask(1); skak = 1; skadeT = 1; } if (h.typ === 'pirajer') { L.kok(1); AV.stor(Txt('Pirajer!'), 1.2); }
     if (h.typ === 'dod') { fas = 'dod'; ft = 0; L.plask(1); }
     if (h.typ === 'framme') { fas = 'land'; ft = 0; L.seger(); AV.hud(false); AV.knappar(null); }
   });
@@ -190,18 +190,18 @@ M.steg = function (dt, prat) {
   if (fas === 'hopp') {   // Gómez hoppar i
     var u = Math.min(1, ft / 1.5); gomez.visaKniv = false; kniv1.visible = true; kniv2.visible = false; F.rorelse(gomez, dt, { pose: 'dyk', k: .2 }); gomez.rot.rotation.set(0, PI / 2, 0); gomez.rot.position.set(0, AV.mix(.55, -.25, u * u) + Math.sin(u * PI) * 1.1, AV.mix(.9, -3.4, u)); gomez.mesh.rotation.z = -PI / 2 * AV.mjuk(0, .55, u) - Math.sin(u * PI) * .1; gomez.mesh.position.x = -1.15 * AV.mjuk(0, .6, u); team.forEach(function (f) { F.rorelse(f, dt, {}); });
     ks.x = 0; ks.y = AV.mix(2.3, 3.1, u); ks.z = AV.mix(5.2, 3.6, u); kam.position.set(1.4 * (1 - u), ks.y, ks.z); kam.lookAt(0, .3, -7); djurSteg(dt); P.steg(dt);
-    if (u >= 1) { fas = 'sim'; S.x = 0; S.z = -4; S.rikt = -PI / 2; P.moln('stank', 0, .1, -3.6, 50); L.plask(1); plask = .8; AV.hud(true); AV.mal('Simma över med repet.'); AV.stor('Dra fingret åt sidan för att svänga', 4); }
+    if (u >= 1) { fas = 'sim'; S.x = 0; S.z = -4; S.rikt = -PI / 2; P.moln('stank', 0, .1, -3.6, 50); L.plask(1); plask = .8; AV.hud(true); AV.mal(Txt('Simma över med repet.')); AV.stor(Txt('Dra fingret åt sidan för att svänga'), 4); }
     return;
   }
   if (fas === 'sim' || fas === 'dod') {
     var bett = !!S.grepp, tryck = AV.tryckt('dyk'), sid = I.spak ? AV.klamp(I.spak.x * 1.25, -1, 1) : I.sid, kn = document.querySelector('#av-knappar button');
-    if (kn && kn._bett !== bett) { kn._bett = bett; kn.innerHTML = bett ? 'HUGG!' : 'Håll för<br>att dyka'; kn.classList.toggle('bett', bett); }
+    if (kn && kn._bett !== bett) { kn._bett = bett; kn.innerHTML = bett ? Txt('HUGG!') : Txt('Håll för<br>att dyka'); kn.classList.toggle('bett', bett); }
     // telefonen: Gómez simmar framåt av sig själv, fingret svänger, och samma knapp dyker eller hugger
     var inp = { fram: 1 - 0.3 * Math.abs(sid), sid: sid, dyk: !!I.ner.dyk && !bett, spurt: false, kniv: bett && tryck }; if (fas === 'sim') FL.steg(S, inp, dt); handelser(); if (!S) return;
     AV.matt('kraft', S.kraft); AV.matt('luft', S.luft); AV.matt('ork', S.ork); if (S.iStim > .1) skadeT = Math.max(skadeT, .45);
-    if (fas === 'sim') AV.mal('Simma över med repet, ' + Math.max(0, Math.round(L0 + S.z)) + ' meter kvar.');
+    if (fas === 'sim') AV.mal(Txt('Simma över med repet, {0} meter kvar.', Math.max(0, Math.round(L0 + S.z))));
     simmare(dt); djurSteg(dt); if (S.z > -30) team.forEach(function (f, j) { F.rorelse(f, dt, { pose: j === 1 || S.grepp ? 'vink' : f.sort === 'villalba' || f.sort === 'arandu' ? 'bar' : 'vila' }); });
-    if (fas === 'dod') { S.dj = Math.min(1, S.dj + dt * .3); if (ft > 1.5 && !M.dod) { M.dod = true; AV.hud(false); AV.kort('<h2>Det gick inte</h2><p>' + (AV.MANUS.flodDod[S.orsak] || AV.MANUS.flodDod.kaj) + '</p>', [{ t: 'Fortsätt härifrån', ja: 1, f: igenHar }, { t: 'Alla spel', f: function () { AV.stangNu(); } }]); } }
+    if (fas === 'dod') { S.dj = Math.min(1, S.dj + dt * .3); if (ft > 1.5 && !M.dod) { M.dod = true; AV.hud(false); AV.kort(Txt('<h2>Det gick inte</h2><p>{0}</p>', AV.MANUS.flodDod[S.orsak] || AV.MANUS.flodDod.kaj), [{ t: Txt('Fortsätt härifrån'), ja: 1, f: igenHar }, { t: Txt('Alla spel'), f: function () { AV.stangNu(); } }]); } }
     // kameran
     var nere = S.dj > .5, my = nere ? -1.05 : 2.75, mz = nere ? 4.3 : 6.0, k = 1 - Math.exp(-dt * 4.2); if (kam.aspect < 1) mz *= 1.25; ks.x += (S.x - S.vx * .12 - ks.x) * k; ks.z += (S.z + mz - ks.z) * k; ks.y += (my - ks.y) * (1 - Math.exp(-dt * 6)); var gy = Math.abs(ks.y) < .28 ? (nere ? -.28 : .28) : ks.y; var sx = skak * Math.sin(AV.tid * 47) * .12, sy = skak * Math.cos(AV.tid * 41) * .1;
     kam.position.set(ks.x + sx, gy + sy, ks.z); kam.lookAt(ks.x * .35 + S.x * .65, nere ? -1.35 : .1, S.z - (nere ? 5 : 7.5)); kam.rotation.z += Math.sin(AV.tid * .8) * .006;

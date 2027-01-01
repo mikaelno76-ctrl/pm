@@ -71,14 +71,14 @@ window.EliteMelee = window.EliteMelee || {};
     });
 
     // ───────────── Specialdragen ─────────────
-    const BLOOM_KICK = { startup: 0.24, active: 0.11, recovery: 0.38, dmg: 24, range: 214, rage: 12, blockable: true, knock: 62, stun: 0.6, name: 'Svepande rundspark', react: 'spin', v: 'roundhouse_full', fx: 'arc', sound: 'whoosh' };
+    const BLOOM_KICK = { startup: 0.24, active: 0.11, recovery: 0.38, dmg: 24, range: 214, rage: 12, blockable: true, knock: 62, stun: 0.6, name: Txt('Svepande rundspark'), react: 'spin', v: 'roundhouse_full', fx: 'arc', sound: 'whoosh' };
     const MOVES = {
-        curse:  { startup: 0.62, active: 0.14, recovery: 0.4, dmg: 22, range: 560, rage: 10, blockable: false, knock: 34, stun: 0.7, name: 'Payé-förbannelse', react: 'up', v: 'curse', fx: 'bolt', col: '#9dff7a', shout: '¡Que el monte te trague, maldito!', cd: 4500 },
-        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: 'Pistolen', react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', cd: 5000 },
-        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: 'Sand i ögonen', react: 'head', v: 'sand', fx: 'sand', shout: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', cd: 4000 },
-        flame:  { startup: 0.7, active: 0.2, recovery: 0.46, dmg: 20, range: 330, rage: 10, blockable: false, knock: 24, stun: 0.8, name: 'Sake-eld', react: 'up', v: 'flame', fx: 'flame', shout: '酒の火を食らえ！', cd: 4800 }
+        curse:  { startup: 0.62, active: 0.14, recovery: 0.4, dmg: 22, range: 560, rage: 10, blockable: false, knock: 34, stun: 0.7, name: Txt('Payé-förbannelse'), react: 'up', v: 'curse', fx: 'bolt', col: '#9dff7a', shout: '¡Que el monte te trague, maldito!', cd: 4500 },
+        pistol: { startup: 0.7, active: 0.1, recovery: 0.46, dmg: 26, range: 560, rage: 12, blockable: false, knock: 26, stun: 0.55, name: Txt('Pistolen'), react: 'head', v: 'pistol', fx: 'tracer', shout: '¿Truco sucio? ¡Para nada! Es táctica. Estrategia militar avanzada. Y me enorgullece.', cd: 5000 },
+        sand:   { startup: 0.5, active: 0.1, recovery: 0.34, dmg: 6, range: 190, rage: 8, blockable: false, knock: 8, stun: 1.35, name: Txt('Sand i ögonen'), react: 'head', v: 'sand', fx: 'sand', shout: '¿Arena? No es un truco sucio, es ventaja táctica. ¡Y no me avergüenzo para nada!', cd: 4000 },
+        flame:  { startup: 0.7, active: 0.2, recovery: 0.46, dmg: 20, range: 330, rage: 10, blockable: false, knock: 24, stun: 0.8, name: Txt('Sake-eld'), react: 'up', v: 'flame', fx: 'flame', shout: '酒の火を食らえ！', cd: 4800 }
     };
-    const ROAR = { startup: 0.42, active: 0.62, recovery: 0.5, dmg: 28, range: 214, rage: 0, blockable: false, knock: 40, stun: 1.1, name: 'Vrålet', react: 'up', v: 'roar', fx: 'roar' };
+    const ROAR = { startup: 0.42, active: 0.62, recovery: 0.5, dmg: 28, range: 214, rage: 0, blockable: false, knock: 40, stun: 1.1, name: Txt('Vrålet'), react: 'up', v: 'roar', fx: 'roar' };
     const ROAR_SHOUT = { gomez: '¡¡AAAAAH!! ¡Te opero sin anestesia!', villalba: '¡¡AAAAAH!! ¡Ahora vas a conocer mi furia, hijo de puta!' };
 
     // ───────────── Effekter ovanpå (ritas i 2D-lagret, samma som siffrorna) ─────────────

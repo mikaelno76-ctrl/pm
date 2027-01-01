@@ -19,10 +19,10 @@ function rng(a) { a = a >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var 
 K.DAGAR = 10; K.STORLEK = 100; K.ARBETE = 2;
 // Vattenplatserna. x, y i en karta som är 1000 × 1000.
 K.PLATS = {
-  A: { id: 'A', namn: 'Vadet uppströms', kort: 'vadet uppströms', x: 300, y: 130, text: 'Klart, rinnande vatten ovanför lägret. Det är längst att gå hit för de flesta.' },
-  B: { id: 'B', namn: 'Tvättstenarna', kort: 'tvättstenarna nedströms', x: 655, y: 560, text: 'Flata stenar där bäcken lämnar lägret. Här tvättas kläder, och här fylls hinkar.' },
-  C: { id: 'C', namn: 'Brunnen vid köket', kort: 'brunnen vid köket', x: 262, y: 612, text: 'En grävd brunn med vindspel, tre famnar djup. Kockarna tar allt sitt vatten här.' },
-  D: { id: 'D', namn: 'Lagunen', kort: 'lagunen', x: 796, y: 272, text: 'Stilla vatten med näckrosor. Det är närmast för kompanierna i öster.' }
+  A: { id: 'A', namn: Txt('Vadet uppströms'), kort: Txt('vadet uppströms'), x: 300, y: 130, text: Txt('Klart, rinnande vatten ovanför lägret. Det är längst att gå hit för de flesta.') },
+  B: { id: 'B', namn: Txt('Tvättstenarna'), kort: Txt('tvättstenarna nedströms'), x: 655, y: 560, text: Txt('Flata stenar där bäcken lämnar lägret. Här tvättas kläder, och här fylls hinkar.') },
+  C: { id: 'C', namn: Txt('Brunnen vid köket'), kort: Txt('brunnen vid köket'), x: 262, y: 612, text: Txt('En grävd brunn med vindspel, tre famnar djup. Kockarna tar allt sitt vatten här.') },
+  D: { id: 'D', namn: Txt('Lagunen'), kort: Txt('lagunen'), x: 796, y: 272, text: Txt('Stilla vatten med näckrosor. Det är närmast för kompanierna i öster.') }
 };
 K.PLATSER = ['A', 'B', 'C', 'D'];
 // Kompanierna: var de ligger, var de hämtar vatten och vart de går om platsen stängs.
@@ -53,12 +53,12 @@ K.sakText = function (G, sak) {
   if (sak === 'latrin1') return farlig ? 'Gropen ligger på strandbrinken, en bit ovanför tvättstenarna. När det regnar rinner det ner i bäcken.' : 'Gropen ligger i snåren väster om bäcken, långt från vattnet.';
   return farlig ? 'Gropen ligger i vassen vid lagunens kant. Marken är sank, och vattnet står nästan ända upp.' : 'Gropen ligger på torr mark öster om lägret, långt från både bäcken och lagunen.';
 };
-K.ORDNING = ['1:a', '2:a', '3:e', '4:e', '5:e', '6:e', '7:e', '8:e', '9:e', '10:e', '11:e', '12:e'];
-K.kompNamn = function (id) { return K.ORDNING[id - 1] + ' kompaniet'; };
+K.ORDNING = ['1:a', '2:a', '3:e', '4:e', '5:e', '6:e', '7:e', '8:e', '9:e', '10:e', '11:e', '12:e'].map(function (x) { return Txt(x); });
+K.kompNamn = function (id) { return Txt('{0} kompaniet', K.ORDNING[id - 1]); };
 var SERG = ['Benítez', 'Caballero', 'Duré', 'Insfrán', 'Ortigoza', 'Samaniego', 'Vera', 'Zarza', 'Ayala', 'Giménez', 'Rolón', 'Aquino'];
-var PRAT = ['Maten räcker, men den är densamma varje dag: majs och torkat kött.', 'Vi har grävt om dikena runt tälten, så här står inget vatten.', 'Halva kompaniet är pojkar från Villarrica. De har aldrig varit hemifrån förr.',
-  'Sergeanten låter oss inte gå barfota till latrinen längre.', 'Vi sjunger på kvällarna. Det håller modet uppe, säger korpralen.', 'Hästarna dricker före oss om morgnarna. Det har de alltid gjort.',
-  'Vi har inte fått nytt halm sedan i mars.', 'Prästen var här i går och läste över tälten.'];
+var PRAT = [Txt('Maten räcker, men den är densamma varje dag: majs och torkat kött.'), Txt('Vi har grävt om dikena runt tälten, så här står inget vatten.'), Txt('Halva kompaniet är pojkar från Villarrica. De har aldrig varit hemifrån förr.'),
+  Txt('Sergeanten låter oss inte gå barfota till latrinen längre.'), Txt('Vi sjunger på kvällarna. Det håller modet uppe, säger korpralen.'), Txt('Hästarna dricker före oss om morgnarna. Det har de alltid gjort.'),
+  Txt('Vi har inte fått nytt halm sedan i mars.'), Txt('Prästen var här i går och läste över tälten.')];
 
 // ═════════ Ett nytt utbrott ═════════
 // tek: { hygien, kokt, karantan }. fall: 'B' | 'C' | 'D' (annars slumpat)
@@ -86,8 +86,8 @@ K.nytt = function (seed, tek, fall) {
   });
   G.forst = forst;
   G.fragor = K.fragorPerDag(G); G.arbete = K.ARBETE;
-  not(G, 'gomez', 'Det började i ' + K.kompNamn(forst) + '. Nu är det över tjugo sjuka och fem döda, i flera kompanier på olika håll i lägret. Jag har bett att få föra bok över vilka som insjuknar.');
-  not(G, 'lakare', 'Det är miasma, dålig luft från esteron. Tänd tjärtunnor i lovart, så driver röken bort den.');
+  not(G, 'gomez', Txt('Det började i {0}. Nu är det över tjugo sjuka och fem döda, i flera kompanier på olika håll i lägret. Jag har bett att få föra bok över vilka som insjuknar.', K.kompNamn(forst)));
+  not(G, 'lakare', Txt('Det är miasma, dålig luft från esteron. Tänd tjärtunnor i lovart, så driver röken bort den.'));
   hintar(G);
   return G;
 };
@@ -112,11 +112,11 @@ K.summa = function (G) { var s = { frisk: 0, sjuk: 0, dod: 0, nya: 0 }; G.komp.f
 // ═════════ Capitana Gómez frågar ═════════
 K.kanFraga = function (G, id) { var c = K.komp(G, id); return !G.slut && !G.flytt && G.fragor > 0 && !c.fragad; };
 K.svar = function (G, c) {
-  var p = K.PLATS[c.v], t = 'Vi hämtar vårt vatten vid ' + p.kort + '.';
-  if (c.mate) t += ' Men sergeant ' + c.serg + ' säger att kallt vatten är för hästar. Vi dricker maté, kokhet, morgon och kväll. Ingen tereré i hans kompani.';
-  else if (c.langt) t += ' Det är längre att gå än till ' + K.PLATS[c.hem].kort + ', men ' + (c.v === 'C' ? 'brunnsvattnet är kallast i hela lägret' : c.v === 'D' ? 'där slipper man köa, och vattnet står stilla och klart' : 'där kan man tvätta skjortan på samma gång') + '.';
-  else if (c.id === 2 && !G.sjukhusFlyttat) t += ' Sjukvårdarna sover hos oss. Två av dem har själva blivit sjuka.';
-  else t += ' ' + (c.prat || 'Mer än så har vi inte att säga.');
+  var p = K.PLATS[c.v], t = Txt('Vi hämtar vårt vatten vid {0}.', p.kort);
+  if (c.mate) t += Txt(' Men sergeant {0} säger att kallt vatten är för hästar. Vi dricker maté, kokhet, morgon och kväll. Ingen tereré i hans kompani.', c.serg);
+  else if (c.langt) t += Txt(' Det är längre att gå än till {0}, men {1}.', K.PLATS[c.hem].kort, c.v === 'C' ? Txt('brunnsvattnet är kallast i hela lägret') : c.v === 'D' ? Txt('där slipper man köa, och vattnet står stilla och klart') : Txt('där kan man tvätta skjortan på samma gång'));
+  else if (c.id === 2 && !G.sjukhusFlyttat) t += Txt(' Sjukvårdarna sover hos oss. Två av dem har själva blivit sjuka.');
+  else t += ' ' + (c.prat || Txt('Mer än så har vi inte att säga.'));
   return t;
 };
 K.fraga = function (G, id) {
@@ -153,8 +153,8 @@ K.kan = function (G, a, mal) {
 K.gor = function (G, a, mal) {
   if (!K.kan(G, a, mal)) return null;
   var A = K.ATGARD[a], t = ''; G.arbete -= A.kostar; G.logg.push({ dag: G.dag, typ: a, mal: mal });
-  if (a === 'vakt') { G.plats[mal].vakt = true; G.plats[mal].kokas = false; t = 'Vakter med bajonett står vid ' + K.PLATS[mal].kort + '. De som brukar hämta där får gå till en annan plats.'; }
-  else if (a === 'vaktbort') { G.plats[mal].vakt = false; t = 'Vakterna vid ' + K.PLATS[mal].kort + ' dras in.'; }
+  if (a === 'vakt') { G.plats[mal].vakt = true; G.plats[mal].kokas = false; t = Txt('Vakter med bajonett står vid {0}. De som brukar hämta där får gå till en annan plats.', K.PLATS[mal].kort); }
+  else if (a === 'vaktbort') { G.plats[mal].vakt = false; t = Txt('Vakterna vid {0} dras in.', K.PLATS[mal].kort); }
   else if (a === 'koka') { if (G.tek.kokt) { G.plats[mal].staende = true; t = 'Kokkittlar och sandfilter ställs upp vid ' + K.PLATS[mal].kort + '. Från och med nu kokas allt vatten som hämtas där.'; } else { G.plats[mal].kokas = true; t = 'Allt vatten från ' + K.PLATS[mal].kort + ' kokas i dag. I morgon behövs ny ved och ett nytt arbetslag.'; } }
   else if (a === 'latrin') { G.latrin[mal] = true; t = (G.orsak === 'latrin' + mal ? K.LAGE['latrin' + mal].namn : K.LAGE['latrin' + mal].namnOfarlig) + ' fylls igen med kalk, och en ny grävs i snåren långt från vattnet.'; }
   else if (a === 'sjukhus') { G.sjukhusFlyttat = true; t = 'Sjukhuset flyttas till torr mark i lä, och den gamla slaskgropen fylls igen.'; }
@@ -169,12 +169,12 @@ function hintar(G) {
   if (!G.hint.h1 && d >= (t.hygien ? 2 : 4)) {
     // två grannar: ett sjukt kompani och ett friskt som ligger nära
     var par = null, bd = 1e9; sjuka.forEach(function (s) { k.forEach(function (f) { if (f.v === G.kalla || f.sjuk + f.dod > 3) return; var dd = Math.hypot(s.x - f.x, s.y - f.y); if (dd < bd) { bd = dd; par = [s, f]; } }); });
-    if (par) { G.hint.h1 = true; not(G, 'gomez', 'Om det vore luften skulle grannar insjukna samtidigt. Men ' + K.kompNamn(par[1].id) + ' ligger inom rophåll från ' + K.kompNamn(par[0].id) + ', andas samma luft och har nästan inga sjuka.'); }
+    if (par) { G.hint.h1 = true; not(G, 'gomez', Txt('Om det vore luften skulle grannar insjukna samtidigt. Men {0} ligger inom rophåll från {1}, andas samma luft och har nästan inga sjuka.', K.kompNamn(par[1].id), K.kompNamn(par[0].id))); }
   }
-  if (!G.hint.h2 && d >= (t.kokt ? 3 : 5)) { G.hint.h2 = true; not(G, 'gomez', K.kompNamn(m.id).replace(/^./, function (x) { return x.toUpperCase(); }) + ' är friskt, fast de hämtar sitt vatten på samma ställe som de sjukaste. Deras sergeant tillåter bara kokhet maté. Det vattnet har kokat.'); }
+  if (!G.hint.h2 && d >= (t.kokt ? 3 : 5)) { G.hint.h2 = true; not(G, 'gomez', Txt('{0} är friskt, fast de hämtar sitt vatten på samma ställe som de sjukaste. Deras sergeant tillåter bara kokhet maté. Det vattnet har kokat.', K.kompNamn(m.id).replace(/^./, function (x) { return x.toUpperCase(); }))); }
   if (!G.hint.h3 && d >= K.sagtDag(G)) {
     var nya = 0, av = 0; k.forEach(function (c) { nya += c.nya; if (c.v === G.kalla || K.hamtar(G, c) === G.kalla) av += c.nya; });
-    G.hint.h3 = true; not(G, 'gomez', 'Jag har frågat varenda ny sjuk var han hämtar sitt vatten. ' + (nya > 0 ? av + ' av ' + nya : 'Nästan alla') + ' svarar samma sak: ' + K.PLATS[G.kalla].kort + '. Det är inte luften. Det är vattnet.');
+    G.hint.h3 = true; not(G, 'gomez', Txt('Jag har frågat varenda ny sjuk var han hämtar sitt vatten. {0} svarar samma sak: {1}. Det är inte luften. Det är vattnet.', nya > 0 ? Txt('{0} av {1}', av, nya) : Txt('Nästan alla'), K.PLATS[G.kalla].kort));
   }
 }
 K.natt = function (G) {
@@ -195,8 +195,8 @@ K.natt = function (G) {
   });
   G.kokSist = K.kokas(G, G.kalla);
   K.PLATSER.forEach(function (p) { G.plats[p].kokas = false; });
-  if (G.flytt > 0) { G.flytt--; if (G.flytt === 0) { G.flyttat = true; rap.rader.push('Lägret står på ny mark uppströms. Allt vatten tas nu ovanför de gamla tälten.'); } }
-  if (G.tjara && G.dag === G.logg.filter(function (l) { return l.typ === 'tjara'; })[0].dag) not(G, 'gomez', 'Tjärtunnorna brann hela natten. Det insjuknade lika många som förut.');
+  if (G.flytt > 0) { G.flytt--; if (G.flytt === 0) { G.flyttat = true; rap.rader.push(Txt('Lägret står på ny mark uppströms. Allt vatten tas nu ovanför de gamla tälten.')); } }
+  if (G.tjara && G.dag === G.logg.filter(function (l) { return l.typ === 'tjara'; })[0].dag) not(G, 'gomez', Txt('Tjärtunnorna brann hela natten. Det insjuknade lika många som förut.'));
   G.rena = K.oskadlig(G) ? G.rena + 1 : 0;
   G.dag++; G.fragor = G.flytt ? 0 : K.fragorPerDag(G); G.arbete = G.flytt ? 0 : K.ARBETE;
   var s = K.summa(G);

@@ -75,25 +75,9 @@
     // ---------- Element ----------
     function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
 
-    var hud = el('<div id="ark-hud">' +
-        '<button id="ark-menu" aria-label="Meny">☰</button>' +
-        '<div class="side"><div class="nm" id="ark-hn"></div><div class="bar"><i id="ark-hb" style="background:linear-gradient(90deg,#1f6a35,#7ed28a)"></i></div><div class="bar rage"><i id="ark-rb" style="background:linear-gradient(90deg,#dc5b19,#ff1744)"></i></div></div>' +
-        '<div class="vs">VS</div>' +
-        '<div class="side r"><div class="nm" id="ark-en"></div><div class="bar"><i id="ark-eb" style="background:linear-gradient(270deg,#8c1414,#ff5d52)"></i></div></div>' +
-        '</div>');
-    var pad = el('<div id="ark-pad">' +
-        '<button id="ark-left" class="big">◀</button>' +
-        '<button id="ark-right" class="big">▶</button>' +
-        '<button id="ark-block" class="sm">🛡️<small>Blockera</small></button>' +
-        '<button id="ark-punch" class="big">👊<small>Slag</small></button>' +
-        '<button id="ark-kick" class="big">🦵<small>Spark</small></button>' +
-        '<button id="ark-grab" class="sm">🦴<small>Grepp</small></button>' +
-        '<button id="ark-x" class="sm">💀<small>Liquidar</small></button>' +
-        '<button id="ark-skip">⏩ Hoppa över experterna</button>' +
-        '<button id="ark-again">🔁 Revansch</button>' +
-        '<button id="ark-back">☰ Välj ny kämpe</button>' +
-        '</div>');
-    var rot = el('<div id="ark-rotate"><span class="ph">📱</span><span>Tips: vänd telefonen – blir mycket större!</span></div>');
+    var hud = el(Txt('<div id="ark-hud"><button id="ark-menu" aria-label="Meny">☰</button><div class="side"><div class="nm" id="ark-hn"></div><div class="bar"><i id="ark-hb" style="background:linear-gradient(90deg,#1f6a35,#7ed28a)"></i></div><div class="bar rage"><i id="ark-rb" style="background:linear-gradient(90deg,#dc5b19,#ff1744)"></i></div></div><div class="vs">VS</div><div class="side r"><div class="nm" id="ark-en"></div><div class="bar"><i id="ark-eb" style="background:linear-gradient(270deg,#8c1414,#ff5d52)"></i></div></div></div>'));
+    var pad = el(Txt('<div id="ark-pad"><button id="ark-left" class="big">◀</button><button id="ark-right" class="big">▶</button><button id="ark-block" class="sm">🛡️<small>Blockera</small></button><button id="ark-punch" class="big">👊<small>Slag</small></button><button id="ark-kick" class="big">🦵<small>Spark</small></button><button id="ark-grab" class="sm">🦴<small>Grepp</small></button><button id="ark-x" class="sm">💀<small>Liquidar</small></button><button id="ark-skip">⏩ Hoppa över experterna</button><button id="ark-again">🔁 Revansch</button><button id="ark-back">☰ Välj ny kämpe</button></div>'));
+    var rot = el(Txt('<div id="ark-rotate"><span class="ph">📱</span><span>Tips: vänd telefonen – blir mycket större!</span></div>'));
 
     function mount() { document.body.appendChild(hud); document.body.appendChild(pad); document.body.appendChild(rot); bindPad(); }
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);

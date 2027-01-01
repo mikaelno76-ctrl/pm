@@ -21,7 +21,7 @@ AV.TEST = /[?&]test=1/.test(q);
 AV.PEK = !/[?&]pek=0/.test(q) && (/[?&]pek=1/.test(q) || (window.matchMedia && matchMedia('(pointer: coarse)').matches));
 AV.MOMENT = {};
 AV.ORDNING = ['flod', 'djungel', 'lager', 'tempel', 'final'];
-AV.NAMN = { flod: 'Floden', djungel: 'Djungeln', lager: 'Lägret', tempel: 'Templet', final: 'Närstriden' };
+AV.NAMN = { flod: Txt('Floden'), djungel: Txt('Djungeln'), lager: Txt('Lägret'), tempel: Txt('Templet'), final: Txt('Närstriden') };
 var NYCKEL = 'falttag_askstenen_v1', KRIG = NYCKEL;   // fritt spel sparar för sig, så att det inte blandas med kriget
 function $(id) { return document.getElementById(id); }
 AV.klamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -115,13 +115,7 @@ function bygg() {
   if (rot) return;
   var st = document.createElement('style'); st.id = 'av-css'; st.textContent = CSS; document.head.appendChild(st);
   rot = document.createElement('div'); rot.id = 'av-rot'; if (AV.PEK) rot.className = 'pek';
-  rot.innerHTML = '<canvas id="av-duk" tabindex="0" aria-label="Åskstenen, spelbild"></canvas>' +
-    '<div id="av-hud" class="dold"><div id="av-hot"></div><div id="av-mal" aria-live="polite"></div><div id="av-matare"></div><div id="av-vapen"></div><div id="av-sikte"><u></u><u></u><u></u><u></u></div><div id="av-stor"></div><div id="av-replik" aria-live="polite"><img alt=""><div><b></b><span></span></div></div></div>' +
-    '<div id="av-pek"><div id="av-titta"></div><div id="av-spak"><i><u></u></i></div><div id="av-knappar"></div></div>' +
-    '<button id="av-paus" aria-label="Paus" style="display:none">II</button>' +
-    '<div id="av-tips" class="vand">Vänd telefonen på sidan, så blir bilden mycket större.</div>' +
-    '<div id="av-prat" role="dialog" aria-label="Samtal"><button class="hoppa">Hoppa över samtalet</button><div><img alt=""><div class="t"><b></b><p></p><small></small></div></div></div>' +
-    '<div id="av-svart"></div><div id="av-kort" role="dialog" aria-modal="true"><div></div></div>';
+  rot.innerHTML = Txt('<canvas id="av-duk" tabindex="0" aria-label="Åskstenen, spelbild"></canvas><div id="av-hud" class="dold"><div id="av-hot"></div><div id="av-mal" aria-live="polite"></div><div id="av-matare"></div><div id="av-vapen"></div><div id="av-sikte"><u></u><u></u><u></u><u></u></div><div id="av-stor"></div><div id="av-replik" aria-live="polite"><img alt=""><div><b></b><span></span></div></div></div><div id="av-pek"><div id="av-titta"></div><div id="av-spak"><i><u></u></i></div><div id="av-knappar"></div></div><button id="av-paus" aria-label="Paus" style="display:none">II</button><div id="av-tips" class="vand">Vänd telefonen på sidan, så blir bilden mycket större.</div><div id="av-prat" role="dialog" aria-label="Samtal"><button class="hoppa">Hoppa över samtalet</button><div><img alt=""><div class="t"><b></b><p></p><small></small></div></div></div><div id="av-svart"></div><div id="av-kort" role="dialog" aria-modal="true"><div></div></div>');
   document.body.appendChild(rot);
   $('av-paus').addEventListener('click', function () { AV.paus(); });
   kopplaInmatning();
@@ -380,7 +374,7 @@ function nastaReplik() {
   var r = pratar.l[pratar.i], v = AV.VEM[r[0]] || {}, p = $('av-prat'), im = p.querySelector('img');
   im.style.display = v.bild ? '' : 'none'; if (v.bild) im.src = ROT + v.bild;
   p.querySelector('b').textContent = v.namn || ''; p.querySelector('p').textContent = r[1];
-  p.querySelector('small').textContent = 'Tryck för att fortsätta';
+  p.querySelector('small').textContent = Txt('Tryck för att fortsätta');
   if (AV.Ljud) AV.Ljud.blad();
   tala(r[1], true);
   if (AV.nu && AV.nu.replik) AV.nu.replik(r[0], pratar.i);
@@ -402,16 +396,16 @@ AV.kort = function (html, knappar) {
   var f = k.querySelector('button.ja, button'); if (f && !AV.PEK) f.focus();
 };
 AV.stangKort = function () { var k = $('av-kort'); k.classList.remove('syns'); k.onclick = null; };
-var KVALNAMN = ['Låg', 'Mellan', 'Hög', 'Högsta'];
+var KVALNAMN = [Txt('Låg'), Txt('Mellan'), Txt('Hög'), Txt('Högsta')];
 AV.paus = function () {
   if (!AV.nu || AV.nu.egenBild || AV.pausad || kortSyns() || pratar) return;
   AV.pausad = true; if (AV.Ljud) AV.Ljud.dampa(true);
-  AV.kort('<h2>Paus</h2>' + AV.styrning(AV.momentId), [
-    { t: 'Fortsätt', ja: 1, f: AV.fortsatt },
-    { t: 'Börja om momentet', f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.dampa(false); AV.starteMoment(AV.momentId); } },
-    { t: 'Grafik: ' + KVALNAMN[R.kval], f: function () { AV.pausad = false; AV.sattKval((R.kval + 1) % 4, true); AV.paus(); } },
-    { t: 'Ljud: ' + (AV.Ljud && AV.Ljud.pa ? 'på' : 'av'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.vaxla(); AV.paus(); } },
-    { t: 'Avbryt uppdraget', f: function () { AV.pausad = false; AV.avbryt(); } }
+  AV.kort(Txt('<h2>Paus</h2>{0}', AV.styrning(AV.momentId)), [
+    { t: Txt('Fortsätt'), ja: 1, f: AV.fortsatt },
+    { t: Txt('Börja om momentet'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.dampa(false); AV.starteMoment(AV.momentId); } },
+    { t: Txt('Grafik: {0}', KVALNAMN[R.kval]), f: function () { AV.pausad = false; AV.sattKval((R.kval + 1) % 4, true); AV.paus(); } },
+    { t: Txt('Ljud: {0}', AV.Ljud && AV.Ljud.pa ? Txt('på') : 'av'), f: function () { AV.pausad = false; if (AV.Ljud) AV.Ljud.vaxla(); AV.paus(); } },
+    { t: Txt('Avbryt uppdraget'), f: function () { AV.pausad = false; AV.avbryt(); } }
   ]);
 };
 AV.fortsatt = function () { AV.stangKort(); AV.pausad = false; sist = 0; if (AV.Ljud) AV.Ljud.dampa(false); if (AV.nu && AV.nu.pekarlas && !AV.PEK) { try { var p = $('av-duk').requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
@@ -423,11 +417,11 @@ AV.sattKval = function (k, spara) {
 };
 AV.styrning = function (id) {
   var t = AV.PEK ? {
-    flod: [['Vänster tumme', 'simma'], ['Dyk', 'håll in, släpp för att gå upp'], ['Kniv', 'hugg, tryck snabbt när du är gripen'], ['Spurt', 'fortare, men det plaskar']],
-    skytte: [['Vänster tumme', 'gå, dra långt för att springa'], ['Höger tumme', 'titta runt'], ['Skjut', 'dra på knappen för att sikta samtidigt'], ['Vapen', 'byt vapen'], ['Ladda', 'ladda om']]
+    flod: [[Txt('Vänster tumme'), Txt('simma')], [Txt('Dyk'), Txt('håll in, släpp för att gå upp')], [Txt('Kniv'), Txt('hugg, tryck snabbt när du är gripen')], [Txt('Spurt'), Txt('fortare, men det plaskar')]],
+    skytte: [[Txt('Vänster tumme'), Txt('gå, dra långt för att springa')], [Txt('Höger tumme'), Txt('titta runt')], [Txt('Skjut'), Txt('dra på knappen för att sikta samtidigt')], [Txt('Vapen'), Txt('byt vapen')], [Txt('Ladda'), Txt('ladda om')]]
   } : {
-    flod: [['W A S D eller pilar', 'simma'], ['Mellanslag', 'håll in för att dyka'], ['F eller vänsterklick', 'hugg med kniven, tryck snabbt när du är gripen'], ['Skift', 'spurta, men det plaskar']],
-    skytte: [['W A S D', 'gå'], ['Skift', 'spring'], ['Musen', 'titta och skjut, högerknapp för att sikta'], ['1 till 4 eller hjulet', 'byt vapen'], ['R', 'ladda om']]
+    flod: [[Txt('W A S D eller pilar'), Txt('simma')], [Txt('Mellanslag'), Txt('håll in för att dyka')], [Txt('F eller vänsterklick'), Txt('hugg med kniven, tryck snabbt när du är gripen')], [Txt('Skift'), Txt('spurta, men det plaskar')]],
+    skytte: [['W A S D', Txt('gå')], [Txt('Skift'), Txt('spring')], [Txt('Musen'), Txt('titta och skjut, högerknapp för att sikta')], [Txt('1 till 4 eller hjulet'), Txt('byt vapen')], ['R', Txt('ladda om')]]
   };
   var l = t[id === 'flod' ? 'flod' : 'skytte'];
   return '<table>' + l.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
@@ -445,27 +439,27 @@ AV.starta = function (o) {
   opt = o || {}; if (opt.strid) opt.fran = 'final'; if (opt.bara) opt.fran = opt.bara;      // bara: ett enda moment, till exempel källaren på resan till Chile
   NYCKEL = opt.bara || opt.ovning ? KRIG + '_ovn' : opt.fritt || opt.fristaende || opt.strid ? KRIG + '_fri' : KRIG; bygg(); AV.aktiv = true; AV.iFinal = false; AV.tid = AV.tid || 0;
   document.body.classList.add('av-pa'); rot.style.display = '';
-  AV.kort('<h2>' + (opt.titel || (opt.strid ? 'Närstriden' : 'Åskstenen')) + '</h2><p id="av-ladd">Laddar uppdraget.</p>');
-  return AV.ladda(function (i, n) { var e = $('av-ladd'); if (e) e.textContent = 'Laddar uppdraget, ' + Math.round(100 * i / n) + ' procent.'; }).then(function () {
+  AV.kort(Txt('<h2>{0}</h2><p id="av-ladd">Laddar uppdraget.</p>', opt.titel || (opt.strid ? Txt('Närstriden') : Txt('Åskstenen'))));
+  return AV.ladda(function (i, n) { var e = $('av-ladd'); if (e) e.textContent = Txt('Laddar uppdraget, {0} procent.', Math.round(100 * i / n)); }).then(function () {
     if (!AV.aktiv) return;
     dolj(true); AV.stangKort();
     var s = opt.fran ? null : sparat();
     if (opt.fran) { stat = nystat(); AV.starteMoment(opt.fran); }
-    else if (s) AV.kort('<h2>Åskstenen</h2><p>Elitstyrkan var på väg. Senast kom ni till: <b>' + AV.NAMN[s.moment] + '</b>.</p>', [
-      { t: 'Fortsätt vid ' + AV.NAMN[s.moment].toLowerCase(), ja: 1, f: function () { stat = Object.assign(nystat(), s.stat || {}); AV.starteMoment(s.moment); } },
-      { t: 'Börja om från floden', f: function () { stat = nystat(); AV.starteMoment('flod'); } },
-      { t: 'Tillbaka', f: function () { stang(null); } }]);
+    else if (s) AV.kort(Txt('<h2>Åskstenen</h2><p>Elitstyrkan var på väg. Senast kom ni till: <b>{0}</b>.</p>', AV.NAMN[s.moment]), [
+      { t: Txt('Fortsätt vid {0}', AV.NAMN[s.moment].toLowerCase()), ja: 1, f: function () { stat = Object.assign(nystat(), s.stat || {}); AV.starteMoment(s.moment); } },
+      { t: Txt('Börja om från floden'), f: function () { stat = nystat(); AV.starteMoment('flod'); } },
+      { t: Txt('Tillbaka'), f: function () { stang(null); } }]);
     else valjStart();
   }, function (e) {
-    AV.kort('<h2>Uppdraget gick inte att ladda</h2><p>' + String(e.message || e).replace(/[<&]/g, '') + '. Kontrollera uppkopplingen och försök igen.</p>', [{ t: 'Försök igen', ja: 1, f: function () { AV.starta(opt); } }, { t: 'Tillbaka', f: function () { stang(null); } }]);
+    AV.kort(Txt('<h2>Uppdraget gick inte att ladda</h2><p>{0}. Kontrollera uppkopplingen och försök igen.</p>', String(e.message || e).replace(/[<&]/g, '')), [{ t: Txt('Försök igen'), ja: 1, f: function () { AV.starta(opt); } }, { t: Txt('Tillbaka'), f: function () { stang(null); } }]);
   });
 };
 function valjStart() {
   var k = [
-    { t: 'Ge dig av', ja: 1, f: function () { AV.helskarm(); stat = nystat(); AV.starteMoment('flod'); } }];
-  if (opt.fritt || opt.fristaende) AV.ORDNING.slice(1).forEach(function (m) { k.push({ t: 'Hoppa till ' + AV.NAMN[m].toLowerCase(), f: function () { AV.helskarm(); stat = nystat(); AV.starteMoment(m); } }); });
-  k.push({ t: 'Tillbaka', f: function () { stang(null); } });
-  AV.kort('<h2>Åskstenen</h2><p>' + AV.MANUS.start + '</p>' + AV.styrning('flod'), k);
+    { t: Txt('Ge dig av'), ja: 1, f: function () { AV.helskarm(); stat = nystat(); AV.starteMoment('flod'); } }];
+  if (opt.fritt || opt.fristaende) AV.ORDNING.slice(1).forEach(function (m) { k.push({ t: Txt('Hoppa till {0}', AV.NAMN[m].toLowerCase()), f: function () { AV.helskarm(); stat = nystat(); AV.starteMoment(m); } }); });
+  k.push({ t: Txt('Tillbaka'), f: function () { stang(null); } });
+  AV.kort(Txt('<h2>Åskstenen</h2><p>{0}</p>{1}', AV.MANUS.start, AV.styrning('flod')), k);
 }
 AV.helskarm = function () {
   if (AV.TEST || document.fullscreenElement) return;
@@ -481,7 +475,7 @@ AV.starteMoment = function (id) {
     AV.momentId = id; malText = ''; AV.mal(''); AV.matare([]); $('av-vapen').innerHTML = ''; AV.sikte(false); AV.hud(false);
     var M = AV.MOMENT[id];
     if (M.egenBild) { AV.slappRenderare(); $('av-duk').style.display = 'none'; } else { $('av-duk').style.display = ''; skapaRenderare(); $('av-duk').style.display = ''; }
-    if (!M.egenBild) AV.kort('<h2>' + AV.NAMN[id] + '</h2><p>Ett ögonblick.</p>');
+    if (!M.egenBild) AV.kort(Txt('<h2>{0}</h2><p>Ett ögonblick.</p>', AV.NAMN[id]));
     var bygg2 = function () { AV.nu = M; M.bygg(id, stat); if (!M.egenBild) AV.stangKort(); AV.storlek(); sist = 0; AV.tona(false); if (!igang) loopa(); };
     if (AV.TEST) bygg2(); else setTimeout(bygg2, 40);
   });
@@ -494,23 +488,23 @@ AV.vunnet = function () {
   AV.starteMoment(AV.ORDNING[i + 1]);
 };
 AV.forlorat = function (text) {
-  var id = AV.momentId, n = stat.forsok[id] || 1, k = [{ t: 'Försök igen', ja: 1, f: function () { AV.starteMoment(id); } }];
+  var id = AV.momentId, n = stat.forsok[id] || 1, k = [{ t: Txt('Försök igen'), ja: 1, f: function () { AV.starteMoment(id); } }];
   if (AV.Ljud) AV.Ljud.forlust();
-  if (n >= 2 && id !== 'final') k.push({ t: 'Hoppa vidare', f: function () { stat.hopp.push(id); AV.vunnet(); } });
-  k.push({ t: 'Ge upp uppdraget', f: function () { slut(false); } });
+  if (n >= 2 && id !== 'final') k.push({ t: Txt('Hoppa vidare'), f: function () { stat.hopp.push(id); AV.vunnet(); } });
+  k.push({ t: Txt('Ge upp uppdraget'), f: function () { slut(false); } });
   AV.hud(false); AV.nu.dod = true;
-  AV.kort('<h2>Det gick inte</h2><p>' + text + '</p>' + (n >= 2 ? '<p>Du kan hoppa vidare till nästa moment om du vill.</p>' : ''), k);
+  AV.kort(Txt('<h2>Det gick inte</h2><p>{0}</p>{1}', text, n >= 2 ? Txt('<p>Du kan hoppa vidare till nästa moment om du vill.</p>') : ''), k);
 };
-AV.avbryt = function () { AV.kort('<h2>Avbryta uppdraget?</h2><p>Du kan fortsätta från samma moment senare.</p>', [{ t: 'Spela vidare', ja: 1, f: function () { sist = 0; } }, { t: 'Lämna för nu', f: function () { stang(null); } }]); };
+AV.avbryt = function () { AV.kort(Txt('<h2>Avbryta uppdraget?</h2><p>Du kan fortsätta från samma moment senare.</p>'), [{ t: Txt('Spela vidare'), ja: 1, f: function () { sist = 0; } }, { t: Txt('Lämna för nu'), f: function () { stang(null); } }]); };
 function slut(lyckat) {
   spara(null); var s = stat; s.lyckat = lyckat; AV.senasteStat = s;
   if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.iFinal = false;
   if (!lyckat || opt.bara || opt.ovning) { stang({ lyckat: !!lyckat, stat: s }); return; }      // övningarna har sina egna slutkort
-  if (opt.strid) { AV.hud(false); AV.kort('<h2>Striden är över</h2>' + (opt.stridSlut || ['El Pombero fick till slut sin sake. Det är tyst mellan träden. Nästan.']).map(function (t) { return '<p>' + t + '</p>'; }).join(''), [{ t: opt.fritt ? 'Klart' : 'Vidare', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]); return; }
+  if (opt.strid) { AV.hud(false); AV.kort(Txt('<h2>Striden är över</h2>{0}', (opt.stridSlut || [Txt('El Pombero fick till slut sin sake. Det är tyst mellan träden. Nästan.')]).map(function (t) { return '<p>' + t + '</p>'; }).join('')), [{ t: opt.fritt ? Txt('Klart') : Txt('Vidare'), ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]); return; }
   AV.hud(false); AV.tona(false);
   var m = Math.max(1, Math.round(s.tid / 60));
-  AV.kort('<h2>' + AV.MANUS.slutRubrik + '</h2>' + AV.MANUS.slut.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p>Tid: ' + m + (m === 1 ? ' minut' : ' minuter') + '. Kajmaner avvisade med kniv: ' + s.hugg + '. Bett: ' + s.bett + '.' + (s.skott ? ' Träffsäkerhet: ' + Math.round(100 * s.traffar / s.skott) + ' procent.' : '') + '</p>',
-    [{ t: opt.fristaende ? 'Till början' : opt.fritt ? 'Klart' : 'Hem till kriget', ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]);
+  AV.kort(Txt('<h2>{0}</h2>{1}<p>Tid: {2}{3}. Kajmaner avvisade med kniv: {4}. Bett: {5}.{6}</p>', AV.MANUS.slutRubrik, AV.MANUS.slut.map(function (t) { return '<p>' + t + '</p>'; }).join(''), m, m === 1 ? Txt(' minut') : Txt(' minuter'), s.hugg, s.bett, s.skott ? Txt(' Träffsäkerhet: {0} procent.', Math.round(100 * s.traffar / s.skott)) : ''),
+    [{ t: opt.fristaende ? Txt('Till början') : opt.fritt ? Txt('Klart') : Txt('Hem till kriget'), ja: 1, f: function () { stang({ lyckat: true, stat: s }); } }]);
 }
 function stang(res) {
   if (AV.nu && AV.nu.riv) AV.nu.riv(); AV.nu = null; AV.aktiv = false; AV.iFinal = false; AV.stangKort(); AV.hud(false); AV.knappar(null);

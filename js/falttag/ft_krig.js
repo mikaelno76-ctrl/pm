@@ -84,7 +84,7 @@ function andraKolonnen(S, annan, not) {
 function efterKoleran(S, x, not) { if (x.bolivia) { not.push('Alliansen med Bolivia bär frukt: en boliviansk kår kommer ner genom Chaco.'); return 'h_bolivia'; } return 'taltet'; }
 function motiv(S, egen, fiende) { K.laga(S); S.mot.egen += egen; S.mot.fiende += fiende; }
 
-var PROLOG_SLUT = K.PROLOG_SLUT = 'November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.';
+var PROLOG_SLUT = K.PROLOG_SLUT = Txt('November 1864. Den brasilianska ångaren Marquês de Olinda går uppför Paraguayfloden med Mato Grossos nye guvernör ombord. López skickar kanonbåten Tacuarí efter den. När ångaren förs tillbaka till Asunción finns det ingen väg tillbaka.');
 
 // ═════════ Noderna ═════════
 var N = [

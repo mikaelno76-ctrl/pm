@@ -257,7 +257,7 @@ Object.assign(window.EliteMelee, {
         if (this.cinemaBanner) {
             ctx.save(); ctx.textAlign = 'center'; ctx.font = 'bold 30px Georgia'; ctx.fillStyle = '#ff1744';
             ctx.fillText(this.cinemaBanner, w / 2, 54);
-            if (this.cinemaSubBanner) { ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffd54f'; ctx.fillText(this.cinemaSubBanner, w / 2, 80); }
+            if (this.cinemaSubBanner) { ctx.font = 'italic 16px Georgia'; ctx.fillStyle = '#ffd54f'; ctx.fillText(Txt(this.cinemaSubBanner), w / 2, 80); }
             ctx.restore();
         }
     }

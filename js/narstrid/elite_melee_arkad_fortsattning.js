@@ -331,7 +331,7 @@ window.EliteMelee = window.EliteMelee || {};
         if (!B.s2 && B.t > 1.55) {
             B.s2 = true; const h = self.hero; h._react = { kind: 'head', at: performance.now() };
             h.hp = Math.max(1, h.hp - 22); h.hitFlash = 0.2; self.camShake = Math.max(self.camShake || 0, 16); self.hitStop = 0.1; self.playBoneCrunch && self.playBoneCrunch(true);
-            self.addFloat(h.x, h.y - 270, '-22', '#ff5252', 26); self.addFloat(h.x + 10, h.y - 330, 'AJ! MITT ANSIKTE!', '#ffab91', 18);
+            self.addFloat(h.x, h.y - 270, '-22', '#ff5252', 26); self.addFloat(h.x + 10, h.y - 330, Txt('AJ! MITT ANSIKTE!'), '#ffab91', 18);
             self.spawnGore && self.spawnGore(h.x + 10, h.y - 220, 16, false, -1); self.updateTopBars && self.updateTopBars();
             xrayEnGang(self, 'nose', 2.4, '🩻 [RÖNTGEN]: Hjältens näsben. Armbågen vann.');
         }
@@ -347,7 +347,7 @@ window.EliteMelee = window.EliteMelee || {};
             atk.landed = true; this.comboHits = 0; hero.atk = null; hero.buffer = null;
             e.stun = 0; if (e.ai) { e.ai.state = 'idle'; e.ai.cd = 1.6; }
             EM._bjj = { t: 0, dur: 2.5, arg: e.nation === 'arg' };
-            this.addFloat(e.x, e.y - 330, e.nation === 'arg' ? '¡OTRA VEZ NO!' : 'OJ! HAN KAN JIU-JITSU!', '#ffd54f', 22);
+            this.addFloat(e.x, e.y - 330, e.nation === 'arg' ? '¡OTRA VEZ NO!' : Txt('OJ! HAN KAN JIU-JITSU!'), '#ffd54f', 22);
             this.addLog && this.addLog('🥋 [MOTATTACK]: Han hade väntat på exakt det där. Hon sparkade samma ställe två gånger.', '#ffd54f');
             (window.ArkadRoster && ArkadRoster.aktiv && ArkadRoster.REPLIKER.soldat_bjj) ? ArkadRoster.sag('soldat_bjj') : (this.speakLine && this.speakLine('¿Otra vez ahí? ¡Tomá esto!', 'es-ES', 0.7, 1.05));
             return;

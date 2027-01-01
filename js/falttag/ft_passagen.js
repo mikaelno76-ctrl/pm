@@ -23,13 +23,7 @@ var DEL = { hytt: { x: 22, y: -53, b: 18, h: 14 }, skorsten: { x: -6, y: -68, b:
 var KANONNAMN = ['Maestranza', 'Londres', 'Tacuarí', 'Cadenas'];
 
 function diagram() {      // liten skiss till inledningen: vad man ska sikta på
-  return '<svg viewBox="0 0 320 120" style="width:100%;max-width:440px;display:block;margin:6px auto 2px" role="img" aria-label="Ett pansarskepp med en monitor surrad bakom. Trossarna, skorstenen, styrhytten och kanonluckorna är utmärkta.">' +
-    '<rect x="0" y="92" width="320" height="28" fill="#16283a"/><rect x="58" y="62" width="150" height="8" fill="#3a4250"/><rect x="92" y="46" width="24" height="16" fill="#3a4250"/>' +
-    '<path d="M30 76 L44 92 L276 92 L296 76 Z" fill="#555c68"/><rect x="118" y="48" width="76" height="28" fill="#6a717e"/><rect x="176" y="34" width="18" height="14" fill="#8a92a0"/><rect x="148" y="8" width="14" height="40" fill="#4a4f58"/>' +
-    '<rect x="132" y="57" width="12" height="10" fill="#ffb648"/><rect x="170" y="57" width="12" height="10" fill="#15181d"/>' +
-    '<path d="M66 76 L72 64 M222 76 L216 64" stroke="#f0e6c8" stroke-width="2.5"/><circle cx="69" cy="70" r="7" fill="none" stroke="#f0d48a" stroke-width="1.5"/><circle cx="219" cy="70" r="7" fill="none" stroke="#f0d48a" stroke-width="1.5"/>' +
-    '<g font-family="Georgia,serif" font-size="10.5" fill="#f0e6c8"><text x="4" y="58">trossen</text><text x="228" y="58">trossen</text><text x="112" y="10">skorstenen</text><text x="198" y="32">styrhytten</text><text x="96" y="110">öppen lucka</text><text x="232" y="110">pansar: studsar</text></g>' +
-    '<path d="M138 68 L128 100" stroke="#f0e6c8" stroke-width="1"/><path d="M250 86 L262 100" stroke="#f0e6c8" stroke-width="1"/></svg>';
+  return Txt('<svg viewBox="0 0 320 120" style="width:100%;max-width:440px;display:block;margin:6px auto 2px" role="img" aria-label="Ett pansarskepp med en monitor surrad bakom. Trossarna, skorstenen, styrhytten och kanonluckorna är utmärkta."><rect x="0" y="92" width="320" height="28" fill="#16283a"/><rect x="58" y="62" width="150" height="8" fill="#3a4250"/><rect x="92" y="46" width="24" height="16" fill="#3a4250"/><path d="M30 76 L44 92 L276 92 L296 76 Z" fill="#555c68"/><rect x="118" y="48" width="76" height="28" fill="#6a717e"/><rect x="176" y="34" width="18" height="14" fill="#8a92a0"/><rect x="148" y="8" width="14" height="40" fill="#4a4f58"/><rect x="132" y="57" width="12" height="10" fill="#ffb648"/><rect x="170" y="57" width="12" height="10" fill="#15181d"/><path d="M66 76 L72 64 M222 76 L216 64" stroke="#f0e6c8" stroke-width="2.5"/><circle cx="69" cy="70" r="7" fill="none" stroke="#f0d48a" stroke-width="1.5"/><circle cx="219" cy="70" r="7" fill="none" stroke="#f0d48a" stroke-width="1.5"/><g font-family="Georgia,serif" font-size="10.5" fill="#f0e6c8"><text x="4" y="58">trossen</text><text x="228" y="58">trossen</text><text x="112" y="10">skorstenen</text><text x="198" y="32">styrhytten</text><text x="96" y="110">öppen lucka</text><text x="232" y="110">pansar: studsar</text></g><path d="M138 68 L128 100" stroke="#f0e6c8" stroke-width="1"/><path d="M250 86 L262 100" stroke="#f0e6c8" stroke-width="1"/></svg>');
 }
 
 Mo.spel.passagen = function (opt) {
@@ -80,15 +74,15 @@ Mo.spel.passagen = function (opt) {
       var p = bast.p, d = bast.d; S.traffar++; S.blixt = Math.max(S.blixt, 0.5);
       if (d === 'tross0' || d === 'tross1') {
         var ti = d === 'tross0' ? 0 : 1; p.tross[ti]--; S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.5, n: 10 }); M.ljud.ton(700, 220, 0.18, 'sawtooth', 0.07);
-        if (p.tross[0] <= 0 && p.tross[1] <= 0) { p.los = { x: p.x - 15 * SS, y: VY - 14 * SS, t: 0, a: 0 }; S.loss++; sag(sx, sy - 26, p.mon + ' driver loss!', '#9fe0a0'); M.ljud.bra(); }
-        else sag(sx, sy - 26, p.tross[ti] > 0 ? 'Trossen fransar sig' : 'Trossen av!');
-      } else if (d === 'skorsten') { if (p.vila > 0) { S.fx.push({ typ: 'anga', x: sx, y: sy, t: 0, T: 0.8 }); return; } p.vila = P.vila; p.anga = Math.max(P.angaMin, p.anga - P.skorsten); p.skada += 1; S.fx.push({ typ: 'anga', x: sx, y: sy, t: 0, T: 1.6 }); M.ljud.brus(0.7, 3200, 0.7, 0.16, 0, 'highpass'); sag(sx, sy - 30, 'Skorstenen!'); }
-      else if (d === 'hytt') { if (p.skydd > 0) { S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.3, n: 5 }); M.ljud.klang(); return; } p.stun = P.stun; p.skydd = P.skydd; p.skada += 1; p.fram = Math.max(0, p.fram - 0.05); S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.6, n: 14 }); M.ljud.klang(1.4); M.ljud.ton(240, 90, 0.3, 'square', 0.06); sag(sx, sy - 26, 'Styrhytten!'); }
-      else { var po = p.portar.filter(function (q) { return q.d === d; })[0]; po.oppen = 0; po.tyst = 22; po.avbruten = true; p.skada += 0.5; p.stun = Math.max(p.stun, 1); S.fx.push({ typ: 'small', x: sx, y: sy, t: 0, T: 0.5 }); M.ljud.ton(160, 50, 0.4, 'sawtooth', 0.1); sag(sx, sy - 24, 'Rakt in i luckan!'); }
-      if (p.skada >= P.backa && p.fas !== 'backar' && p.fas !== 'forbi') { p.fas = 'backar'; S.backat++; sag(p.x, VY - 128 * SS, p.namn + ' backar ur elden!', '#9fe0a0'); M.ljud.bra(); }
+        if (p.tross[0] <= 0 && p.tross[1] <= 0) { p.los = { x: p.x - 15 * SS, y: VY - 14 * SS, t: 0, a: 0 }; S.loss++; sag(sx, sy - 26, Txt('{0} driver loss!', p.mon), '#9fe0a0'); M.ljud.bra(); }
+        else sag(sx, sy - 26, p.tross[ti] > 0 ? Txt('Trossen fransar sig') : Txt('Trossen av!'));
+      } else if (d === 'skorsten') { if (p.vila > 0) { S.fx.push({ typ: 'anga', x: sx, y: sy, t: 0, T: 0.8 }); return; } p.vila = P.vila; p.anga = Math.max(P.angaMin, p.anga - P.skorsten); p.skada += 1; S.fx.push({ typ: 'anga', x: sx, y: sy, t: 0, T: 1.6 }); M.ljud.brus(0.7, 3200, 0.7, 0.16, 0, 'highpass'); sag(sx, sy - 30, Txt('Skorstenen!')); }
+      else if (d === 'hytt') { if (p.skydd > 0) { S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.3, n: 5 }); M.ljud.klang(); return; } p.stun = P.stun; p.skydd = P.skydd; p.skada += 1; p.fram = Math.max(0, p.fram - 0.05); S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.6, n: 14 }); M.ljud.klang(1.4); M.ljud.ton(240, 90, 0.3, 'square', 0.06); sag(sx, sy - 26, Txt('Styrhytten!')); }
+      else { var po = p.portar.filter(function (q) { return q.d === d; })[0]; po.oppen = 0; po.tyst = 22; po.avbruten = true; p.skada += 0.5; p.stun = Math.max(p.stun, 1); S.fx.push({ typ: 'small', x: sx, y: sy, t: 0, T: 0.5 }); M.ljud.ton(160, 50, 0.4, 'sawtooth', 0.1); sag(sx, sy - 24, Txt('Rakt in i luckan!')); }
+      if (p.skada >= P.backa && p.fas !== 'backar' && p.fas !== 'forbi') { p.fas = 'backar'; S.backat++; sag(p.x, VY - 128 * SS, Txt('{0} backar ur elden!', p.namn), '#9fe0a0'); M.ljud.bra(); }
       return;
     }
-    if (pansar) { S.fx.push({ typ: 'studs', x: sx, y: sy, t: 0, T: 0.7, vx: (M.rnd() - 0.5) * 160, vy: -160 - M.rnd() * 120 }); S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.3, n: 6 }); M.ljud.klang(); S.blixt = Math.max(S.blixt, 0.3); if (S.lar < 2 && S.t > 6) { S.lar++; sag(sx, sy - 22, 'Studsar mot pansaret', '#c9d2e0'); } }
+    if (pansar) { S.fx.push({ typ: 'studs', x: sx, y: sy, t: 0, T: 0.7, vx: (M.rnd() - 0.5) * 160, vy: -160 - M.rnd() * 120 }); S.fx.push({ typ: 'gnistor', x: sx, y: sy, t: 0, T: 0.3, n: 6 }); M.ljud.klang(); S.blixt = Math.max(S.blixt, 0.3); if (S.lar < 2 && S.t > 6) { S.lar++; sag(sx, sy - 22, Txt('Studsar mot pansaret'), '#c9d2e0'); } }
     else { S.fx.push({ typ: 'plask', x: sx, y: sy, t: 0, T: 0.9 }); M.ljud.plask(0.7); }
   }
   function fiendeEld(p, po) {
@@ -106,8 +100,8 @@ Mo.spel.passagen = function (opt) {
       if (p.fas === 'borta') return;
       p.stun = Math.max(0, p.stun - dt); p.skydd = Math.max(0, p.skydd - dt); p.vila = Math.max(0, p.vila - dt); p.anga = Math.min(1, p.anga + P.angaUpp * dt); p.skada = Math.max(0, p.skada - P.lak * dt); p.gnista += dt;
       var surrad = !p.los;
-      if (p.fas === 'kommer') { p.x += FART * (0.45 + 0.55 * p.anga) * (p.stun > 0 ? 0.25 : 1) * dt; if (p.x >= XC - 118 * SS) { p.x = XC - 118 * SS; p.fas = 'kedja'; sag(p.x, VY - 128 * SS, p.namn + ' ligger mot kedjan', '#ffd9a0'); } }
-      else if (p.fas === 'kedja') { vidKedjan++; if (p.stun <= 0) { p.fram += p.anga * (surrad ? 0.85 : 1) * (1 + P.slitK * S.slit) / P.over * dt; S.slit += P.slitTryck * p.anga * dt; } p.kant = Math.sin(S.t * 9 + p.i) * (p.stun > 0 ? 0.3 : 1); if (p.fram >= 1) { p.fas = 'forbi'; S.forbiPar++; S.slit += P.slitForbi; var n = surrad ? 2 : 1; S.forbi += n; sag(p.x + 40, VY - 128 * SS, p.namn + (surrad ? ' och ' + p.mon : '') + ' är förbi', '#ffb090'); m.ljud.illa(); } }
+      if (p.fas === 'kommer') { p.x += FART * (0.45 + 0.55 * p.anga) * (p.stun > 0 ? 0.25 : 1) * dt; if (p.x >= XC - 118 * SS) { p.x = XC - 118 * SS; p.fas = 'kedja'; sag(p.x, VY - 128 * SS, Txt('{0} ligger mot kedjan', p.namn), '#ffd9a0'); } }
+      else if (p.fas === 'kedja') { vidKedjan++; if (p.stun <= 0) { p.fram += p.anga * (surrad ? 0.85 : 1) * (1 + P.slitK * S.slit) / P.over * dt; S.slit += P.slitTryck * p.anga * dt; } p.kant = Math.sin(S.t * 9 + p.i) * (p.stun > 0 ? 0.3 : 1); if (p.fram >= 1) { p.fas = 'forbi'; S.forbiPar++; S.slit += P.slitForbi; var n = surrad ? 2 : 1; S.forbi += n; sag(p.x + 40, VY - 128 * SS, surrad ? Txt('{0} och {1} är förbi', p.namn, p.mon) : Txt('{0} är förbi', p.namn), '#ffb090'); m.ljud.illa(); } }
       else if (p.fas === 'forbi') { p.x += FART * 1.2 * dt; if (p.x > XC + 620) p.fas = 'borta'; }
       else if (p.fas === 'backar') { p.x -= FART * 0.55 * dt; if (p.x < vx0 - 420) p.fas = 'borta'; }
       if (p.los) { p.los.t += dt; p.los.x -= 30 * dt; p.los.y -= 3 * dt * Math.max(0, 1 - p.los.t / 8); p.los.a = Math.min(0.16, p.los.t * 0.02); }
@@ -123,23 +117,23 @@ Mo.spel.passagen = function (opt) {
     if (vidKedjan && !Mo.TEST) { m.ljud.slinga('kedja', 90, 3, 'bandpass'); m.ljud.styrka('kedja', 0.1, 0.4); } else m.ljud.styrka('kedja', 0, 0.4);
     // kulor i luften
     for (i = S.skott.length - 1; i >= 0; i--) { var s = S.skott[i]; s.t += dt; if (s.t < s.T) continue; S.skott.splice(i, 1);
-      if (s.egen) traff(s.x1, s.y1); else { S.fx.push({ typ: 'jord', x: s.x1, y: s.y1, t: 0, T: 0.8 }); m.ljud.brus(0.3, 300, 0.7, 0.2, 0, 'lowpass'); if (s.k) { s.k.nere = P.nere; S.skak = 1; sag(s.k.x, s.k.y - 70, s.k.namn + ': servisen i skydd', '#ffb090'); } } }
+      if (s.egen) traff(s.x1, s.y1); else { S.fx.push({ typ: 'jord', x: s.x1, y: s.y1, t: 0, T: 0.8 }); m.ljud.brus(0.3, 300, 0.7, 0.2, 0, 'lowpass'); if (s.k) { s.k.nere = P.nere; S.skak = 1; sag(s.k.x, s.k.y - 70, Txt('{0}: servisen i skydd', s.k.namn), '#ffb090'); } } }
     S.fx = S.fx.filter(function (f) { f.t += dt; return f.t < f.T; }); S.text = S.text.filter(function (f) { f.t += dt; return f.t < 2.2; });
     // gryningen
-    if (S.slutT < 0 && (S.t >= GRYNING || S.par.every(function (p) { return p.fas === 'borta' || p.fas === 'forbi' || p.fas === 'backar'; }))) { S.slutT = 0; S.par.forEach(function (p) { if (p.fas === 'kommer' || p.fas === 'kedja') { p.fas = 'backar'; } }); if (S.t >= GRYNING) sag(XC - 300, FLOD0 + 40, 'Det ljusnar. De som inte är förbi vänder.', '#fff2c4'); m.ljud.styrka('kedja', 0, 0.3); }
+    if (S.slutT < 0 && (S.t >= GRYNING || S.par.every(function (p) { return p.fas === 'borta' || p.fas === 'forbi' || p.fas === 'backar'; }))) { S.slutT = 0; S.par.forEach(function (p) { if (p.fas === 'kommer' || p.fas === 'kedja') { p.fas = 'backar'; } }); if (S.t >= GRYNING) sag(XC - 300, FLOD0 + 40, Txt('Det ljusnar. De som inte är förbi vänder.'), '#fff2c4'); m.ljud.styrka('kedja', 0, 0.3); }
     if (S.slutT >= 0) { S.slutT += dt; S.gry = Math.min(1, S.slutT / 3.2); if (S.slutT > (Mo.TEST ? 0.1 : 3.6)) slut(m); }
-    var kvar = Math.max(0, GRYNING - S.t); m.status('Förbi kedjan: ' + S.forbi + ' av 6 · gryning om ' + Math.floor(kvar / 60) + '.' + ('0' + Math.floor(kvar % 60)).slice(-2));
+    var kvar = Math.max(0, GRYNING - S.t); m.status(Txt('Förbi kedjan: {0} av 6 · gryning om {1}.{2}', S.forbi, Math.floor(kvar / 60), ('0' + Math.floor(kvar % 60)).slice(-2)));
   }
   function slut(m) {
     if (m.slut) return; var n = S.forbi, g = n <= 1 ? 'lysande' : n === 2 ? 'seger' : n <= 4 ? 'taktisk' : 'nederlag', rader = [];
-    rader.push(n === 0 ? 'Inget av de sex fartygen kom förbi kedjan.' : n === 6 ? 'Alla sex kom förbi kedjan, som i historien.' : n + ' av de sex fartygen kom förbi kedjan.');
-    if (S.loss) rader.push(S.loss === 1 ? 'En monitor sköts loss och drev hjälplös nedströms i mörkret. Den ligger ensam där nu.' : S.loss + ' monitorer sköts loss och drev hjälplösa nedströms i mörkret. De ligger ensamma där nu.');
-    if (S.backat) rader.push((S.backat === 1 ? 'Ett pansarskepp' : S.backat + ' pansarskepp') + ' fick så mycket stryk att ' + (S.backat === 1 ? 'det' : 'de') + ' backade ur elden.');
-    rader.push('Batterierna avlossade ' + S.avlossade + ' skott. ' + S.traffar + ' träffade något annat än pansar.');
-    rader.push('I verkligheten gick alla sex förbi den natten. Kulorna studsade, och kedjan låg så djupt att kölarna gled över den. En av monitorerna, Alagoas, fick trossen avskjuten och drev bort, men ångade förbi ensam i gryningen.');
-    m.klar({ grad: g, rubrik: n <= 2 ? 'Kedjan håller' : n <= 4 ? 'Några slank förbi' : 'Passagen', rader: rader, data: { forbi: n, loss: S.loss, backat: S.backat } });
+    rader.push(n === 0 ? Txt('Inget av de sex fartygen kom förbi kedjan.') : n === 6 ? Txt('Alla sex kom förbi kedjan, som i historien.') : Txt('{0} av de sex fartygen kom förbi kedjan.', n));
+    if (S.loss) rader.push(S.loss === 1 ? Txt('En monitor sköts loss och drev hjälplös nedströms i mörkret. Den ligger ensam där nu.') : Txt('{0} monitorer sköts loss och drev hjälplösa nedströms i mörkret. De ligger ensamma där nu.', S.loss));
+    if (S.backat) rader.push(S.backat === 1 ? Txt('Ett pansarskepp fick så mycket stryk att det backade ur elden.') : Txt('{0} pansarskepp fick så mycket stryk att de backade ur elden.', S.backat));
+    rader.push(Txt('Batterierna avlossade {0} skott. {1} träffade något annat än pansar.', S.avlossade, S.traffar));
+    rader.push(Txt('I verkligheten gick alla sex förbi den natten. Kulorna studsade, och kedjan låg så djupt att kölarna gled över den. En av monitorerna, Alagoas, fick trossen avskjuten och drev bort, men ångade förbi ensam i gryningen.'));
+    m.klar({ grad: g, rubrik: n <= 2 ? Txt('Kedjan håller') : n <= 4 ? Txt('Några slank förbi') : Txt('Passagen'), rader: rader, data: { forbi: n, loss: S.loss, backat: S.backat } });
   }
-  function raketKnapp() { if (!knapp) return; knapp.textContent = '🎆 Lysraket (' + S.raket.antal + ')'; knapp.disabled = S.raket.antal <= 0; }
+  function raketKnapp() { if (!knapp) return; knapp.textContent = Txt('🎆 Lysraket ({0})', S.raket.antal); knapp.disabled = S.raket.antal <= 0; }
   function raket() {
     if (M.paus || M.slut || S.raket.antal <= 0 || S.slutT >= 0) return; S.raket.antal--; S.raket.brinner.push({ t: 0, T: 5.5, x: vx0 + vb * (0.3 + 0.4 * M.rnd()) }); raketKnapp();
     M.ljud.brus(0.9, 2400, 1.2, 0.1, 0, 'bandpass'); M.ljud.ton(500, 1500, 0.7, 'sine', 0.03);
@@ -245,11 +239,11 @@ Mo.spel.passagen = function (opt) {
     // flaggan vid kedjehuset
     c.strokeStyle = bl([14, 14, 16], [120, 110, 96], LG); c.lineWidth = 2.4; c.beginPath(); c.moveTo(XC - 84, FLOD1 + 6); c.lineTo(XC - 84, FLOD1 - 104); c.stroke(); [[[16, 6, 8], [190, 40, 34]], [[16, 16, 18], [236, 232, 220]], [[8, 10, 20], [44, 74, 160]]].forEach(function (f, n) { c.fillStyle = bl(f[0], f[1], LG * 0.9 + 0.06); c.beginPath(); var fy = FLOD1 - 104 + n * 9; c.moveTo(XC - 84, fy); for (var q = 0; q <= 8; q++) c.lineTo(XC - 84 + q * 5.5, fy + Math.sin(t * 3 + q * 0.7) * 1.8 * (q / 8)); for (q = 8; q >= 0; q--) c.lineTo(XC - 84 + q * 5.5, fy + 9 + Math.sin(t * 3 + q * 0.7) * 1.8 * (q / 8)); c.fill(); });
     var kb = 84, kh = U.klam(1 - S.slit / 1.6, 0, 1); c.fillStyle = 'rgba(8,10,14,.78)'; U.rund(c, XC - 41 - kb / 2, FLOD1 + 14, kb, 9, 4); c.fill(); c.fillStyle = kh > 0.5 ? '#c9c2a8' : kh > 0.2 ? '#e0a050' : '#c8402c'; U.rund(c, XC - 41 - kb / 2 + 1.5, FLOD1 + 15.5, Math.max(3, (kb - 3) * kh), 6, 3); c.fill();
-    c.font = 'italic ' + Math.max(14, 10.5 / sk) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(232,224,200,.8)'; c.fillText('kedjan', XC - 41, FLOD1 + 14 + Math.max(26, 20 / sk));
+    c.font = 'italic ' + Math.max(14, 10.5 / sk) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(232,224,200,.8)'; c.fillText(Txt('kedjan'), XC - 41, FLOD1 + 14 + Math.max(26, 20 / sk));
     S.kanoner.forEach(function (k) { kanon(c, k, LG); });
     // telefonen: ett mål i taget är inringat, det viktigaste just nu
     var mal = null; S.par.forEach(function (p) { if (mal || !(p.fas === 'kommer' || p.fas === 'kedja') || p.x < vx0 - 40) return; var o = p.portar.filter(function (q) { return q.oppen > 0.35; })[0]; mal = { p: p, d: o ? o.d : p.tross[1] > 0 ? 'tross1' : p.tross[0] > 0 ? 'tross0' : p.vila > 0 ? 'hytt' : 'skorsten' }; });
-    if (mal && S.slutT < 0) { var mq = delPos(mal.p, mal.d), mr2 = (17 + 3 * Math.sin(t * 7)) / sk; c.strokeStyle = '#ffd76a'; c.lineWidth = 3 / sk; c.beginPath(); c.arc(mq.x, mq.y, mr2, 0, 7); c.stroke(); var mn = { tross0: 'repet', tross1: 'repet', skorsten: 'skorstenen', hytt: 'styrhytten', port0: 'luckan', port1: 'luckan' }[mal.d]; c.font = 'bold ' + 17 / sk + 'px system-ui, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4 / sk; c.strokeStyle = 'rgba(4,6,10,.9)'; var my2 = mq.y - mr2 - 9 / sk; c.strokeText(mn, mq.x, my2); c.fillStyle = '#ffe9a8'; c.fillText(mn, mq.x, my2); }
+    if (mal && S.slutT < 0) { var mq = delPos(mal.p, mal.d), mr2 = (17 + 3 * Math.sin(t * 7)) / sk; c.strokeStyle = '#ffd76a'; c.lineWidth = 3 / sk; c.beginPath(); c.arc(mq.x, mq.y, mr2, 0, 7); c.stroke(); var mn = { tross0: Txt('repet'), tross1: Txt('repet'), skorsten: Txt('skorstenen'), hytt: Txt('styrhytten'), port0: Txt('luckan'), port1: Txt('luckan') }[mal.d]; c.font = 'bold ' + 17 / sk + 'px system-ui, sans-serif'; c.textAlign = 'center'; c.lineWidth = 4 / sk; c.strokeStyle = 'rgba(4,6,10,.9)'; var my2 = mq.y - mr2 - 9 / sk; c.strokeText(mn, mq.x, my2); c.fillStyle = '#ffe9a8'; c.fillText(mn, mq.x, my2); }
     // kulor, eld, rök och vatten
     S.skott.forEach(function (s) { var u = s.t / s.T, x = s.x0 + (s.x1 - s.x0) * u, y = s.y0 + (s.y1 - s.y0) * u - Math.sin(u * Math.PI) * (s.egen ? 80 : 40), st = s.egen ? 4.4 - u * 1.6 : 2.6 + u * 2; U.glod(c, x, y, st * 5, '255,190,120', 0.5); c.fillStyle = s.egen ? '#ffe0b0' : '#ffa070'; c.beginPath(); c.arc(x, y, st, 0, 7); c.fill(); });
     S.fx.forEach(function (f) {
@@ -270,7 +264,7 @@ Mo.spel.passagen = function (opt) {
     var vg = c.createRadialGradient(B / 2, H * 0.5, Math.min(B, H) * 0.45, B / 2, H * 0.5, Math.max(B, H) * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,' + 0.5 * (1 - gry) + ')'); c.fillStyle = vg; c.fillRect(0, 0, B, H);
   }
   var def = {
-    id: 'passagen', titel: 'Passagen vid Humaitá', liggande: true,
+    id: 'passagen', titel: Txt('Passagen vid Humaitá'), liggande: true,
     intro: ['Natten till den 19 februari 1868. Sex brasilianska pansarfartyg går uppför floden, två och två: ett pansarskepp med en monitor surrad bakom sig. Du har befälet över strandbatterierna.', 'Kulorna studsar mot pansaret. Sikta på det som inte är pansar, och håll dem kvar framför kedjan tills det ljusnar.'],
     hjalp: ['Tryck på floden för att skjuta dit. Kulan är på väg en stund, så sikta framför ett skepp som rör sig.', 'Skjut av <b>båda trossarna</b>, så driver monitorn bort. Varje tross tål en träff och går av på den andra.', '<b>Skorstenen</b> tar ångan ur skeppet. <b>Styrhytten</b> får det att tappa kursen. En <b>lucka som lyser</b> ska just skjuta: träffa den först.', 'Nio träffar på de svaga punkterna i tät följd får ett pansarskepp att backa. Skadorna lagas om du låter skeppet vara.', 'Det är natt. Du ser skeppen när kanonerna blixtrar, eller när du skjuter upp en lysraket.' + diagram()],
     init: function (m) { M = m; nytt(m); kamera(m); m.dom(''); },

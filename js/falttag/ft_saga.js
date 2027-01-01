@@ -28,18 +28,18 @@ Mo.Saga = function (def) {
     var g = M.sg, st = g.st, h = '<div class="sg-ruta" role="group">' + (def.rad && def.rad(g.S, M) ? '<div class="sg-rad">' + U.esc(def.rad(g.S, M)) + '</div>' : '') + (def.vem && def.vem(st[Math.min(g.i, st.length - 1)]) ? '<div class="sg-vem">' + U.esc(def.vem(st[Math.min(g.i, st.length - 1)])) + '</div>' : '') + '<div class="sg-text" aria-live="polite">', i;
     for (i = Math.max(0, Math.min(g.i, st.length - 1)); i <= g.i && i < st.length; i++) { var t = st[i], rost = t.charAt(0) === '–' || t.charAt(0) === '"'; h += '<p class="' + (rost ? 'sg-rost' : '') + (i < g.i ? ' sg-gammal' : '') + '">' + U.esc(t) + '</p>'; }
     h += '</div><div class="sg-val">';
-    if (g.i < st.length - 1) h += '<button class="mo-b sg-fram" data-sg="fram">Vidare ›</button>';
+    if (g.i < st.length - 1) h += Txt('<button class="mo-b sg-fram" data-sg="fram">Vidare ›</button>');
     else g.val.forEach(function (v, k) { h += '<button class="mo-b' + (v.gron ? ' gron' : '') + '" data-sg="val" data-k="' + k + '">' + U.esc(v.t) + (v.liten ? '<small>' + U.esc(typeof v.liten === 'function' ? v.liten(g.S, M) : v.liten) + '</small>' : '') + '</button>'; });
     M.dom(h + '</div>');
     g.tal = 0; g.tyst = 0;
   }
   function ga(M, id) {
     var g = M.sg; g.nod = id; g.i = 0; g.tNod = 0; g.tRad = 0; g.steg++;
-    var n = def.noder[id]; if (!n) throw new Error('Sagan ' + def.id + ' saknar noden ' + id);
+    var n = def.noder[id]; if (!n) throw new Error(Txt('Sagan {0} saknar noden {1}', def.id, id));
     if (n.vid) n.vid(g.S, M);
     if (n.slut) { var res = n.slut(g.S, M); if (res) { g.st = stycken(M); g.val = []; if (g.st.length) { g.i = g.st.length - 1; rita(M); } else M.dom(''); M.klar(res); return; } }
     g.st = stycken(M); g.val = valen(M);
-    if (!g.st.length && !g.val.length) throw new Error('Noden ' + id + ' är tom');
+    if (!g.st.length && !g.val.length) throw new Error(Txt('Noden {0} är tom', id));
     rita(M);
   }
   function fram(M) { var g = M.sg; if (g.i < g.st.length - 1) { g.i++; g.tRad = 0; rita(M); } }
@@ -55,7 +55,7 @@ Mo.Saga = function (def) {
     if (till) ga(M, till); else { g.st = stycken(M); g.val = valen(M); g.i = Math.max(0, g.st.length - 1); rita(M); }
   }
   return {
-    id: def.id, titel: def.titel, intro: def.intro, hjalp: def.hjalp || ['Läs, och välj. Det finns ingen klocka om inget annat sägs.', 'Tangenter: mellanslag går vidare, siffrorna väljer.'], liggande: def.liggande,
+    id: def.id, titel: def.titel, intro: def.intro, hjalp: def.hjalp || [Txt('Läs, och välj. Det finns ingen klocka om inget annat sägs.'), Txt('Tangenter: mellanslag går vidare, siffrorna väljer.')], liggande: def.liggande,
     init: function (M) {
       M.sg = { S: {}, nod: null, i: 0, st: [], val: [], steg: 0, tNod: 0, tRad: 0, ga: function (id) { ga(M, id); }, fram: function () { fram(M); }, valj: function (k) { valj(M, k); }, om: function () { rita(M); } };
       M.lugn = Mo.lugnt();

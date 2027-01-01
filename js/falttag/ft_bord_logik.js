@@ -25,7 +25,7 @@ var FT = rot.FT = rot.FT || {}, B = FT.Bord = {};
 // vikt: mans arbete vid spelet. tyst: chansen att fälla en ovetande vakt utan ljud. kraft: i öppen strid.
 // sarbar: hur lätt han blir sårad. hors: hur lätt en vakt får syn på honom.
 B.FOLK = {
-  du: { id: 'du', namn: 'Du själv', kort: 'Du', roll: 'Sergeant under kapten Genes', par: 1, fart: 42, kil: 3.5, hall: 12, vikt: 1, tyst: 0, kraft: 0, sarbar: 1, hors: 0.5, roder: 1 },
+  du: { id: 'du', namn: Txt('Du själv'), kort: Txt('Du'), roll: Txt('Sergeant under kapten Genes'), par: 1, fart: 42, kil: 3.5, hall: 12, vikt: 1, tyst: 0, kraft: 0, sarbar: 1, hors: 0.5, roder: 1 },
   silvestre: { id: 'silvestre', namn: 'Silvestre Núñez', kort: 'Silvestre', roll: 'Korpral, slaktare från saladeron i Asunción', par: 1, fart: 42, kil: 3.5, hall: 12, vikt: 1, tyst: 0.8, kraft: 0.30, sarbar: 0.5, hors: 0.3, roder: 1,
     formaga: 'Bäst med kniven. Tar en vakt ensam, och oftast utan ett ljud.', bakgrund: 'Har varit med sedan Tuyutí. Han talar inte om det.' },
   ramon: { id: 'ramon', namn: 'Ramón Ayala', kort: 'Ramón', roll: 'Timmerman från Luque', par: 2, fart: 42, kil: 1.3, hall: 60, vikt: 1, tyst: 0.3, kraft: 0.10, sarbar: 1, hors: 0.5, roder: 1,
@@ -40,7 +40,7 @@ B.FOLK = {
 B.ORDNING = ['du', 'silvestre', 'ramon', 'kai', 'toro', 'practico'];
 B.NAMNGIVNA = B.ORDNING.slice(1);
 B.SYSSLOR = ['vakt', 'lucka', 'ankare', 'roder', 'folj', 'vanta'];
-B.LUCKNAMN = ['fören', 'mitten', 'aktern'];
+B.LUCKNAMN = [Txt('fören'), Txt('mitten'), Txt('aktern')];
 // Däckets mått: u längs skeppet från stäven (0 till 300), v tvärs över (−30 till 30)
 B.PLATS = { for: 12, spel: 26, lucka: [62, 196, 252], roder: 276 };
 B.SLINGA = [[-18, 14], [18, 14], [20, 150], [18, 286], [-18, 286], [-20, 150]];      // vakternas rond runt kasematten
@@ -372,11 +372,11 @@ B.orderFran = function (j, D) {
 };
 // Vad mannen svarar när han har fått sin order
 B.KVITTO = {
-  silvestre: { vakt: 'Han hör mig inte.', lucka: 'Jag kilar.', ankare: 'Till spelet.', roder: 'Jag tar ratten.', folj: 'Bakom dig.', vanta: 'Jag ligger kvar.' },
-  ramon: { vakt: 'Om det måste göras.', lucka: 'Luckorna är mina.', ankare: 'Jag hjälper till vid spakarna.', roder: 'Jag håller ratten.', folj: 'Jag är med.', vanta: 'Jag väntar.' },
-  kai: { vakt: 'Han ser mig aldrig.', lucka: 'Jag springer.', ankare: 'Jag är redan där.', roder: 'Aktern, på två andetag.', folj: 'Som en skugga.', vanta: 'Stilla som en ö.' },
-  toro: { vakt: 'Honom lyfter jag över relingen.', lucka: 'Jag sätter mig på den.', ankare: 'Ge mig spakarna.', roder: 'Ratten. Den har jag aldrig hållit i.', folj: 'Gå före, du.', vanta: 'Jag kan vänta. Inte länge.' },
-  practico: { vakt: 'Jag är lots, inte slaktare. Men ja.', lucka: 'Jag håller den.', ankare: 'Jag vet hur spärren sitter.', roder: 'Rodret är mitt.', folj: 'Efter dig.', vanta: 'Jag avvaktar.', svara: 'Tudo bem! Foi só o gato. (Allt väl. Det var bara katten.)' }
+  silvestre: { vakt: Txt('Han hör mig inte.'), lucka: Txt('Jag kilar.'), ankare: Txt('Till spelet.'), roder: Txt('Jag tar ratten.'), folj: Txt('Bakom dig.'), vanta: Txt('Jag ligger kvar.') },
+  ramon: { vakt: Txt('Om det måste göras.'), lucka: Txt('Luckorna är mina.'), ankare: Txt('Jag hjälper till vid spakarna.'), roder: Txt('Jag håller ratten.'), folj: Txt('Jag är med.'), vanta: Txt('Jag väntar.') },
+  kai: { vakt: Txt('Han ser mig aldrig.'), lucka: Txt('Jag springer.'), ankare: Txt('Jag är redan där.'), roder: Txt('Aktern, på två andetag.'), folj: Txt('Som en skugga.'), vanta: Txt('Stilla som en ö.') },
+  toro: { vakt: Txt('Honom lyfter jag över relingen.'), lucka: Txt('Jag sätter mig på den.'), ankare: Txt('Ge mig spakarna.'), roder: Txt('Ratten. Den har jag aldrig hållit i.'), folj: Txt('Gå före, du.'), vanta: Txt('Jag kan vänta. Inte länge.') },
+  practico: { vakt: Txt('Jag är lots, inte slaktare. Men ja.'), lucka: Txt('Jag håller den.'), ankare: Txt('Jag vet hur spärren sitter.'), roder: Txt('Rodret är mitt.'), folj: Txt('Efter dig.'), vanta: Txt('Jag avvaktar.'), svara: Txt('Tudo bem! Foi só o gato. (Allt väl. Det var bara katten.)') }
 };
 B.kvitto = function (id, typ) { return (B.KVITTO[id] || {})[typ] || ''; };
 // Uppdraget till AI:n som tolkar en egen order
@@ -392,6 +392,6 @@ B.aiSystem = function (D) {
     'Svara med enbart JSON: {"order":[{"vem":"ramon","gor":"lucka","mal":null}],"veva":false,"svara":false,"svar":{"ramon":"…"},"oklart":""}';
 };
 // Replikerna i scenen efter en seger. Den som säger dem har en flaska i handen.
-FT.BordRepliker = ['Kom igen. Fira lite med oss.', 'Vi har ju tagit ett helt jävla pansarskepp.', 'Fatta när vi åker in med det i Asunción och visar López. Fan vilka medaljer vi kommer att få.', 'Kom igen nu. Ta lite rom, vet jag.'];
+FT.BordRepliker = [Txt('Kom igen. Fira lite med oss.'), Txt('Vi har ju tagit ett helt jävla pansarskepp.'), Txt('Fatta när vi åker in med det i Asunción och visar López. Fan vilka medaljer vi kommer att få.'), Txt('Kom igen nu. Ta lite rom, vet jag.')];
 if (typeof module !== 'undefined' && module.exports) module.exports = B;
 })(typeof window !== 'undefined' ? window : globalThis);

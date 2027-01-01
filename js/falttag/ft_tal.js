@@ -73,7 +73,27 @@ T.ko = function (ids, farsk) {
 // Läs upp en rad som spelet visar, om den finns inspelad. Texten slås upp i ljud/tal/textindex.json.
 var index = null, indexLaddas = null;
 function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9åäöéñáíóúü]/g, ''); }
-T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + 'textindex.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = j; return j; })); };
+T.index = function () { return indexLaddas || (indexLaddas = fetch(MAPP + 'textindex.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) { index = window.Sprak && Sprak.kod !== 'sv' ? oversattIndex(j) : j; return j; })); };
+// Ljudfilerna är märkta med den svenska texten. När spelet visas på ett annat språk byggs registret om med hjälp av
+// språktabellen: varje svensk text som är inspelad, eller som innehåller inspelade meningar, pekar ut rösten även översatt.
+function utanRoll(t) { return String(t).replace(/^[A-Z]:\s*/, ''); }
+function citat(t) { return (String(t).match(/"([^"]*)"/g) || []).map(function (x) { return x.slice(1, -1); }); }
+function oversattIndex(j) {
+  var ut = {}, langa = Object.keys(j).filter(function (k) { return k.length >= 16; });
+  function para(sv, ov) {
+    sv = sv.replace(/\{\d+\}/g, ' '); ov = ov.replace(/\{\d+\}/g, ' ');
+    var a = norm(sv), b = norm(ov); if (!a || !b || ut[b]) return; if (j[a]) { ut[b] = j[a]; return; }
+    // inspelade meningar inne i ett längre stycke: samma meningar i översättningen, om de är lika många
+    var A = sv.match(/[^.!?…]+[.!?…]+["”»]?\s*/g) || [], B = ov.match(/[^.!?…]+[.!?…]+["”»]?\s*/g) || [], traff = false, x, y;
+    if (A.length > 1 && A.length === B.length) for (x = 0; x < A.length; x++) for (y = A.length; y > x; y--) {
+      var n = norm(A.slice(x, y).join('')), m = norm(B.slice(x, y).join('')); if (j[n] && m) { if (!ut[m]) ut[m] = j[n]; traff = true; break; }
+    }
+    if (traff) return;
+    var lang = null; langa.forEach(function (k) { if (a.indexOf(k) >= 0 && (!lang || k.length > lang.length)) lang = k; }); if (lang) ut[b] = j[lang];
+  }
+  Sprak.alla().forEach(function (r) { para(utanRoll(r[0]), utanRoll(r[1])); var p = citat(r[0]), q = citat(r[1]); if (p.length && p.length === q.length) p.forEach(function (x, i) { para(x, q[i]); }); });
+  return ut;
+}
 T.idFor = function (text) { return index ? index[norm(text)] || null : null; };
 // Ett stycke som är hopsatt av flera inspelade meningar: hitta dem som ingår, i den ordning de står.
 var nycklar = null;
@@ -96,7 +116,7 @@ T.sagFlera = function (texter) {
   if (!texter || !texter.length || !ljudPa()) return;
   Promise.all([laddat, T.index()]).then(function () { var ids = []; texter.forEach(function (t) { T.idsFor(t).forEach(function (id) { if (fil(id)) ids.push(id); }); }); if (ids.length) { T.tyst(); T.ko(ids); } });
 };
-T.knapp = function (id, text) { return '<button class="tal-knapp" data-tal="' + id + '" style="display:none">🔊 ' + (text || 'Läs upp') + '</button>'; };
+T.knapp = function (id, text) { return '<button class="tal-knapp" data-tal="' + id + '" style="display:none">🔊 ' + (text || Txt('Läs upp')) + '</button>'; };
 T.visaKnappar = function (rot) {
   laddat.then(function () {
     (rot || document).querySelectorAll('[data-tal]').forEach(function (b) { b.style.display = fil(b.getAttribute('data-tal')) ? '' : 'none'; });
@@ -109,6 +129,6 @@ document.addEventListener('click', function (ev) {
   if (aktivId === id) T.tyst(); else T.spela(id, { avbryt: true });
 }, true);
 T.lyssna(function (id) {
-  document.querySelectorAll('[data-tal]').forEach(function (b) { var pa = b.getAttribute('data-tal') === id; b.classList.toggle('pa', pa); b.textContent = pa ? '⏹ Tyst' : '🔊 Läs upp'; });
+  document.querySelectorAll('[data-tal]').forEach(function (b) { var pa = b.getAttribute('data-tal') === id; b.classList.toggle('pa', pa); b.textContent = pa ? Txt('⏹ Tyst') : Txt('🔊 Läs upp'); });
 });
 })();

@@ -7,7 +7,7 @@ var FT = window.FT, Kr = FT.Krita;
 var q = location.search, TEST = /[?&]test=1/.test(q);
 function lugnt() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 function ljudPa() { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } }
-function text(id) { if (id === 'krig_prolog_1') return FT.Krig.PROLOG_SLUT; var r = FT.TAL && FT.TAL.rad(id); return r ? r.text : ''; }
+function text(id) { if (id === 'krig_prolog_1') return FT.Krig.PROLOG_SLUT; var r = FT.TAL && FT.TAL.rad(id); return r ? Txt(r.text) : ''; }
 function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function upplosning(B, H, dpr) { var px = Math.min(B, H * 1.6) * dpr; return Math.max(1, Math.min(2, px / 1480)); }
 
@@ -15,10 +15,8 @@ function upplosning(B, H, dpr) { var px = Math.min(B, H * 1.6) * dpr; return Mat
 Kr.visa = function (manus, opt) {
   opt = opt || {};
   if (document.getElementById('krita')) return null;
-  var lugn = opt.lugn == null ? lugnt() : opt.lugn, d = document.createElement('div'); d.id = 'krita'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', opt.namn || 'Prologen');
-  d.innerHTML = '<canvas id="kt-duk" aria-hidden="true"></canvas><div id="kt-text" aria-live="polite"><p></p></div>' +
-    '<div id="kt-topp"><button id="kt-ljud" class="kt-knapp"></button><button id="kt-over" class="kt-knapp">Hoppa över ›</button></div><div id="kt-tips">Tryck för att gå vidare</div>' +
-    '<button id="kt-klar" class="knapp gron">' + esc(opt.knapp || 'Börja kriget ›') + '</button>';
+  var lugn = opt.lugn == null ? lugnt() : opt.lugn, d = document.createElement('div'); d.id = 'krita'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', opt.namn || Txt('Prologen'));
+  d.innerHTML = Txt('<canvas id="kt-duk" aria-hidden="true"></canvas><div id="kt-text" aria-live="polite"><p></p></div><div id="kt-topp"><button id="kt-ljud" class="kt-knapp"></button><button id="kt-over" class="kt-knapp">Hoppa över ›</button></div><div id="kt-tips">Tryck för att gå vidare</div><button id="kt-klar" class="knapp gron">{0}</button>', esc(opt.knapp || Txt('Börja kriget ›')));
   document.body.appendChild(d);
   function $(i) { return d.querySelector('#' + i); }
   var cv = $('kt-duk'), p = d.querySelector('#kt-text p'), L = Kr.ljud(ljudPa() && !opt.tyst); L.start();
@@ -64,7 +62,7 @@ Kr.visa = function (manus, opt) {
     ev.preventDefault(); ev.stopPropagation();
   }
   addEventListener('resize', matt); addEventListener('keydown', tangent, true);
-  function ljudKnapp() { var b = $('kt-ljud'); b.textContent = L.pa ? '🔊' : '🔇'; b.setAttribute('aria-label', L.pa ? 'Stäng av ljudet' : 'Slå på ljudet'); } ljudKnapp();
+  function ljudKnapp() { var b = $('kt-ljud'); b.textContent = L.pa ? '🔊' : '🔇'; b.setAttribute('aria-label', L.pa ? Txt('Stäng av ljudet') : Txt('Slå på ljudet')); } ljudKnapp();
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); ev.stopPropagation();
     if (!b) return vidare();
@@ -75,13 +73,13 @@ Kr.visa = function (manus, opt) {
   if (!opt.stega) raf = requestAnimationFrame(ram);
   return { T: T, steg: function (n, dt) { for (var k = 0; k < n; k++) steg(dt || 1 / 30); T.bild(); }, nr: function () { return i; }, nasta: nasta, stang: stang, tid: function () { return [kt, D]; }, ljud: L };
 };
-Kr.prolog = function (opt) { opt = opt || {}; opt.namn = 'Prologen'; return Kr.visa(Kr.PROLOG(), opt); };
+Kr.prolog = function (opt) { opt = opt || {}; opt.namn = Txt('Prologen'); return Kr.visa(Kr.PROLOG(), opt); };
 
 // Stationen på slutskärmen: ritar sig själv en gång och ligger sedan kvar (röken fortsätter en stund)
 Kr.slutbild = function (el, typ, opt) {
   opt = opt || {}; if (!Kr.STATION[typ] || !el) return null;
   el.innerHTML = '<canvas class="kt-slut" role="img"></canvas><p class="kt-under"></p>';
-  var flicka = !!opt.flicka && typ === 'mildare', cv = el.querySelector('canvas'), s = typ === 'exil' ? 'Klassrummet är tomt. En bänk står kvar, och dörren står på glänt.' : text('slut_station_' + typ) + (flicka ? ' ' + text('slut_station_flickan') : ''), lugn = opt.lugn == null ? lugnt() : opt.lugn; cv.setAttribute('aria-label', (typ === 'exil' ? 'Kritteckning av ett klassrum. ' : 'Kritteckning av stationen i Asunción. ') + s);
+  var flicka = !!opt.flicka && typ === 'mildare', cv = el.querySelector('canvas'), s = typ === 'exil' ? Txt('Klassrummet är tomt. En bänk står kvar, och dörren står på glänt.') : text('slut_station_' + typ) + (flicka ? ' ' + text('slut_station_flickan') : ''), lugn = opt.lugn == null ? lugnt() : opt.lugn; cv.setAttribute('aria-label', (typ === 'exil' ? Txt('Kritteckning av ett klassrum. ') : Txt('Kritteckning av stationen i Asunción. ')) + s);
   var L = opt.tyst || !ljudPa() ? null : Kr.ljud(true); if (L) L.start();
   var T = Kr.tavla(cv, { paneler: 1, bar: true, res: 1.1, lugn: lugn, ljud: L }), dpr = Math.min(2, window.devicePixelRatio || 1);
   // På en smal skärm går bilden närmare, utom när skyltarna ute i kanterna ska få plats

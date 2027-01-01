@@ -20,7 +20,7 @@ O.start = function (cfg, klar) {
   A.start('bloom', 'pampas');
   if (window.ArkadRoster) { ArkadRoster.tyst(); ArkadRoster.aktiv = false; }      // gatloppets repliker hör inte hemma i en vänskapsmatch
   EM._kneeFirstDone = true; EM._pendingCue = null; EM.gauntlet.soldierTarget = 99;
-  if (EM.addLog) EM.addLog('Vänskapsmatch: den som ligger har förlorat.', '#ffd54f');
+  if (EM.addLog) EM.addLog(Txt('Vänskapsmatch: den som ligger har förlorat.'), '#ffd54f');
 };
 O.stopp = function () { O.pa = false; O.klar = null; document.body.classList.remove('ark-ovning'); skymning(EM); };
 
@@ -63,7 +63,7 @@ function skymning(S) {      // tillbaka till kvällen: nästa bild lägger pampa
 var origCreate = EM.createGauntletEnemy;
 EM.createGauntletEnemy = function (stage) {
   if (!O.pa) return origCreate.apply(this, arguments);
-  return { type: 'assassin', nation: 'chi', name: O.cfg.motst || 'Vakten', x: 640, y: 432, hp: 120, maxHp: 120, pose: 'idle', poseTimer: 0, aiCooldown: 0.8, facing: -1, injuries: this.freshInjuries() };
+  return { type: 'assassin', nation: 'chi', name: O.cfg.motst || Txt('Vakten'), x: 640, y: 432, hp: 120, maxHp: 120, pose: 'idle', poseTimer: 0, aiCooldown: 0.8, facing: -1, injuries: this.freshInjuries() };
 };
 function avgjord(S, vann) {
   if (O.res) return; S._clearCombatState(); S.phase = 'over'; S.victory = vann; var t = (vann ? O.cfg.seger : O.cfg.forlust) || ['', ''];

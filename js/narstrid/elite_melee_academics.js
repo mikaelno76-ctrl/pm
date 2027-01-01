@@ -335,7 +335,7 @@ window.EliteMelee = window.EliteMelee || {};
             ctx.font = 'bold 12px monospace';
             ctx.textAlign = 'left';
             ctx.fillStyle = '#ffd54f';
-            ctx.fillText('FRYSBILD: EXPERTANALYS (' + Math.ceil(this.academicFreezeTimer) + 's)', w - 252, tagY + 19);
+            ctx.fillText(Txt('FRYSBILD: EXPERTANALYS ({0}s)', Math.ceil(this.academicFreezeTimer)), w - 252, tagY + 19);
 
             const boxW = 500, boxH = 126;
             const boxX = isClaude ? 18 : (w - boxW - 18);
@@ -454,11 +454,11 @@ window.EliteMelee = window.EliteMelee || {};
             ctx.textAlign = 'left';
             ctx.font = 'bold 13.5px Georgia';
             ctx.fillStyle = isClaude ? '#4dd0e1' : '#ffd54f';
-            ctx.fillText(cue.title, textX, boxY + 22);
+            ctx.fillText(Txt(cue.title), textX, boxY + 22);
 
             ctx.font = 'italic 12.8px Georgia';
             ctx.fillStyle = '#f5f5f5';
-            const words = cue.text.split(' ');
+            const words = Txt(cue.text).split(' ');
             let line = '', ly = boxY + 42;
             for (let i = 0; i < words.length; i++) {
                 const test = line + words[i] + ' ';

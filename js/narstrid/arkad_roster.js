@@ -329,7 +329,7 @@
     var subId = null, subMin = 0, subDolj = Infinity;
     function talarNamn(r) {
         if (r.vem === 'hjaltinna') { var EM = window.EliteMelee, k = EM && EM.hero && EM.hero.key; return k === 'villalba' ? 'Villalba' : 'Gómez'; }
-        return NAMN[r.vem] || '';
+        return NAMN[r.vem] ? Txt(NAMN[r.vem]) : '';
     }
     function visaText(id) {
         var r = REPLIKER[id];
@@ -337,7 +337,7 @@
         laggTill();
         sub.querySelector('.vem').textContent = talarNamn(r);
         sub.querySelector('.vem').style.display = talarNamn(r) ? 'block' : 'none';
-        sub.querySelector('.rad').textContent = r.sv;
+        sub.querySelector('.rad').textContent = Txt(r.sv);
         sub.className = 'on ' + r.vem;
         subId = id; subDolj = Infinity;
         subMin = performance.now() + Math.max(1500, r.sv.length * 58);   // hinn läsa även om rösten är snabb

@@ -10,6 +10,7 @@ button { font-family: inherit; }
 .pm-hjalte { position: relative; padding: 0 16px 14px; max-width: 900px; margin: 0 auto; }
 .pm-hjalte::before { content: ""; display: block; margin: 0 -16px; aspect-ratio: 3 / 2; max-height: 52vh; width: calc(100% + 32px); background: linear-gradient(transparent 55%, var(--natt) 99%), url(../../bild/duellen.jpg) 50% 40% / cover; }
 .pm-hjalte h1 { margin: -34px 0 0; position: relative; font-size: clamp(38px, 12.4vw, 60px); line-height: 1; color: #ffe9b0; font-weight: normal; letter-spacing: -.015em; text-shadow: 0 2px 16px #000, 0 0 4px #000; }
+#pm-sprak { position: absolute; z-index: 2; top: max(6px, env(safe-area-inset-top)); left: 0; right: 0; }
 .pm-hjalte p { margin: 8px 0 0; font: 500 18px/1.4 system-ui, sans-serif; max-width: 36ch; color: #e8dcbc; }
 .pm-inne { max-width: 620px; margin: 0 auto; padding: 0 16px; }
 .pm-inne h2 { font-size: 22px; font-weight: normal; color: var(--guld); margin: 20px 0 10px; }

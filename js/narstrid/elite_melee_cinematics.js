@@ -430,7 +430,7 @@ Object.assign(window.EliteMelee, {
         this.enemy.x = 520; this.enemy.pose = 'hurt';
 
         this.usurper = {
-            who: 'conquistador', type: 'skeleton', name: 'Odöd Spansk Conquistador',
+            who: 'conquistador', type: 'skeleton', name: Txt('Odöd Spansk Conquistador'),
             x: 780, y: 432, facing: -1, pose: 'idle', variant: (this._forceVariant != null ? this._forceVariant : Math.floor(Math.random() * 4)),
             stage: 'horror_closeup', timer: 0, bloodCoat: 0.45, trophyType: null, injuries: this.freshInjuries()
         };

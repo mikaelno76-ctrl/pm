@@ -9,36 +9,36 @@ AV.VEM = {
   villalba: { namn: 'Cabo Villalba', bild: 'portraits/elite/villalba.jpg' },
   arandu: { namn: 'Payé Arandú', bild: 'portraits/elite/arandu.jpg' },
   takeda: { namn: 'Sensei Takeda', bild: 'portraits/takeda.jpg' },
-  capitao: { namn: 'Capitão Duarte' }, rost: { namn: 'En röst i mörkret' }, soldat: { namn: 'Brasiliansk jägare' }
+  capitao: { namn: 'Capitão Duarte' }, rost: { namn: Txt('En röst i mörkret') }, soldat: { namn: Txt('Brasiliansk jägare') }
 };
 var MA = AV.MANUS = {
-  start: 'Tupãs åsksten ligger i ett hus av sten norr om Río Apa. Mellan er och den finns en flod, en skog, ett brasilianskt jägarläger och några som har legat begravda i trehundra år och inte trivs med det.',
+  start: Txt('Tupãs åsksten ligger i ett hus av sten norr om Río Apa. Mellan er och den finns en flod, en skog, ett brasilianskt jägarläger och några som har legat begravda i trehundra år och inte trivs med det.'),
   flod: [
-    ['rojas', 'Río Apa. På andra sidan ligger Mato Grosso, och någonstans i det ligger Tamóis tempel.'],
-    ['villalba', 'Och mellan oss och det ligger ett tjugotal kajmaner. Jag räknade ögonen och delade med två.'],
-    ['rojas', 'Någon får simma över med repet och knyta fast det, så går vi andra armgång. Jag hade gärna gått själv, men jag kan inte simma.'],
-    ['bloom', 'Jag kan. Rakt ner.'],
-    ['arandu', 'Floden är släkt med min hustru. Vi talar inte med varandra.'],
-    ['takeda', 'Jag bär saken.'],
-    ['rojas', 'Vilken sak?'],
-    ['takeda', 'Saken. Från Japan. Den får inte bli blöt.'],
-    ['gomez', 'Jag är er läkare. Blir jag biten finns det ingen här som kan sy ihop mig.'],
-    ['rojas', 'Då rekommenderar jag att ni inte blir biten, min kapten.'],
-    ['gomez', 'Ge mig repet. Och min kniv.'],
-    ['villalba', 'Det där är ingen kniv. Det är ett svärd med dåligt självförtroende.']
+    ['rojas', Txt('Río Apa. På andra sidan ligger Mato Grosso, och någonstans i det ligger Tamóis tempel.')],
+    ['villalba', Txt('Och mellan oss och det ligger ett tjugotal kajmaner. Jag räknade ögonen och delade med två.')],
+    ['rojas', Txt('Någon får simma över med repet och knyta fast det, så går vi andra armgång. Jag hade gärna gått själv, men jag kan inte simma.')],
+    ['bloom', Txt('Jag kan. Rakt ner.')],
+    ['arandu', Txt('Floden är släkt med min hustru. Vi talar inte med varandra.')],
+    ['takeda', Txt('Jag bär saken.')],
+    ['rojas', Txt('Vilken sak?')],
+    ['takeda', Txt('Saken. Från Japan. Den får inte bli blöt.')],
+    ['gomez', Txt('Jag är er läkare. Blir jag biten finns det ingen här som kan sy ihop mig.')],
+    ['rojas', Txt('Då rekommenderar jag att ni inte blir biten, min kapten.')],
+    ['gomez', Txt('Ge mig repet. Och min kniv.')],
+    ['villalba', Txt('Det där är ingen kniv. Det är ett svärd med dåligt självförtroende.')]
   ],
   flodRop: {
-    kajV: ['Ögon till vänster! Dyk under den!', 'Kajman till vänster! Ner med er!'], kajH: ['Ögon till höger! Dyk under den!', 'Kajman till höger! Ner med er!'], kajF: ['Kajman rakt fram! Dyk!', 'Rakt fram! Den ligger vid ytan, så gå under!'],
-    pirV: ['Vattnet kokar till vänster. Pirajer! Håll höger!'], pirH: ['Vattnet kokar till höger. Pirajer! Håll vänster!'], pirF: ['Fåglarna cirklar rakt fram! Pirajer! Simma runt!'],
-    stockV: ['Stock från vänster! Dyk!'], sten: ['Bakom stenen är det lugnt. Hämta andan där!'], grepp: ['HUGG! HUGG DEN PÅ NOSEN!'], fri: ['Den simmar hem och klagar!', 'Bra! Den kommer att tänka på er länge!'], luft: ['Hon behöver luft!'], blod: ['Ni blöder! Pirajerna känner det!'], halv: ['Halvvägs! Det är här floden är som argast!'], nara: ['Nästan framme! Trädet lutar åt er!']
+    kajV: [Txt('Ögon till vänster! Dyk under den!'), Txt('Kajman till vänster! Ner med er!')], kajH: [Txt('Ögon till höger! Dyk under den!'), Txt('Kajman till höger! Ner med er!')], kajF: [Txt('Kajman rakt fram! Dyk!'), Txt('Rakt fram! Den ligger vid ytan, så gå under!')],
+    pirV: [Txt('Vattnet kokar till vänster. Pirajer! Håll höger!')], pirH: [Txt('Vattnet kokar till höger. Pirajer! Håll vänster!')], pirF: [Txt('Fåglarna cirklar rakt fram! Pirajer! Simma runt!')],
+    stockV: [Txt('Stock från vänster! Dyk!')], sten: [Txt('Bakom stenen är det lugnt. Hämta andan där!')], grepp: [Txt('HUGG! HUGG DEN PÅ NOSEN!')], fri: [Txt('Den simmar hem och klagar!'), Txt('Bra! Den kommer att tänka på er länge!')], luft: [Txt('Hon behöver luft!')], blod: [Txt('Ni blöder! Pirajerna känner det!')], halv: [Txt('Halvvägs! Det är här floden är som argast!')], nara: [Txt('Nästan framme! Trädet lutar åt er!')]
   },
   over: [
-    ['gomez', 'Repet sitter! Kom, en i taget!'],
-    ['villalba', 'Titta inte ner, Bloom.'],
-    ['bloom', 'Jag tittar inte ner. Något där nere tittar upp.'],
-    ['takeda', 'Saken är torr.']
+    ['gomez', Txt('Repet sitter! Kom, en i taget!')],
+    ['villalba', Txt('Titta inte ner, Bloom.')],
+    ['bloom', Txt('Jag tittar inte ner. Något där nere tittar upp.')],
+    ['takeda', Txt('Saken är torr.')]
   ],
-  flodDod: { kaj: 'Kniven räckte långt, men inte hela vägen. Bloom drog in repet, och Gómez satt i andra änden, svor och krävde ett nytt försök.', pir: 'Pirajerna var sexhundra och Gómez var en. De andra drog henne i land i repet medan hon höll föredrag om sårvård.', luft: 'Luften tog slut mitt under en kajman. De andra halade in Gómez som en fisk, och hon var inte tacksam.', stock: 'En drivande stock vann på poäng. De andra halade in Gómez i repet.' },
+  flodDod: { kaj: Txt('Kniven räckte långt, men inte hela vägen. Bloom drog in repet, och Gómez satt i andra änden, svor och krävde ett nytt försök.'), pir: Txt('Pirajerna var sexhundra och Gómez var en. De andra drog henne i land i repet medan hon höll föredrag om sårvård.'), luft: Txt('Luften tog slut mitt under en kajman. De andra halade in Gómez som en fisk, och hon var inte tacksam.'), stock: Txt('En drivande stock vann på poäng. De andra halade in Gómez i repet.') },
   djungel: [
     ['arandu', 'Härifrån går vi dit skogen låter oss gå. Tamóis märken sitter i träden. Tre jack, alltid på högra sidan.'],
     ['bloom', 'Det är väldigt tyst.'],

@@ -8,7 +8,7 @@
 (function () {
 'use strict';
 var FT = window.FT, Mo = FT.Mo, U = Mo.U;
-var PLATSER = [{ x: 0.2, namn: 'södra landfästet', v: 0 }, { x: 0.33, namn: 'första bocken', v: 1 }, { x: 0.44, namn: 'södra mittbocken', v: 2 }, { x: 0.56, namn: 'norra mittbocken', v: 2 }, { x: 0.67, namn: 'sista bocken', v: 1 }, { x: 0.8, namn: 'norra landfästet', v: 0 }];
+var PLATSER = [{ x: 0.2, namn: Txt('södra landfästet'), v: 0 }, { x: 0.33, namn: Txt('första bocken'), v: 1 }, { x: 0.44, namn: Txt('södra mittbocken'), v: 2 }, { x: 0.56, namn: Txt('norra mittbocken'), v: 2 }, { x: 0.67, namn: Txt('sista bocken'), v: 1 }, { x: 0.8, namn: Txt('norra landfästet'), v: 0 }];
 var ANTAL = 48;
 
 function geo(M) { var B = M.B, H = M.H, by = H * (M.portratt ? 0.34 : H < 520 ? 0.3 : 0.42); return { x0: B * 0.2, x1: B * 0.8, by: by, vy: by + Math.min(H * 0.2, 130), s: Math.max(0.7, Math.min(B / 900, H / 560)) }; }
@@ -16,11 +16,10 @@ function natt(M) {
   var S = M.s; S.fas = 'natt';
   function knappar() {
     var n = S.kaggar.length;
-    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + U.esc(n < 3 ? 'Bloom står i vatten till bröstet med en krutkagge på axeln. Tryck på bron där han ska lägga den. ' + (3 - n) + ' kvar.' : 'Tre kaggar ligger på plats, torra och surrade. Återstår stubintråden.') + '</p>' +
-      (n === 0 ? '<p class="sg-rost">– Bron bär på de två mittbockarna, viskar kapten Medina. De yttre står på sten, och landfästena är jord. Där gör krutet ingen nytta.</p>' : '') + '</div>' +
-      (n === 3 ? '<div class="sg-val">' + (S.stubin ? '<button class="mo-b gron" data-b="tid" data-t="6">Den engelska stubintråden<small>Den brinner jämnt: sex sekunder, varken mer eller mindre.</small></button>' :
-        '<button class="mo-b" data-b="tid" data-t="4">Kort stubin<small>Ungefär fyra sekunder.</small></button><button class="mo-b" data-b="tid" data-t="8">Lång stubin<small>Ungefär åtta sekunder. Säkrare för Bloom.</small></button>') +
-        '<button class="mo-b liten" data-b="om">Flytta kaggarna</button></div>' : '') + '</div>');
+    M.dom('<div class="sg-ruta"><div class="sg-text"><p>' + U.esc(n < 3 ? Txt('Bloom står i vatten till bröstet med en krutkagge på axeln. Tryck på bron där han ska lägga den. {0} kvar.', 3 - n) : Txt('Tre kaggar ligger på plats, torra och surrade. Återstår stubintråden.')) + '</p>' +
+      (n === 0 ? Txt('<p class="sg-rost">– Bron bär på de två mittbockarna, viskar kapten Medina. De yttre står på sten, och landfästena är jord. Där gör krutet ingen nytta.</p>') : '') + '</div>' +
+      (n === 3 ? Txt('<div class="sg-val">{0}<button class="mo-b liten" data-b="om">Flytta kaggarna</button></div>', S.stubin ? Txt('<button class="mo-b gron" data-b="tid" data-t="6">Den engelska stubintråden<small>Den brinner jämnt: sex sekunder, varken mer eller mindre.</small></button>') :
+        Txt('<button class="mo-b" data-b="tid" data-t="4">Kort stubin<small>Ungefär fyra sekunder.</small></button><button class="mo-b" data-b="tid" data-t="8">Lång stubin<small>Ungefär åtta sekunder. Säkrare för Bloom.</small></button>')) : '') + '</div>');
   }
   S.knappar = knappar; knappar();
 }
@@ -29,10 +28,7 @@ function morgon(M, tid) {
   S.kolonn = []; for (i = 0; i < ANTAL; i++) S.kolonn.push({ p: -0.16 - Math.floor(i / 3) * 0.07 - (i % 3) * 0.007, rad: i % 3, lever: true, fall: 0 });
   S.fart = 0.045 * (S.krig.elit && S.krig.elit.skadad ? 1.12 : 1) / Mo.marg(S.krig, 'bloom');
   M.ljud.slinga('back', 700, 0.6); M.ljud.styrka('back', 0.04, 1);
-  M.dom('<div class="sg-ruta"><div class="sg-text"><p>Gryning. Trummor söderifrån, och sedan kommer de: Caxias kår i täta led, med fanorna först.</p>' +
-    '<p class="sg-rost">– Där bakom, på höjden, säger Medina lågt. Det är folket från byarna. De hinner inte före brasilianarna.</p>' +
-    '</div>' +
-    '<div class="sg-val"><button class="mo-b gron" data-b="tand">Tänd stubinen<small>Det smäller efter ' + (S.stubin ? 'sex' : 'ungefär ' + (tid === 4 ? 'fyra' : 'åtta')) + ' sekunder.</small></button><button class="mo-b" data-b="star">Riv stubinen. Bron får stå</button></div></div>');
+  M.dom(Txt('<div class="sg-ruta"><div class="sg-text"><p>Gryning. Trummor söderifrån, och sedan kommer de: Caxias kår i täta led, med fanorna först.</p><p class="sg-rost">– Där bakom, på höjden, säger Medina lågt. Det är folket från byarna. De hinner inte före brasilianarna.</p></div><div class="sg-val"><button class="mo-b gron" data-b="tand">Tänd stubinen<small>Det smäller efter {0} sekunder.</small></button><button class="mo-b" data-b="star">Riv stubinen. Bron får stå</button></div></div>', S.stubin ? Txt('sex') : Txt('ungefär {0}', tid === 4 ? Txt('fyra') : Txt('åtta'))));
 }
 // Vilken del av bron som rasar: mittbockarna bär, de yttre står på sten och landfästena är jord
 function ras(S) { var a = S.kaggar.indexOf(2) >= 0, b = S.kaggar.indexOf(3) >= 0; return a && b ? [0.33, 0.67] : a ? [0.33, 0.56] : b ? [0.44, 0.67] : null; }
@@ -41,13 +37,13 @@ function over(S) { return S.kolonn.filter(function (k) { return k.p > 1; }).leng
 function pa(S) { return S.kolonn.filter(function (k) { return k.p >= 0 && k.p <= 1; }).length; }
 function avgor(M) {
   var S = M.s, mitt = S.kaggar.filter(function (i) { return PLATSER[i].v === 2; }).length, f = over(S) / ANTAL, grad, rader;
-  if (S.star) return { grad: 'seger', rubrik: 'Bron står', rader: ['Du river loss stubinen och stoppar den innanför rocken. Kåren går över, fana efter fana, och slaget om Ytororó får avgöras med bajonett.', 'I skymningen, när trummorna har tystnat, kommer de från höjden ner till bron: kvinnor, gamla och barn med det de kunde bära. Bloom lyfter över den sista kärran själv.'], data: { star: true } };
-  if (mitt === 0) return { grad: 'nederlag', rubrik: 'Bron står kvar', rader: ['Smällen slår upp en pelare av vatten och jord. När röken lägger sig står bron kvar, sotig men hel, och brasilianarna på den har redan börjat skjuta.', 'Krutet låg på fel ställe: de yttre bockarna står på sten, och landfästena är jord. Bloom och Medina tar sig därifrån längs bäcken.'], data: {} };
+  if (S.star) return { grad: 'seger', rubrik: Txt('Bron står'), rader: [Txt('Du river loss stubinen och stoppar den innanför rocken. Kåren går över, fana efter fana, och slaget om Ytororó får avgöras med bajonett.'), Txt('I skymningen, när trummorna har tystnat, kommer de från höjden ner till bron: kvinnor, gamla och barn med det de kunde bära. Bloom lyfter över den sista kärran själv.')], data: { star: true } };
+  if (mitt === 0) return { grad: 'nederlag', rubrik: Txt('Bron står kvar'), rader: [Txt('Smällen slår upp en pelare av vatten och jord. När röken lägger sig står bron kvar, sotig men hel, och brasilianarna på den har redan börjat skjuta.'), Txt('Krutet låg på fel ställe: de yttre bockarna står på sten, och landfästena är jord. Bloom och Medina tar sig därifrån längs bäcken.')], data: {} };
   S.halv = mitt < 2;
-  if (f >= 0.35 && f <= 0.65 && !S.halv) { grad = 'lysande'; rader = ['Mittspannet lyfter och faller. På norra stranden står halva kåren utan väg tillbaka, och på den södra står den andra halvan och ser på.', 'Caballeros ryttare väntar inte på order.']; }
-  else if (f >= 0.2 && f <= 0.8) { grad = 'seger'; rader = [S.halv ? 'En av mittbockarna ger vika, och spannet hänger i vattnet. Ingen kommer över den bron i dag.' : 'Mittspannet lyfter och faller.', f < 0.5 ? 'Förtruppen står ensam på norra stranden, med bäcken i ryggen. Den håller inte länge.' : 'Större delen av kåren hann över, men den står utan artilleri och utan tross.']; }
-  else { grad = 'taktisk'; rader = [f < 0.2 ? 'Bron går i luften för tidigt. Nästan hela kåren står kvar på södra stranden, oskadd, och börjar leta efter ett vad.' : 'Bron går i luften för sent. Nästan hela kåren hann över.', 'Det köper er en halv dag. Bloom kom för nära smällen, och det ringer i hans huvud i en vecka.']; }
-  return { grad: grad, rubrik: 'Bron vid Ytororó', rader: rader, data: { skadad: 'bloom', delad: Math.round(f * 100) } };
+  if (f >= 0.35 && f <= 0.65 && !S.halv) { grad = 'lysande'; rader = [Txt('Mittspannet lyfter och faller. På norra stranden står halva kåren utan väg tillbaka, och på den södra står den andra halvan och ser på.'), Txt('Caballeros ryttare väntar inte på order.')]; }
+  else if (f >= 0.2 && f <= 0.8) { grad = 'seger'; rader = [S.halv ? Txt('En av mittbockarna ger vika, och spannet hänger i vattnet. Ingen kommer över den bron i dag.') : Txt('Mittspannet lyfter och faller.'), f < 0.5 ? Txt('Förtruppen står ensam på norra stranden, med bäcken i ryggen. Den håller inte länge.') : Txt('Större delen av kåren hann över, men den står utan artilleri och utan tross.')]; }
+  else { grad = 'taktisk'; rader = [f < 0.2 ? Txt('Bron går i luften för tidigt. Nästan hela kåren står kvar på södra stranden, oskadd, och börjar leta efter ett vad.') : Txt('Bron går i luften för sent. Nästan hela kåren hann över.'), Txt('Det köper er en halv dag. Bloom kom för nära smällen, och det ringer i hans huvud i en vecka.')]; }
+  return { grad: grad, rubrik: Txt('Bron vid Ytororó'), rader: rader, data: { skadad: 'bloom', delad: Math.round(f * 100) } };
 }
 
 // ═════════ Bilden ═════════
@@ -235,12 +231,12 @@ function rita(M, c) {
       if (e < 2.4) { c.strokeStyle = tr; c.lineCap = 'butt'; for (i = 0; i < 16; i++) { var va2 = -Math.PI * (0.12 + (i * 0.61 % 1) * 0.76), fart = (90 + (i * 37 % 80)) * s, px2 = cx + Math.cos(va2) * fart * e, py2 = g.by + Math.sin(va2) * fart * e + 150 * s * e * e, ro = i + e * (3 + i % 4); if (py2 > g.vy + 4) continue; c.lineWidth = (1.6 + (i % 3)) * s; c.beginPath(); c.moveTo(px2 - Math.cos(ro) * 7 * s, py2 - Math.sin(ro) * 7 * s); c.lineTo(px2 + Math.cos(ro) * 7 * s, py2 + Math.sin(ro) * 7 * s); c.stroke(); } }
       for (i = 0; i < 7; i++) moln(c, cx + (i - 3) * 22 * s, g.by - e * (30 + i * 9) * s, (30 + e * 22 + i * 4) * s, (26 + e * 20 + i * 4) * s, U.klam(0.85 - e * 0.16, 0, 0.85), i % 2 ? '60,56,50' : '96,84,70'); }
     // räkneverket: hur många som har hunnit över
-    M.status(S.star ? 'Bron står.' : S.small ? '' : 'Över bäcken: ' + Math.round(100 * over(S) / ANTAL) + ' % av kåren' + (pa(S) ? ', och bron är full' : ''));
-  } else M.status(S.kaggar.length + ' av 3 kaggar på plats');
+    M.status(S.star ? Txt('Bron står.') : S.small ? '' : Txt('Över bäcken: {0} % av kåren{1}', Math.round(100 * over(S) / ANTAL), pa(S) ? Txt(', och bron är full') : ''));
+  } else M.status(Txt('{0} av 3 kaggar på plats', S.kaggar.length));
 }
 
 var DEF = {
-  id: 'bron', titel: 'Bron vid Ytororó', liggande: true,
+  id: 'bron', titel: Txt('Bron vid Ytororó'), liggande: true,
   intro: ['December 1868. Caxias har gått runt er genom Chaco och kommer söderifrån. Det finns en enda bro över bäcken Ytororó.', 'I natt lägger Sargento Bloom och kapten Medina krut under den. I morgon bitti står du med stubintråden i handen.'],
   hjalp: ['Natten: tryck på bron där kaggarna ska ligga. Tre kaggar.', 'Morgonen: tänd stubinen när du vill, eller riv den. Stubinen behöver några sekunder på sig.', 'Det finns inget rätt svar på morgonen. Det finns bara det du väljer.'],
   init: function (M) {
@@ -248,7 +244,7 @@ var DEF = {
     if (!M.under._bron) { M.under._bron = true; M.under.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-b]'), S = M.s; if (!b || M.paus) return; var a = b.getAttribute('data-b'); M.ljud.start(); M.ljud.klick();
       if (a === 'om') { S.kaggar = []; S.knappar(); } else if (a === 'tid') morgon(M, +b.getAttribute('data-t'));
-      else if (a === 'tand' && S.tand == null && !S.star) { S.tand = M.t; b.disabled = true; b.textContent = 'Stubinen brinner …'; var o = M.under.querySelector('[data-b=star]'); if (o) o.disabled = true; M.ljud.brus(S.brinn, 5200, 2, 0.05); }
+      else if (a === 'tand' && S.tand == null && !S.star) { S.tand = M.t; b.disabled = true; b.textContent = Txt('Stubinen brinner …'); var o = M.under.querySelector('[data-b=star]'); if (o) o.disabled = true; M.ljud.brus(S.brinn, 5200, 2, 0.05); }
       else if (a === 'star' && S.tand == null) { S.star = true; S.starT = M.t; M.dom(''); }
     }); }
     M.dom('');
@@ -258,7 +254,7 @@ var DEF = {
     var S = M.s, g = geo(M); if (S.fas !== 'natt' || S.kaggar.length >= 3) return;
     var b = -1, bd = 1e9; if (p.y < g.by - 70) return;      // telefonen: ett tryck var som helst på bron tar närmaste lediga plats
     PLATSER.forEach(function (pl, i) { var d = Math.abs(p.x - M.B * pl.x); if (d < bd && S.kaggar.indexOf(i) < 0) { bd = d; b = i; } });
-    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast('En kagge vid ' + PLATSER[b].namn + '.', 1.8); S.knappar();
+    if (b < 0) return; S.kaggar.push(b); M.ljud.plask(0.5); M.toast(Txt('En kagge vid {0}.', PLATSER[b].namn), 1.8); S.knappar();
   },
   steg: function (M, dt) {
     var S = M.s; if (S.fas !== 'morgon') return;

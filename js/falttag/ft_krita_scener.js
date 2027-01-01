@@ -220,8 +220,8 @@ function varvet(P) {
   P.bredd(4.8).tryck(0.8).linje(462, 700, 470, 470).linje(470, 470, 590, 512).linje(470, 508, 524, 490).linje(590, 512, 590, 566); P.bredd(4).kurva([590, 566, 582, 578, 592, 586, 598, 576]); P.vid(0, 0, 1);
 }
 function strand(P) { P.farg('bla').bredd(5).tryck(0.72).kurva([452, 330, 418, 420, 440, 560, 432, 700, 370, 850, 330, 980]); }
-function rutan(P) { P.farg('vit').bredd(5).tryck(0.86).text('SKULDER:', 110, 88, 50); P.bredd(4).tryck(0.7).kurva([100, 160, 240, 156, 360, 162, SK0 + 50, 157]); }
-var SK0 = 110 + Kr.textbredd('SKULDER:', 50) + 18;
+function rutan(P) { P.farg('vit').bredd(5).tryck(0.86).text(Txt('SKULDER:'), 110, 88, 50); P.bredd(4).tryck(0.7).kurva([100, 160, 240, 156, 360, 162, SK0 + 50, 157]); }
+var SK0 = 110 + Kr.textbredd(Txt('SKULDER:'), 50) + 18;
 function nollan(P) { P.farg('gul').bredd(6.5).tryck(0.92).text('0', SK0, 83, 58); }
 function grans(P, q, tat) { P.farg('gul').bredd(4.4).tryck(0.6); var k = Kr.mjuk(q, true), i; for (i = 0; i + 8 < k.length; i += tat || 12) P.poly([k[i], k[i + 1], k[i + 2], k[i + 3], k[i + 4], k[i + 5], k[i + 6], k[i + 7]]); }
 var GRANS1 = [60, 210, 480, 40, 980, 60, 1500, 90, 1562, 420, 1540, 860, 1300, 968, 700, 972, 140, 960, 34, 620];
@@ -400,9 +400,9 @@ Kr.PROLOG = function () {
       T.rita(2, G(130, function (P) { jarnvagBit(P, 1130, 1470); }), D * 0.17, D * 0.05, 0, { tyst: true });
       m.stanna = 1;                                          // tåget kommer in och går allt långsammare
       T.sprite({ panel: 2, x: 0, y: 0, b: 1, h: 1, n: 1, rita: function () {}, uppd: function (sp) { m.lapp && (m.lapp.x = m.tagX + 236, m.lapp.y = ralsY(m.tagX + 236) - 92); } });
-      T.vid(D * 0.2, function () { m.lapp = T.sprite({ panel: 2, x: m.tagX + 236, y: 560, b: 170, h: 96, ox: 20, oy: 92, fro: 131, fart: 3, z: 6, dur: 1.2, rita: function (P) { P.farg('gul').bredd(4.4).tryck(0.88).poly([20, 90, 24, 58]).poly([10, 14, 150, 8, 154, 54, 14, 60], true); P.bredd(5).text('SÅLD', 28, 24, 26); } }); });
-      T.rita(2, G(132, function (P) { P.farg('vit').bredd(5).tryck(0.86).text('SKULDER:', 500, 262, 34); }), D * 0.26, D * 0.08);
-      T.rita(2, G(133, function (P) { var x = 500 + Kr.textbredd('SKULDER:', 34) + 12; P.farg('gul').bredd(5.5).tryck(0.92).text('1', x, 260, 38); var s = ''; for (var i = 0; i < 27; i++) s += '0'; P.text(s, x + 20, 260, 38, 1.2); }), D * 0.34, D * 0.3);
+      T.vid(D * 0.2, function () { m.lapp = T.sprite({ panel: 2, x: m.tagX + 236, y: 560, b: 170, h: 96, ox: 20, oy: 92, fro: 131, fart: 3, z: 6, dur: 1.2, rita: function (P) { P.farg('gul').bredd(4.4).tryck(0.88).poly([20, 90, 24, 58]).poly([10, 14, 150, 8, 154, 54, 14, 60], true); P.bredd(5).text(Txt('SÅLD'), 28, 24, 26); } }); });
+      T.rita(2, G(132, function (P) { P.farg('vit').bredd(5).tryck(0.86).text(Txt('SKULDER:'), 500, 262, 34); }), D * 0.26, D * 0.08);
+      T.rita(2, G(133, function (P) { var x = 500 + Kr.textbredd(Txt('SKULDER:'), 34) + 12; P.farg('gul').bredd(5.5).tryck(0.92).text('1', x, 260, 38); var s = ''; for (var i = 0; i < 27; i++) s += '0'; P.text(s, x + 20, 260, 38, 1.2); }), D * 0.34, D * 0.3);
       // sedan tas spåren upp
       for (var i = 0; i < 9; i++) (function (i) { var x = 1560 - i * 62; T.svamp(2, [x, ralsY(x) - 4, x - 54, ralsY(x - 54) + 12], D * (0.72 + i * 0.022), D * 0.02, 74, { kraft: 0.94, syns: false }); T.vid(D * (0.72 + i * 0.022), function () { L(T).klick(1.4); }); })(i);
       for (i = 0; i < 4; i++) (function (i) { var x = 460 + i * 50; T.svamp(2, [x, ralsY(x) - 4, x + 44, ralsY(x + 44) + 12], D * (0.76 + i * 0.03), D * 0.02, 74, { kraft: 0.94, syns: false }); })(i);
@@ -415,9 +415,9 @@ Kr.PROLOG = function () {
       T.rita(1, G(140, floder), D * 0.8, D * 0.2, 1); T.rita(1, G(141, kusten), D * 0.8, D * 0.18, 1, { tyst: true });
     } },
     { id: 'krig_prolog_1', kam: { x: 1600 + 330, y: 20, b: 1010, h: 700 }, kamP: { x: 1600 + 385, y: 30, b: 680, h: 660 }, tid: 3, gor: function (T, D) {
-      T.rita(1, G(150, function (P) { P.farg('gul').bredd(5.5).tryck(0.9).text('NOVEMBER', 400, 40, 34).text('1864', 400, 92, 34); }), 0.3, D * 0.13);
+      T.rita(1, G(150, function (P) { P.farg('gul').bredd(5.5).tryck(0.9).text(Txt('NOVEMBER'), 400, 40, 34).text('1864', 400, 92, 34); }), 0.3, D * 0.13);
       T.rita(1, G(153, function (P) { ansprak(P); }), D * 0.3, D * 0.22, 0, { tyst: true });
-      T.rita(1, G(151, function (P) { P.farg('rod').bredd(6).prick(ASU[0], ASU[1], 9).ring(ASU[0], ASU[1], 17); P.bredd(4.6).text('ASUNCIÓN', ASU[0] - 34 - Kr.textbredd('ASUNCIÓN', 24), ASU[1] - 12, 24); P.farg('vit').bredd(4.6).tryck(0.76).text('PARAGUAY', 788, 216, 21).text('BRASILIEN', 1030, 296, 34).text('ARGENTINA', 420, 590, 34).text('URUGUAY', 818, 800, 26).tryck(0.6).text('BOLIVIA', 372, 176, 26); }), D * 0.08, D * 0.24, 0, { tyst: true });
+      T.rita(1, G(151, function (P) { P.farg('rod').bredd(6).prick(ASU[0], ASU[1], 9).ring(ASU[0], ASU[1], 17); P.bredd(4.6).text('ASUNCIÓN', ASU[0] - 34 - Kr.textbredd('ASUNCIÓN', 24), ASU[1] - 12, 24); P.farg('vit').bredd(4.6).tryck(0.76).text('PARAGUAY', 788, 216, 21).text(Txt('BRASILIEN'), 1030, 296, 34).text('ARGENTINA', 420, 590, 34).text('URUGUAY', 818, 800, 26).tryck(0.6).text('BOLIVIA', 372, 176, 26); }), D * 0.08, D * 0.24, 0, { tyst: true });
       var led = Kr.mjuk(PARAGUAYFL.slice()).slice(), n = led.length / 2; function pa(u) { u = Math.max(0, Math.min(1, u)); var i = Math.min(n - 1, Math.round((1 - u) * (n - 1))); return [led[2 * i], led[2 * i + 1]]; }     // 0 = Corrientes, 1 = norrut
       var t0 = T.tid + D * 0.14, uA = 0.32, mote = 0.7;
       function bat(farg, z) { return T.sprite({ panel: 1, x: 0, y: 0, s: farg === 'rod' ? 0.34 : 0.4, b: 270, h: 134, ox: 135, oy: 112, fro: 160 + z, fart: 6, z: 5 + z, skarpa: 0.6, rita: function (P, i) { P.bredd(9); angaren(P, i, farg); } }); }

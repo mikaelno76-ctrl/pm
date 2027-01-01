@@ -40,14 +40,14 @@ BU.Sikte = function (x) {
   }
   function nedslag(p) {
     var g = traffad(p.x1, p.y1);
-    if (!g) { if (ijarn(p.x1, p.y1)) { S.misst = Math.min(1, S.misst + 0.14); m.ljud.klang(0.7); sag('Pilen slår i järnet.', 2.6); p.kvar = true; } else sag('Pilen försvinner i natten.', 2.2); return; }
+    if (!g) { if (ijarn(p.x1, p.y1)) { S.misst = Math.min(1, S.misst + 0.14); m.ljud.klang(0.7); sag(Txt('Pilen slår i järnet.'), 2.6); p.kvar = true; } else sag(Txt('Pilen försvinner i natten.'), 2.2); return; }
     var w = lage(g), sedd = S.vakter.some(function (o) { return o !== g && !o.nere && !o.faller && x.ser(o, g); });
     g.faller = 0.001; g.fallTakt = tek.curare ? 2.2 : 0.95; g.slackt = false;
     if (!S.forst) { S.forst = 'pil'; st.tyg = { x: w.x + 3, y: -22, k: 0 }; }
     var ropar = !tek.curare && m.rnd() < 0.3, vidRel = !w.bort;
-    if (sedd) { S.misst = Math.min(1, S.misst + 0.45); S.vakter.forEach(function (o) { if (!o.nere && !o.faller && x.ser(o, g)) o.vaken = true; }); sag('En annan vakt såg honom falla.', 3); m.ljud.illa(); }
-    else if (ropar) { S.misst = Math.min(1, S.misst + 0.3); sag('Han hinner ropa till innan han faller.', 3); m.ljud.ton(320, 210, 0.25, 'sawtooth', 0.04); }
-    else if (vidRel && m.rnd() < 0.4) { S.misst = Math.min(1, S.misst + 0.18); g.ibord = true; sag('Han faller över relingen. Det plaskar.', 3); m.ljud.plask(0.8); }
+    if (sedd) { S.misst = Math.min(1, S.misst + 0.45); S.vakter.forEach(function (o) { if (!o.nere && !o.faller && x.ser(o, g)) o.vaken = true; }); sag(Txt('En annan vakt såg honom falla.'), 3); m.ljud.illa(); }
+    else if (ropar) { S.misst = Math.min(1, S.misst + 0.3); sag(Txt('Han hinner ropa till innan han faller.'), 3); m.ljud.ton(320, 210, 0.25, 'sawtooth', 0.04); }
+    else if (vidRel && m.rnd() < 0.4) { S.misst = Math.min(1, S.misst + 0.18); g.ibord = true; sag(Txt('Han faller över relingen. Det plaskar.'), 3); m.ljud.plask(0.8); }
     else m.ljud.ton(150, 90, 0.16, 'sine', 0.05);
   }
   sc.steg = function (mm, dt) {
@@ -60,7 +60,7 @@ BU.Sikte = function (x) {
     S.misst = U.klam(S.misst + 0.012 * dt, 0, 1);
     // bågen: den som håller länge börjar darra
     if (st.trott > 0) st.trott -= dt;
-    if (st.nere && S.pilar > 0) { st.drag = Math.min(1, st.drag + dt / 0.7); st.hall += dt; if (st.hall > 4.4) { st.nere = false; st.trott = 1.1; sag('Armen orkar inte längre. Bågen sänks.', 2.2); } } else { st.drag = Math.max(0, st.drag - dt / 0.22); st.hall = 0; }
+    if (st.nere && S.pilar > 0) { st.drag = Math.min(1, st.drag + dt / 0.7); st.hall += dt; if (st.hall > 4.4) { st.nere = false; st.trott = 1.1; sag(Txt('Armen orkar inte längre. Bågen sänks.'), 2.2); } } else { st.drag = Math.max(0, st.drag - dt / 0.22); st.hall = 0; }
     var a = 8.5 - 5.5 * st.drag + Math.max(0, st.hall - 2.1) * 7; a = Math.min(a, 24); var dr = st.hall > 2.1 ? Math.min(1, (st.hall - 2.1) / 2) : 0;
     st.sv = [Math.sin(st.t * 1.3) * a + Math.sin(st.t * 2.9 + 1) * a * 0.5 + Math.sin(st.t * 23) * 3 * dr, Math.cos(st.t * 1.1) * a * 0.8 + Math.sin(st.t * 3.7) * a * 0.4 + Math.cos(st.t * 19) * 3 * dr];
     // tangenterna
@@ -75,11 +75,11 @@ BU.Sikte = function (x) {
   sc.rita = function (mm, c) {
     var vk = S.vakter.filter(function (g) { return !g.nere || !g.ibord; }).map(function (g) { var w = lage(g), r = g.post != null ? (g.ru || 1) * 1 : (w.p.ru > 0 ? 1 : w.p.ru < 0 ? -1 : (w.p.rv * x.sida > 0 ? 1 : -1)); return { x: w.x, bort: w.bort, bakom: w.bakom, r: r, steg: g.post != null ? Math.sin(st.t * 0.6 + g.p * 9) * 0.2 : g.p * 290, faller: g.faller, nere: g.nere, vaken: g.vaken, slackt: g.slackt, ibord: g.ibord }; }).filter(function (v) { return !v.bakom; });
     R.sikte(c, G(), { t: st.t, ax: st.ax, ay: st.ay, drag: st.drag, sv: st.sv, vakter: vk, pilar: st.pilar, tyg: st.tyg, ser: st.ser && st.drag > 0.3 });
-    var g = G(); matare(c, g, S.misst, 'Misstanke', 58);
-    c.font = '13px Georgia, serif'; c.fillStyle = 'rgba(240,212,138,.95)'; c.textAlign = 'center'; c.fillText('Pilar: ' + S.pilar + '  ·  Vakter på däck: ' + S.vakter.filter(function (v) { return !v.nere && !v.faller; }).length, g.B / 2, 104);
-    if (st.mal && st.drag > 0.3) skylt(c, g, st.ser ? 'En annan vakt ser honom.' : 'Ingen ser honom.', { y: 132, px: 14, farg: st.ser ? '#ffb4a0' : '#cfe6c8' });
+    var g = G(); matare(c, g, S.misst, Txt('Misstanke'), 58);
+    c.font = '13px Georgia, serif'; c.fillStyle = 'rgba(240,212,138,.95)'; c.textAlign = 'center'; c.fillText(Txt('Pilar: {0}  ·  Vakter på däck: {1}', S.pilar, S.vakter.filter(function (v) { return !v.nere && !v.faller; }).length), g.B / 2, 104);
+    if (st.mal && st.drag > 0.3) skylt(c, g, st.ser ? Txt('En annan vakt ser honom.') : Txt('Ingen ser honom.'), { y: 132, px: 14, farg: st.ser ? '#ffb4a0' : '#cfe6c8' });
     else if (st.textT > 0) skylt(c, g, st.text, { y: 132, a: Math.min(1, st.textT * 2) });
-    else if (st.tips > 0) skylt(c, g, 'Håll för att spänna bågen och dra för att sikta. Släpp för att skjuta. Den som håller för länge börjar darra.', { y: 132, px: 14, a: Math.min(1, st.tips) });
+    else if (st.tips > 0) skylt(c, g, Txt('Håll för att spänna bågen och dra för att sikta. Släpp för att skjuta. Den som håller för länge börjar darra.'), { y: 132, px: 14, a: Math.min(1, st.tips) });
   };
   sc.ner = function (mm, p) { st.sist = p; if (!(st.trott > 0)) st.nere = true; };
   sc.dra = function (mm, p, nere) { if (!nere || !st.sist) { st.sist = p; return; } var sk = skala(); st.ax = U.klam(st.ax + (p.x - st.sist.x) / sk, -60, 1010); st.ay = U.klam(st.ay + (p.y - st.sist.y) / sk, -150, 50); st.sist = p; };
@@ -105,9 +105,9 @@ BU.Stege = function (x) {
   };
   st.rita = function (mm, c) {
     var g = { B: mm.B, H: mm.H }; R.stege(c, g, { t: st.t, h: st.h, kl: st.kl, ljus: st.ljus, lyst: st.lyst, man: x.man });
-    if (!S.larm) matare(c, g, S.misst, st.lyst > 0.25 ? 'Lyktan lyser över relingen. Häng still.' : 'Misstanke', 58);
-    if (st.upptackt) skylt(c, g, 'Han har sett er. Upp, fort!', { y: 84, farg: '#ffb4a0' });
-    else if (st.tips > 0) skylt(c, g, x.harVakt ? 'Håll för att klättra. Häng still när lyktan lyser över er.' : 'Håll för att klättra.', { y: 84, px: 14, a: Math.min(1, st.tips) });
+    if (!S.larm) matare(c, g, S.misst, st.lyst > 0.25 ? Txt('Lyktan lyser över relingen. Häng still.') : Txt('Misstanke'), 58);
+    if (st.upptackt) skylt(c, g, Txt('Han har sett er. Upp, fort!'), { y: 84, farg: '#ffb4a0' });
+    else if (st.tips > 0) skylt(c, g, x.harVakt ? Txt('Håll för att klättra. Häng still när lyktan lyser över er.') : Txt('Håll för att klättra.'), { y: 84, px: 14, a: Math.min(1, st.tips) });
   };
   st.ner = function () { st.nere = true; }; st.upp = function () { st.nere = false; }; st.dra = function () {}; st.tangent = function () {};
   st.namn = 'stege';
@@ -127,7 +127,7 @@ BU.Kniv = function (x) {
     m.ljud.ton(330, 220, 0.3, 'sawtooth', 0.05); m.ljud.ton(280, 190, 0.35, 'sawtooth', 0.04, 0.12); sag(varfor || 'Alarma!', 2.2);
   }
   function nyRond(vanta) { rond = { vanta: vanta == null ? 0.5 + m.rnd() * 0.5 : vanta, dra: 0.9 + m.rnd() * 0.5 + 0.2 * Math.min(3, x.fall || 0), fon: 0.6 + 0.2 * Math.min(3, x.fall || 0)      /* telefonen: längre tid på sig, och ännu längre för den som har fallit */, t: 0, avgjord: false, last: false }; st.hot = 0; st.glimt = 0; }
-  if (!x.ovetande) { st.d = 0.5; st.dMal = 0.7; nyRond(1.3); sag('Han har sett dig.', 2.4); }      // han väntar redan på dig
+  if (!x.ovetande) { st.d = 0.5; st.dMal = 0.7; nyRond(1.3); sag(Txt('Han har sett dig.'), 2.4); }      // han väntar redan på dig
   function vaktFaller(utanLjud) { st.fas = 'dod'; st.ft = 0; st.ring = null; tyst = !!utanLjud; m.ljud.brus(0.12, 700, 1.2, 0.12, 0, 'bandpass'); m.ljud.ton(120, 60, 0.35, 'sine', 0.12, 0.25); m.ljud.brus(0.25, 180, 0.9, 0.16, 0.55, 'lowpass'); }
   st.steg = function (mm, dt) {
     st.t += dt; st.ft += dt; if (st.radT > 0) st.radT -= dt; if (st.tips > 0) st.tips -= dt * 0.6; if (st.knarr > 0) st.knarr = Math.max(0, st.knarr - dt * 1.8); if (st.skada > 0) st.skada = Math.max(0, st.skada - dt * 0.7); if (st.parad > 0) st.parad = Math.max(0, st.parad - dt * 1.6);
@@ -142,14 +142,14 @@ BU.Kniv = function (x) {
       if (haller) {
         st.d = Math.min(1, st.d + dt * 0.17); st.gang += dt * 8; strak += dt; stegT -= dt;
         if (stegT <= 0) { stegT = 0.42; m.ljud.brus(0.05, 220, 1.4, 0.025, 0, 'lowpass'); if (m.rnd() < 0.04 + 0.42 * Math.max(0, strak - 1.15) && lyss.lage === 'gar') { st.knarr = 1; m.ljud.ton(240, 170, 0.22, 'sawtooth', 0.035); m.ljud.brus(0.2, 900, 4, 0.05, 0, 'bandpass'); lyss.t = 0; lyss.kort = true; strak = 0; } }
-        if (st.vrid > 0.6) { rorT += dt; if (rorT > 0.12) { tillKamp('Han ser dig.'); return; } }
+        if (st.vrid > 0.6) { rorT += dt; if (rorT > 0.12) { tillKamp(Txt('Han ser dig.')); return; } }
       } else { strak = Math.max(0, strak - dt * 2.2); rorT = 0; }
       if (st.ft > 24 && lyss.lage === 'gar') { lyss.t = 0; }
       if (st.d >= 1) { st.fas = 'hugg'; st.ft = -0.3; st.vrid = 0; st.tell = 0; last = !!haller; }
     } else if (st.fas === 'hugg') {
       var dur = x.stal ? 1.35 : 1.1; st.ring = st.ft < 0 ? 1 : 1 - st.ft / dur * (1 - 0.12);
       pulsT -= dt; if (pulsT <= 0) { pulsT = 0.42; m.ljud.ton(62, 40, 0.14, 'sine', 0.16); m.ljud.ton(58, 38, 0.12, 'sine', 0.1, 0.13); }
-      if (st.ring < st.band[0] - 0.05) tillKamp('Han vänder sig om.');
+      if (st.ring < st.band[0] - 0.05) tillKamp(Txt('Han vänder sig om.'));
     } else if (st.fas === 'dod') {
       st.blod = U.klam((st.ft - 0.45) / 2.2, 0, 1); if (st.ft > (st.tyg ? 4.2 : 3.2)) { st.klar = true; st.res = { nere: true, tyst: tyst, sar: sar }; }
     } else if (st.fas === 'kamp') {
@@ -159,8 +159,8 @@ BU.Kniv = function (x) {
       else if (rond.t < T) { st.hot = (rond.t - rond.vanta) / rond.dra * 0.5; var kvar = T - rond.t; st.glimt = kvar < rond.fon ? 1 - kvar / rond.fon * 0.5 : 0; if (kvar < rond.fon && !rond.pip) { rond.pip = true; m.ljud.ton(1700, 2300, 0.08, 'sine', 0.05); } }
       else if (!rond.avgjord) {      // stöten kommer: ingen parad i tid
         rond.avgjord = true; st.hot = 1; st.glimt = 0; m.ljud.brus(0.1, 1600, 1.4, 0.14, 0, 'bandpass');
-        if (x.hjalp && !rond.hjalpt && st.hjalp == null) { st.hjalp = 0; st.vaktNere = 0.001; st.ft = 0; sag(B.FOLK[x.hjalp].kort + ' tar honom bakifrån.', 2.6); m.ljud.ton(120, 60, 0.35, 'sine', 0.12, 0.4); return; }
-        sar++; st.skada = 1; m.ljud.ton(160, 70, 0.4, 'sawtooth', 0.09); sag('Bajonetten tar.', 2);
+        if (x.hjalp && !rond.hjalpt && st.hjalp == null) { st.hjalp = 0; st.vaktNere = 0.001; st.ft = 0; sag(Txt('{0} tar honom bakifrån.', B.FOLK[x.hjalp].kort), 2.6); m.ljud.ton(120, 60, 0.35, 'sine', 0.12, 0.4); return; }
+        sar++; st.skada = 1; m.ljud.ton(160, 70, 0.4, 'sawtooth', 0.09); sag(Txt('Bajonetten tar.'), 2);
         if ((x.sar || 0) + sar >= 2) { st.fas = 'fall'; st.ft = 0; return; }
       } else if (rond.t > T + 0.7) nyRond();
     } else if (st.fas === 'fall') {
@@ -168,19 +168,19 @@ BU.Kniv = function (x) {
     }
   };
   function tryck() {
-    if (st.fas === 'hugg') { if (last || st.ft < 0) return; if (st.ring >= st.band[0] && st.ring <= st.band[1]) vaktFaller(true); else tillKamp(st.ring > st.band[1] ? 'För tidigt. Han sliter sig loss.' : 'För sent. Han vänder sig om.'); }
+    if (st.fas === 'hugg') { if (last || st.ft < 0) return; if (st.ring >= st.band[0] && st.ring <= st.band[1]) vaktFaller(true); else tillKamp(st.ring > st.band[1] ? Txt('För tidigt. Han sliter sig loss.') : Txt('För sent. Han vänder sig om.')); }
     else if (st.fas === 'kamp' && rond && !rond.avgjord && !st.vaktNere) {
       var T = rond.vanta + rond.dra, kvar = T - rond.t; if (rond.last) return;
       if (kvar <= rond.fon && kvar >= -0.02) { rond.avgjord = true; st.parad = 1; st.vaktNere = 0.001; st.ft = 0; m.ljud.klang(1); m.ljud.brus(0.12, 700, 1.2, 0.12, 0.18, 'bandpass'); m.ljud.ton(120, 60, 0.35, 'sine', 0.12, 0.45); m.ljud.brus(0.25, 180, 0.9, 0.16, 0.8, 'lowpass'); }
-      else if (rond.t > rond.vanta * 0.5) { rond.last = true; sag('För tidigt.', 1.2); }      // den som rycker till för tidigt hinner inte en gång till
+      else if (rond.t > rond.vanta * 0.5) { rond.last = true; sag(Txt('För tidigt.'), 1.2); }      // den som rycker till för tidigt hinner inte en gång till
     }
   }
   st.rita = function (mm, c) {
     var g = { B: mm.B, H: mm.H }; R.kniv(c, g, st);
     if (st.radT > 0) skylt(c, g, st.rad, { topp: true, a: Math.min(1, st.radT * 2), farg: '#ffd6c0' });
-    var tip = st.fas === 'smyg' ? 'Håll fingret nere för att smyga. Släpp när han vänder sig om.' : st.fas === 'hugg' ? 'Tryck när ringen ligger i det ljusa bandet.' : st.fas === 'kamp' && !st.vaktNere ? 'Tryck i samma ögonblick som bajonetten blänker.' : '';
+    var tip = st.fas === 'smyg' ? Txt('Håll fingret nere för att smyga. Släpp när han vänder sig om.') : st.fas === 'hugg' ? Txt('Tryck när ringen ligger i det ljusa bandet.') : st.fas === 'kamp' && !st.vaktNere ? Txt('Tryck i samma ögonblick som bajonetten blänker.') : '';
     if (tip && (st.tips > 0 || st.fas !== 'smyg')) skylt(c, g, tip, { y: 60, px: 14, a: st.fas === 'smyg' ? Math.min(1, st.tips) : 0.92 });
-    if ((x.sar || 0) + sar > 0 && st.fas !== 'fall') { c.font = '13px Georgia, serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e08a7a'; c.fillText('Du är sårad', 14, 64); }
+    if ((x.sar || 0) + sar > 0 && st.fas !== 'fall') { c.font = '13px Georgia, serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e08a7a'; c.fillText(Txt('Du är sårad'), 14, 64); }
   };
   st.ner = function () { st.nere = true; tryck(); }; st.upp = function () { st.nere = false; last = false; }; st.dra = function () {};      // den som höll fingret nere när han kom fram måste släppa innan han hugger
   st.tangent = function (mm, k, ner) { if (k === ' ' || k === 'Enter') { if (ner) tryck(); else last = false; } };
@@ -195,7 +195,7 @@ BU.Kniv = function (x) {
 BU.REPLIKER = FT.BordRepliker;
 BU.Tyg = function (x) {
   var m = x.m, st = { t: 0, klar: false, res: null, bild: 'vid', gang: 0, blick: 0, gar: 0, klapp: 0, talar: 0, tumme: 0, in: 1, rad: -1 }, sangT = 0, takt = 0, vol = 0, malVol = 1, stegT = 0, hopp = 0;
-  var namn = x.rom === 'soldat' ? 'En soldat' : B.FOLK[x.rom].kort;
+  var namn = x.rom === 'soldat' ? Txt('En soldat') : B.FOLK[x.rom].kort;
   // tidslinjen: [från, till, bild]. Replikerna ligger i den första tvåbilden.
   var REP = [[10.0, 13.8], [14.2, 18.4], [18.8, 28.4], [28.9, 32.9]], T = { ga: [5.2, 9.2], tva: 9.4, hand: [33.8, 41.4], blick: [42.2, 43.8], gar: [47.0, 48.2], vid2: 48.2, slut: 55.3 };      // luckorna rymmer Toros inspelade repliker (den tredje är 9,5 s)
   var NOTER = [392, 0, 494, 440, 392, 0, 330, 0, 392, 440, 494, 0, 587, 0, 494, 440, 392, 0, 440, 0, 370, 392, 440, 0, 392, 0, 0, 0, 294, 0, 330, 370];
@@ -226,7 +226,7 @@ BU.Tyg = function (x) {
   st.rita = function (mm, c) {
     var g = { B: mm.B, H: mm.H }; R.tyg(c, g, { t: st.t, bild: st.bild, rom: x.rom, tyst: x.tyst, pil: x.forst === 'pil', gang: st.gang, blick: st.blick, gar: st.gar, klapp: st.klapp, talar: st.talar, tumme: st.tumme, in: st.in });
     if (st.rad >= 0 && st.bild === 'tva') skylt(c, g, namn + ': ' + BU.REPLIKER[st.rad], { y: 62, farg: '#f0d48a' });
-    if (x.sedd && st.t > 2 && st.t < T.slut - 2.5) { c.font = '12px Georgia, serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(232,224,200,' + (0.4 + 0.5 * Math.min(1, hopp)) + ')'; c.fillText(hopp > 0.05 ? 'Hoppar över…' : 'Håll för att hoppa över', g.B - 14, 62); }
+    if (x.sedd && st.t > 2 && st.t < T.slut - 2.5) { c.font = '12px Georgia, serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(232,224,200,' + (0.4 + 0.5 * Math.min(1, hopp)) + ')'; c.fillText(hopp > 0.05 ? Txt('Hoppar över…') : Txt('Håll för att hoppa över'), g.B - 14, 62); }
   };
   st.ner = function () { st.nere = true; }; st.upp = function () { st.nere = false; }; st.dra = function () {}; st.tangent = function () {};
   st.namn = 'tyg'; st.T = T;

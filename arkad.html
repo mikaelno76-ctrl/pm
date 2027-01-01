@@ -45,6 +45,9 @@
   #ark-sub .rad { font: 600 21px/1.36 system-ui, sans-serif !important; font-style: normal !important; background: rgba(0,0,0,.82) !important; } #ark-sub .vem { font-size: 15px !important; }
   @media (orientation: landscape) { body.ark-strid #ark-sub .rad { font-size: 19px !important; } }
 </style>
+<!-- Språket väljs på startsidan (index.html) -->
+<script src="js/mobil/sprak.js"></script>
+<script>if (Sprak.kod !== 'sv') document.write('<script src="js/mobil/sprak_texter.js"><\/script><script src="js/narstrid/sprak_arkad.js"><\/script>');</script>
 <!-- three.js för 3D-läget, lokal kopia (r128) så det funkar även med svajig mobiltäckning -->
 <script src="js/lib/three.min.js"></script>
 <!-- Samma närstridskod som i det stora spelet -->
@@ -92,13 +95,14 @@
 </div>
 
 <script>
+  Sprak.sida(document.body);
   var HJALTAR = [
-    { key: 'bloom',    namn: 'Sargento "Bloom"',    bild: 'portraits/elite/bloom.jpg',    text: 'Sundar-bryn. Slår först, tänker aldrig.' },
-    { key: 'gomez',    namn: 'Capitana Gómez',      bild: 'portraits/elite/gomez.jpg',    text: '"La Residente". Dissar dig medan hon bryter ditt ben.' },
-    { key: 'villalba', namn: 'Cabo Villalba',       bild: 'portraits/elite/villalba.jpg', text: 'Liten, snabb och genuint obehaglig.' },
-    { key: 'rojas',    namn: 'Teniente Rojas',      bild: 'portraits/elite/rojas.jpg',    text: 'Officer. Har läst reglementet. Bryr sig inte.' },
-    { key: 'arandu',   namn: 'Payé Arandú',         bild: 'portraits/elite/arandu.jpg',   text: 'Schaman med kniv. Andarna är på hans sida.' },
-    { key: 'takeda',   namn: '"Sensei" Takeda',     bild: 'portraits/takeda.jpg',         text: 'Samuraj på fel kontinent. Har sake med sig.' }
+    { key: 'bloom',    namn: 'Sargento "Bloom"',    bild: 'portraits/elite/bloom.jpg',    text: Txt('Sundar-bryn. Slår först, tänker aldrig.') },
+    { key: 'gomez',    namn: 'Capitana Gómez',      bild: 'portraits/elite/gomez.jpg',    text: Txt('"La Residente". Dissar dig medan hon bryter ditt ben.') },
+    { key: 'villalba', namn: 'Cabo Villalba',       bild: 'portraits/elite/villalba.jpg', text: Txt('Liten, snabb och genuint obehaglig.') },
+    { key: 'rojas',    namn: 'Teniente Rojas',      bild: 'portraits/elite/rojas.jpg',    text: Txt('Officer. Har läst reglementet. Bryr sig inte.') },
+    { key: 'arandu',   namn: 'Payé Arandú',         bild: 'portraits/elite/arandu.jpg',   text: Txt('Schaman med kniv. Andarna är på hans sida.') },
+    { key: 'takeda',   namn: '"Sensei" Takeda',     bild: 'portraits/takeda.jpg',         text: Txt('Samuraj på fel kontinent. Har sake med sig.') }
   ];
   var vald = { hjalte: 'bloom', bana: 'jungle' };
 
@@ -149,8 +153,8 @@
   Arkad.onMenu = function () { visa('s-val'); };
   Arkad.onVictory = function () {
     document.getElementById('seger-text').textContent = vald.bana === 'pampas'
-      ? 'El Lobizón är besegrad. Pampan är fri. Gauchona går hem och gråter.'
-      : 'El Pombero fick till slut sin sake. Katakomberna är tysta. Nästan.';
+      ? Txt('El Lobizón är besegrad. Pampan är fri. Gauchona går hem och gråter.')
+      : Txt('El Pombero fick till slut sin sake. Katakomberna är tysta. Nästan.');
     visa('s-seger');
   };
 

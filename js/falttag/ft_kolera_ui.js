@@ -130,13 +130,13 @@ Mo.spel.kolera = function (opt) {
   }
   function panelen() {
     if (!G) return; var s = K.summa(G), h;
-    M.status('Dag ' + Math.min(G.dag, K.DAGAR) + ' av ' + K.DAGAR + ' · ' + s.sjuk + ' sjuka · ' + s.dod + ' döda');
+    M.status(Txt('Dag {0} av {1} · {2} sjuka · {3} döda', Math.min(G.dag, K.DAGAR), K.DAGAR, s.sjuk, s.dod));
     // telefonen: ett besked överst och fyra vattenplatser med var sin knapp
     var k = vald && vald.typ === 'komp' ? K.komp(G, vald.id) : null, ny = nyaNot > 0 ? G.journal.slice(-nyaNot).filter(function (x) { return x.vem !== 'lakare'; }).pop() : null, bok = K.bok(G), fr = bok.some(function (b) { return b.komp.length; });
-    h = '<div class="ko-besked">' + (k ? '<b>' + e(K.kompNamn(k.id).replace(/^./, function (x) { return x.toUpperCase(); })) + ', ' + (k.sjuk + k.dod) + ' drabbade</b> ' + (k.fragad ? '”' + e(K.svar(G, k)) + '”' : 'Gómez hinner inte fråga fler i dag.') : ban ? e(ban) + (ny ? ' ' + e(ny.text) : '') : fr ? 'Vilket vatten gör dem sjuka? Fråga fler, eller stäng en plats.' : 'Tryck på ett tält och fråga var de hämtar sitt vatten.') + '</div>';
-    h += '<div class="ko-platser">' + bok.map(function (b) { var sj = 0, vk = G.plats[b.plats].vakt; b.komp.forEach(function (x) { sj += x.sjuka; }); return '<button class="mo-b ko-ruta' + (vk ? ' stangd' : '') + '" data-a="' + (vk ? 'vaktbort' : 'vakt') + '" data-m="' + b.plats + '"' + (K.kan(G, vk ? 'vaktbort' : 'vakt', b.plats) ? '' : ' disabled') + '><i style="background:' + PF[b.plats] + '"></i><b>' + (vk ? 'Öppna' : 'Stäng') + ' ' + e({ A: 'vadet', B: 'tvättstenarna', C: 'brunnen', D: 'lagunen' }[b.plats]) + '</b><small>' + (vk ? 'Vakter står där' : b.komp.length ? sj + ' sjuka i ' + b.komp.length + (b.komp.length === 1 ? ' kompani' : ' kompanier') : 'Ingen utfrågad än') + '</small></button>'; }).join('') + '</div>';
+    h = '<div class="ko-besked">' + (k ? Txt('<b>{0}, {1} drabbade</b> {2}', e(K.kompNamn(k.id).replace(/^./, function (x) { return x.toUpperCase(); })), k.sjuk + k.dod, k.fragad ? '”' + e(K.svar(G, k)) + '”' : Txt('Gómez hinner inte fråga fler i dag.')) : ban ? e(ban) + (ny ? ' ' + e(ny.text) : '') : fr ? Txt('Vilket vatten gör dem sjuka? Fråga fler, eller stäng en plats.') : Txt('Tryck på ett tält och fråga var de hämtar sitt vatten.')) + '</div>';
+    h += '<div class="ko-platser">' + bok.map(function (b) { var sj = 0, vk = G.plats[b.plats].vakt; b.komp.forEach(function (x) { sj += x.sjuka; }); return '<button class="mo-b ko-ruta' + (vk ? ' stangd' : '') + '" data-a="' + (vk ? 'vaktbort' : 'vakt') + '" data-m="' + b.plats + '"' + (K.kan(G, vk ? 'vaktbort' : 'vakt', b.plats) ? '' : ' disabled') + '><i style="background:' + PF[b.plats] + '"></i><b>' + (vk ? Txt('Öppna') : Txt('Stäng')) + ' ' + e({ A: Txt('vadet'), B: Txt('tvättstenarna'), C: Txt('brunnen'), D: Txt('lagunen') }[b.plats]) + '</b><small>' + (vk ? Txt('Vakter står där') : b.komp.length ? Txt('{0} sjuka i {1}{2}', sj, b.komp.length, b.komp.length === 1 ? Txt(' kompani') : Txt(' kompanier')) : Txt('Ingen utfrågad än')) + '</small></button>'; }).join('') + '</div>';
     rull.innerHTML = h; void valdHtml; void bokHtml; void notHtml; void lag;
-    fot.innerHTML = '<div class="ko-kvar">Frågor kvar i dag ' + prickar(G.fragor, K.fragorPerDag(G)) + '</div>' + knapp('natt', G.dag >= K.DAGAR ? 'Sista natten ›' : 'Nästa morgon ›', true);
+    fot.innerHTML = Txt('<div class="ko-kvar">Frågor kvar i dag {0}</div>{1}', prickar(G.fragor, K.fragorPerDag(G)), knapp('natt', G.dag >= K.DAGAR ? Txt('Sista natten ›') : Txt('Nästa morgon ›'), true));
     rull.scrollTop = 0;
   }
   function gor(a, m) {
@@ -157,19 +157,19 @@ Mo.spel.kolera = function (opt) {
   function morgon() {
     var fore = G.journal.length, rap = K.natt(G); nattFas = 2; bgSmuts = true; nyaNot = G.journal.length - fore; visaNya = Math.max(2, nyaNot); vald = null;
     if (G.slut) { if (Mo.TEST || Mo.lugnt()) natt = 0; return slut(rap); }
-    ban = 'Dag ' + G.dag + '. I natt insjuknade ' + rap.nya + ' och ' + rap.doda + ' dog.' + (rap.rader.length ? ' ' + rap.rader.join(' ') : '');
+    ban = Txt('Dag {0}. I natt insjuknade {1} och {2} dog.{3}', G.dag, rap.nya, rap.doda, rap.rader.length ? ' ' + rap.rader.join(' ') : '');
     if (rap.doda) M.ljud.ton(330, 320, 1.4, 'sine', 0.05, 0.2); panelen();
     if (Mo.TEST || Mo.lugnt()) { natt = 0; nattFas = 0; }
   }
   function slut(rap) {
     var b = K.betyg(G), P = K.PLATS[G.kalla], rader = [];
-    rader.push(b.lever + ' av ' + b.alla + ' vaknar när det är över. ' + b.doda + ' ligger på kyrkogården.');
-    rader.push('Det var vattnet vid ' + P.kort + '. ' + (G.orsak === 'sjukhus' ? 'Sjukhusets slaskgrop låg några steg från brunnen.' : G.orsak === 'latrin1' ? 'Latrinen låg på strandbrinken ovanför, och allt rann ner i bäcken.' : 'Latrinen låg i vassen vid lagunens kant.') + ' ' + K.kompNamn(G.mate).replace(/^./, function (x) { return x.toUpperCase(); }) + ' drack samma vatten och klarade sig, för att sergeant ' + K.komp(G, G.mate).serg + ' bara tillät kokhet maté.');
-    if (b.sjalv) rader.push('Du såg det innan Capitana Gómez hade hunnit räkna färdigt, på dag ' + b.dag + '.'); else if (b.dag) rader.push('Capitana Gómez räknade ut det åt dig. Då hade det gått ' + (K.sagtDag(G) - 1 === 1 ? 'en dag' : K.sagtDag(G) - 1 + ' dagar') + '.'); else rader.push(G.flyttat ? 'Lägret flyttade ifrån det, utan att någon förstod vad det var man flyttade ifrån förrän efteråt.' : 'Ingen gjorde något åt det. Koleran tog slut först när den inte hade fler att ta.');
-    if (G.tjara) rader.push('Tjärtunnorna brann i ' + (G.tjara === 1 ? 'en dag' : G.tjara + ' dagar') + '. De gjorde ingen skillnad.');
-    rader.push('I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.');
+    rader.push(Txt('{0} av {1} vaknar när det är över. {2} ligger på kyrkogården.', b.lever, b.alla, b.doda));
+    rader.push(Txt('Det var vattnet vid {0}. {1} {2} drack samma vatten och klarade sig, för att sergeant {3} bara tillät kokhet maté.', P.kort, G.orsak === 'sjukhus' ? Txt('Sjukhusets slaskgrop låg några steg från brunnen.') : G.orsak === 'latrin1' ? Txt('Latrinen låg på strandbrinken ovanför, och allt rann ner i bäcken.') : Txt('Latrinen låg i vassen vid lagunens kant.'), K.kompNamn(G.mate).replace(/^./, function (x) { return x.toUpperCase(); }), K.komp(G, G.mate).serg));
+    if (b.sjalv) rader.push(Txt('Du såg det innan Capitana Gómez hade hunnit räkna färdigt, på dag {0}.', b.dag)); else if (b.dag) rader.push(Txt('Capitana Gómez räknade ut det åt dig. Då hade det gått {0}.', K.sagtDag(G) - 1 === 1 ? Txt('en dag') : Txt('{0} dagar', K.sagtDag(G) - 1))); else rader.push(G.flyttat ? Txt('Lägret flyttade ifrån det, utan att någon förstod vad det var man flyttade ifrån förrän efteråt.') : Txt('Ingen gjorde något åt det. Koleran tog slut först när den inte hade fler att ta.'));
+    if (G.tjara) rader.push(Txt('Tjärtunnorna brann i {0}. De gjorde ingen skillnad.', G.tjara === 1 ? Txt('en dag') : Txt('{0} dagar', G.tjara)));
+    rader.push(Txt('I verkligheten kom koleran till båda sidors läger våren 1867. Att den sprids med vattnet hade John Snow visat i London 1854, men få läkare trodde honom ännu.'));
     vald = null; panelen(); rull.innerHTML = ''; fot.innerHTML = '';
-    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? 'Lägret töms' : 'Koleran har lämnat lägret', rader: rader, data: { lost: b.lost, sjalv: b.sjalv, doda: b.doda } });
+    M.klar({ grad: b.grad, rubrik: b.grad === 'nederlag' ? Txt('Lägret töms') : Txt('Koleran har lämnat lägret'), rader: rader, data: { lost: b.lost, sjalv: b.sjalv, doda: b.doda } });
     void rap;
   }
   // ── ritandet ──
@@ -227,13 +227,13 @@ Mo.spel.kolera = function (opt) {
     c.textAlign = 'center'; c.textBaseline = 'middle';
     var liten = sida < 500, fs = liten ? 13 : 14;
     K.PLATSER.forEach(function (p) {
-      var P = K.PLATS[p], x = X(P.x), y = Y(P.y) + (liten ? 15 : 22), namn = liten ? { A: 'Vadet', B: 'Tvättstenarna', C: 'Brunnen', D: 'Lagunen' }[p] : P.namn; c.font = 'italic ' + fs + 'px Georgia, serif'; var b = c.measureText(namn).width + 16;
+      var P = K.PLATS[p], x = X(P.x), y = Y(P.y) + (liten ? 15 : 22), namn = liten ? { A: Txt('Vadet'), B: Txt('Tvättstenarna'), C: Txt('Brunnen'), D: Txt('Lagunen') }[p] : P.namn; c.font = 'italic ' + fs + 'px Georgia, serif'; var b = c.measureText(namn).width + 16;
       if (p === 'D') y = Y(P.y) + (liten ? 13 : 18);
       c.fillStyle = 'rgba(16,22,26,.78)'; U.rund(c, x - b / 2, y - 8, b, 16, 8); c.fill(); c.fillStyle = PF[p]; c.beginPath(); c.arc(x - b / 2 + 8, y, 3, 0, 7); c.fill(); c.fillStyle = '#f2ead4'; c.fillText(namn, x + 4, y + 0.5);
       if (G.plats[p].vakt) { c.fillStyle = '#ffb090'; c.font = 'bold ' + fs + 'px Georgia, serif'; c.fillText('✕', x + b / 2 + 7, y); }
     });
     c.font = 'italic ' + (liten ? 9.5 : 12) + 'px Georgia, serif'; c.fillStyle = 'rgba(244,236,214,.85)';
-    [['Sjukhus', K.var(G, 'sjukhus').x, K.var(G, 'sjukhus').y - 38], ['Latrin', K.var(G, 'latrin1').x, K.var(G, 'latrin1').y - 22], ['Latrin', K.var(G, 'latrin2').x, K.var(G, 'latrin2').y - 22]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
+    [[Txt('Sjukhus'), K.var(G, 'sjukhus').x, K.var(G, 'sjukhus').y - 38], [Txt('Latrin'), K.var(G, 'latrin1').x, K.var(G, 'latrin1').y - 22], [Txt('Latrin'), K.var(G, 'latrin2').x, K.var(G, 'latrin2').y - 22]].forEach(function (s) { c.strokeStyle = 'rgba(20,16,8,.7)'; c.lineWidth = 3; c.strokeText(s[0], X(s[1]), Y(s[2])); c.fillText(s[0], X(s[1]), Y(s[2])); });
     G.komp.forEach(function (k) {
       var x = X(k.x), y = Y(k.y) - (liten ? 15 : 24), nr = String(k.id), b1 = liten ? 17 : 21, hh = liten ? 15 : 18;
       c.font = 'bold ' + (liten ? 11 : 13) + 'px Georgia, serif'; var sj = k.sjuk, b2 = sj ? c.measureText(String(sj)).width + 10 : 0, tot = b1 + (sj ? b2 + 2 : 0), x0 = x - tot / 2;
@@ -243,14 +243,14 @@ Mo.spel.kolera = function (opt) {
     });
     // det som är valt
     var vp = valdPos(); if (vp) { c.strokeStyle = '#fff2c4'; c.lineWidth = 2; c.setLineDash([6, 5]); c.lineDashOffset = -t * 14; c.beginPath(); c.arc(X(vp.x), Y(vp.y), Math.max(20, vp.r * sk * 0.95), 0, 7); c.stroke(); c.setLineDash([]); }
-    if (G.flyttat && natt < 0.3) { c.font = 'italic ' + (liten ? 13 : 17) + 'px Georgia, serif'; c.fillStyle = 'rgba(16,22,26,.78)'; var ft = 'Det gamla lägret står tomt. Det nya ligger uppströms.', fb = c.measureText(ft).width + 24; U.rund(c, kx + sida / 2 - fb / 2, ky + sida * 0.5 - 15, fb, 30, 8); c.fill(); c.fillStyle = '#f2ead4'; c.fillText(ft, kx + sida / 2, ky + sida * 0.5 + 1); }
-    if (natt > 0.5) { c.fillStyle = 'rgba(230,236,255,' + (natt - 0.5) * 1.6 + ')'; c.font = 'italic ' + (liten ? 17 : 22) + 'px Georgia, serif'; c.fillText('Natten mellan dag ' + G.dag + (nattFas === 2 ? ' …' : ' och dag ' + (G.dag + 1)), kx + sida / 2, ky + sida / 2); }
+    if (G.flyttat && natt < 0.3) { c.font = 'italic ' + (liten ? 13 : 17) + 'px Georgia, serif'; c.fillStyle = 'rgba(16,22,26,.78)'; var ft = Txt('Det gamla lägret står tomt. Det nya ligger uppströms.'), fb = c.measureText(ft).width + 24; U.rund(c, kx + sida / 2 - fb / 2, ky + sida * 0.5 - 15, fb, 30, 8); c.fill(); c.fillStyle = '#f2ead4'; c.fillText(ft, kx + sida / 2, ky + sida * 0.5 + 1); }
+    if (natt > 0.5) { c.fillStyle = 'rgba(230,236,255,' + (natt - 0.5) * 1.6 + ')'; c.font = 'italic ' + (liten ? 17 : 22) + 'px Georgia, serif'; c.fillText(Txt('Natten mellan dag {0}{1}', G.dag, nattFas === 2 ? ' …' : Txt(' och dag {0}', G.dag + 1)), kx + sida / 2, ky + sida / 2); }
     c.strokeStyle = '#6b5330'; c.lineWidth = 1; c.strokeRect(kx + 0.5, ky + 0.5, sida - 1, sida - 1);
   }
   var def = {
-    id: 'kolera', titel: 'Koleran',
-    intro: ['Våren 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.', 'Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.', 'Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.'],
-    hjalp: ['Tryck på ett kompani för att se hur det mår. Gómez hinner fråga ut ' + (tek.hygien ? 'tre' : 'två') + ' kompanier om dagen.', 'Tryck på en vattenplats, en latrin eller sjukhuset för att sätta arbetslagen i arbete. Du har två arbetslag om dagen.', 'Siffran i färg bredvid kompaniets nummer är hur många som är sjuka just nu.', 'Se efter vart vattenbärarna går, och åt vilket håll bäcken rinner.'],
+    id: 'kolera', titel: Txt('Koleran'),
+    intro: [Txt('Våren 1867. Koleran har kommit till lägret vid Paso Pucú, och ingen vet varför folk dör. Överläkaren säger att det är dålig luft från esteron.'), Txt('Capitana Gómez tror inte på luften. Hon för bok över vilka som insjuknar, och hon behöver din hjälp att se mönstret.'), Txt('Betyget är hur många som vaknar när det är över. Varje dag du väntar kostar liv.')],
+    hjalp: [Txt('Tryck på ett kompani för att se hur det mår. Gómez hinner fråga ut {0} kompanier om dagen.', tek.hygien ? 'tre' : Txt('två')), Txt('Tryck på en vattenplats, en latrin eller sjukhuset för att sätta arbetslagen i arbete. Du har två arbetslag om dagen.'), Txt('Siffran i färg bredvid kompaniets nummer är hur många som är sjuka just nu.'), Txt('Se efter vart vattenbärarna går, och åt vilket håll bäcken rinner.')],
     init: function (m) {
       M = m;
       if (!panel) { panel = document.createElement('div'); panel.className = 'ko-panel'; panel.innerHTML = '<div class="ko-rull"></div><div class="ko-fot"></div>'; M.el.appendChild(panel); rull = panel.firstChild; fot = panel.lastChild;

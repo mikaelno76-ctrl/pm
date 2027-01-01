@@ -1104,7 +1104,7 @@ window.EliteMelee = window.EliteMelee || {};
                 if (this.cinemaSubBanner) {
                     ctx.font = 'italic 16px Georgia';
                     ctx.fillStyle = '#ffd54f';
-                    ctx.fillText(this.cinemaSubBanner, w / 2, by + 26);
+                    ctx.fillText(Txt(this.cinemaSubBanner), w / 2, by + 26);
                 }
                 ctx.restore();
             }

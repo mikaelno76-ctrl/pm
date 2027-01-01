@@ -24,12 +24,12 @@ Object.assign(window.EliteMelee, {
         }
         if (stage === 'soldiers') {
             const upp = !!(window.Arkad && window.Arkad.uppdrag), isArg = (!upp || window.Arkad.blandat) && Math.random() < 0.5, num = this.gauntlet.soldierKills + 1;
-            return { type: 'assassin', nation: isArg ? 'arg' : 'bra', name: (isArg ? 'Argentinsk Spejare' : upp ? 'Brasiliansk jägare' : 'Brasiliansk Corta-Gargantas') + ' (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 68, maxHp: 68, pose: 'idle', poseTimer: 0, aiCooldown: 0.85, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'assassin', nation: isArg ? 'arg' : 'bra', name: (isArg ? Txt('Argentinsk Spejare') : upp ? Txt('Brasiliansk jägare') : Txt('Brasiliansk Corta-Gargantas')) + ' (#' + num + '/' + this.gauntlet.soldierTarget + ')', x: 640, y: 432, hp: 68, maxHp: 68, pose: 'idle', poseTimer: 0, aiCooldown: 0.85, facing: -1, injuries: this.freshInjuries() };
         } else if (stage === 'conquistadors') {
             const num = this.gauntlet.conquistadorKills + 1;
-            return { type: 'skeleton', nation: 'esp', name: 'Odöd Spansk Conquistador [' + num + '/' + this.gauntlet.conquistadorTarget + ']', x: 620, y: 432, hp: 125, maxHp: 125, pose: 'idle', poseTimer: 0, aiCooldown: 0.78, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'skeleton', nation: 'esp', name: Txt('Odöd Spansk Conquistador') + ' [' + num + '/' + this.gauntlet.conquistadorTarget + ']', x: 620, y: 432, hp: 125, maxHp: 125, pose: 'idle', poseTimer: 0, aiCooldown: 0.78, facing: -1, injuries: this.freshInjuries() };
         } else {
-            return { type: 'pombero', nation: 'myth', name: '👹 BOSS: EL POMBERO (Nattens Väktare)', x: 615, y: 432, hp: 220, maxHp: 220, pose: 'idle', poseTimer: 0, aiCooldown: 0.65, facing: -1, injuries: this.freshInjuries() };
+            return { type: 'pombero', nation: 'myth', name: Txt('👹 BOSS: EL POMBERO (Nattens Väktare)'), x: 615, y: 432, hp: 220, maxHp: 220, pose: 'idle', poseTimer: 0, aiCooldown: 0.65, facing: -1, injuries: this.freshInjuries() };
         }
     },
 
@@ -145,7 +145,7 @@ Object.assign(window.EliteMelee, {
     },
 
     triggerConquistadorGutRipDemo: function() {
-        this.enemy.type = 'skeleton'; this.enemy.name = 'Odöd Spansk Conquistador';
+        this.enemy.type = 'skeleton'; this.enemy.name = Txt('Odöd Spansk Conquistador');
         this.hero.x = this.enemy.x - 115; this.hero.hp = 1;
         this.executeEnemyFatalitySequence();
     },

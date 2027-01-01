@@ -52,12 +52,12 @@ var SAGA = {
   logn: function (st, vidare) {
     var Lg = C.LOGN, N = { rummet: { plats: 'radrum', vid: function (S) { S.dosa = false; S.ratt = 0; S.varv = -1; }, text: T(Lg.rummet.text.slice(2)), val: Lg.rummet.val } };
     Lg.varv.forEach(function (V, i) {
-      function peka() { return ['X', 'Y', 'Z'].map(function (k) { return { t: 'Det är ' + Lg.namn[k] + ' som ljuger', gor: function (S) { S.pekad = k; if (k === V.ljuger) S.ratt++; if (i === 2) S.dosa = true; }, till: 'f' + i }; }); }
+      function peka() { return ['X', 'Y', 'Z'].map(function (k) { return { t: Txt('Det är {0} som ljuger', Lg.namn[k]), gor: function (S) { S.pekad = k; if (k === V.ljuger) S.ratt++; if (i === 2) S.dosa = true; }, till: 'f' + i }; }); }
       N['v' + i] = { plats: 'radrum', vid: function (S) { S.varv = i; if (i === 0) { S.ratt = 0; S.dosa = false; } }, text: T([V.lage[0]].concat(V.vet ? [V.vet] : [], V.lage.slice(1))), val: V.fraga ? [{ t: V.fraga + ' ›', gron: true, till: 's' + i }] : peka };
       if (V.fraga) N['s' + i] = { plats: 'radrum', text: T(V.svar), val: peka };
-      N['f' + i] = { plats: 'radrum', text: function (S) { return T(S.pekad === V.ljuger ? V.ratt : V.fel[S.pekad]); }, val: [{ t: i < Lg.varv.length - 1 ? 'Nästa varv ›' : 'Vidare ›', till: i < Lg.varv.length - 1 ? 'v' + (i + 1) : 'omdome' }] };
+      N['f' + i] = { plats: 'radrum', text: function (S) { return T(S.pekad === V.ljuger ? V.ratt : V.fel[S.pekad]); }, val: [{ t: i < Lg.varv.length - 1 ? Txt('Nästa varv ›') : Txt('Vidare ›'), till: i < Lg.varv.length - 1 ? 'v' + (i + 1) : 'omdome' }] };
     });
-    N.omdome = { plats: 'radrum', vid: function (S) { st.res.logn = S.ratt; S.varv = -1; ovad('logn'); }, text: function (S) { return T(Lg.slut[S.ratt === Lg.varv.length ? 'alla' : S.ratt ? 'nagon' : 'ingen'].concat([Lg.slut.rad, Lg.slut.sist])); }, val: [vidare('Tacka dem ›')] };
+    N.omdome = { plats: 'radrum', vid: function (S) { st.res.logn = S.ratt; S.varv = -1; ovad('logn'); }, text: function (S) { return T(Lg.slut[S.ratt === Lg.varv.length ? 'alla' : S.ratt ? 'nagon' : 'ingen'].concat([Lg.slut.rad, Lg.slut.sist])); }, val: [vidare(Txt('Tacka dem ›'))] };
     return { start: 'rummet', noder: N };
   },
   trappan: function (st, vidare) { return { start: 'trappan', noder: { trappan: { plats: 'moneda', vid: function (S) { S.min = 'glad'; }, text: T(C.KALLARE.trappan.text.slice(3)), val: [vidare('Gå ner i källaren ›')] } } }; },
@@ -166,7 +166,7 @@ Mo.spel.chile = function (opt) {
     // platsen följer noden, och ljudet följer platsen
     Object.keys(d.noder).forEach(function (id) { var n = d.noder[id], vid0 = n.vid; n.vid = function (S, Mx) { if (n.plats && n.plats !== S.plats) { S.plats = n.plats; S.tPlats = Mx.t; var l = LJUD[n.plats] || [0, 0]; Mx.ljud.styrka('vind', l[0], 0.8); Mx.ljud.styrka('hav', l[1], 0.8); } if (vid0) vid0(S, Mx); }; });
     var def = Mo.Saga({ id: 'chile', titel: C.TITEL, intro: C.INTRO, hjalp: C.HJALP, noder: d.noder, start: d.start,
-      vem: function (t) { return { P: 'Presidenten', X: 'Lagos, i grönt', Y: 'Machuca, i mitten', Z: 'Señora Recabarren', G: 'Gómez', B: 'Bloom', R: 'Rojas', V: 'Villalba', K: 'Takeda' }[VEM[t]] || ''; },
+      vem: function (t) { return { P: Txt('Presidenten'), X: Txt('Lagos, i grönt'), Y: Txt('Machuca, i mitten'), Z: 'Señora Recabarren', G: 'Gómez', B: 'Bloom', R: 'Rojas', V: 'Villalba', K: 'Takeda' }[VEM[t]] || ''; },
       rad: function (S) { return S.rubrik ? S.rubrik[0] + ' · ' + S.rubrik[1] : rad; },
       init: function (S, Mx) {
         S.plats = null; S.tPlats = null; S.min = 'glad'; S.poang = 0; S.rack = null; S.hem = false;

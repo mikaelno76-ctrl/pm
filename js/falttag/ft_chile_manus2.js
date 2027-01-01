@@ -57,54 +57,54 @@ C.STYRKAN = {
 // Tre varv. I varje varv ljuger en av de tre (ljuger), och den som ljög förklarar efteråt hur det hördes.
 C.LOGN = {
   rummet: { text: [
-    'Tåget går först i morgon. Presidenten ser på klockan och sedan på dig, som en man som just har fått en idé.',
-    'P: – Ni svarade bra på mina frågor. Men jag talade sanning hela tiden, och det gör nästan ingen ni kommer att möta.',
-    'Han öppnar dörren till ett sidorum. Tre personer sitter vid ett bord med en kortlek.',
-    'P: – Mina rådgivare. Lagos var ficktjuv i Valparaíso. Machuca sålde samma silvergruva fyra gånger. Señora Recabarren förde tullens böcker i två exemplar. Jag anställde dem för att de vet hur folk ljuger.',
-    'P: – I går försvann min snusdosa från skrivbordet, och i dag låg den där igen. En av dem tog den, för att jag bad om det. Alla tre ska säga var de var. Två talar sanning.'],
-    val: [{ t: 'Sätt dig vid bordet ›', till: 'v0' }] },
+    Txt('Tåget går först i morgon. Presidenten ser på klockan och sedan på dig, som en man som just har fått en idé.'),
+    Txt('P: – Ni svarade bra på mina frågor. Men jag talade sanning hela tiden, och det gör nästan ingen ni kommer att möta.'),
+    Txt('Han öppnar dörren till ett sidorum. Tre personer sitter vid ett bord med en kortlek.'),
+    Txt('P: – Mina rådgivare. Lagos var ficktjuv i Valparaíso. Machuca sålde samma silvergruva fyra gånger. Señora Recabarren förde tullens böcker i två exemplar. Jag anställde dem för att de vet hur folk ljuger.'),
+    Txt('P: – I går försvann min snusdosa från skrivbordet, och i dag låg den där igen. En av dem tog den, för att jag bad om det. Alla tre ska säga var de var. Två talar sanning.')],
+    val: [{ t: Txt('Sätt dig vid bordet ›'), till: 'v0' }] },
   varv: [
-    { ljuger: 'X', vet: 'Det här vet du säkert: det regnade över Santiago hela gårdagen.', lage: [
-      'Första varvet. Du får inte fråga något. Lyssna, och se på dem.',
-      'X: – Jag satt på trappan till katedralen och läste tidningen i solen. Vakten där såg mig, så honom kan ni fråga.',
-      'Lagos ser dig rakt i ögonen medan han talar, och han ler lite.',
-      'Y: – Jag var ... på Café del Comercio. Eller, först hos skräddaren. Nej, det var i förrgår. På kaféet var jag.',
-      'Machuca torkar sig i pannan och ser ner i bordet.',
-      'Z: – Jag var i tullkammarens arkiv med två skrivare. Vi gick igenom mars månad.'],
-      ratt: ['X: – Rätt. Och ni gick inte på ögonen. Alla tror att den som ljuger tittar bort, och därför har varje tjuv lärt sig att se folk i ögonen och le.',
-        'X: – Machuca svettas när han beställer kaffe. Det betyder ingenting. Jag föll på solen. Det regnade hela dagen, och det hade ni kunnat slå upp.'],
-      fel: { Y: ['Y: – Jag? Jag svettas alltid. Jag svettas när jag beställer kaffe.', 'X: – Det var jag. Ni gick på att han såg skyldig ut, och på att jag såg er i ögonen. Det lär sig varje tjuv första året.', 'X: – Lyssna i stället efter det som går att slå upp. Jag satt i solen, sade jag. Det regnade hela dagen.'],
-        Z: ['Z: – Två skrivare såg mig hela eftermiddagen. Gå och fråga dem.', 'X: – Det var jag. Hon lät kall, men hon gav er något som går att kontrollera. Jag gav er en vakt, ett leende och solsken. Det regnade hela dagen.'] } },
-    { ljuger: 'Y', fraga: 'Be dem berätta det en gång till, från slutet', lage: [
-      'Andra varvet, och nu ljuger någon annan. Det gäller i morse, och den här gången får du ställa en fråga till alla tre.',
-      'X: – Jag åt frukost och gick hit. Jag stannade någonstans på vägen. Hos barberaren, tror jag. Det var kö.',
-      'Y: – Jag steg upp klockan sex, drack en kopp choklad med två skorpor, gick nedför Calle Ahumada på vänster sida, hälsade på en präst i brun kåpa och var här tio minuter i åtta.',
-      'Z: – Jag kom sent. Min syster är sjuk. Vilken väg jag gick minns jag inte.'],
+    { ljuger: 'X', vet: Txt('Det här vet du säkert: det regnade över Santiago hela gårdagen.'), lage: [
+      Txt('Första varvet. Du får inte fråga något. Lyssna, och se på dem.'),
+      Txt('X: – Jag satt på trappan till katedralen och läste tidningen i solen. Vakten där såg mig, så honom kan ni fråga.'),
+      Txt('Lagos ser dig rakt i ögonen medan han talar, och han ler lite.'),
+      Txt('Y: – Jag var ... på Café del Comercio. Eller, först hos skräddaren. Nej, det var i förrgår. På kaféet var jag.'),
+      Txt('Machuca torkar sig i pannan och ser ner i bordet.'),
+      Txt('Z: – Jag var i tullkammarens arkiv med två skrivare. Vi gick igenom mars månad.')],
+      ratt: [Txt('X: – Rätt. Och ni gick inte på ögonen. Alla tror att den som ljuger tittar bort, och därför har varje tjuv lärt sig att se folk i ögonen och le.'),
+        Txt('X: – Machuca svettas när han beställer kaffe. Det betyder ingenting. Jag föll på solen. Det regnade hela dagen, och det hade ni kunnat slå upp.')],
+      fel: { Y: [Txt('Y: – Jag? Jag svettas alltid. Jag svettas när jag beställer kaffe.'), Txt('X: – Det var jag. Ni gick på att han såg skyldig ut, och på att jag såg er i ögonen. Det lär sig varje tjuv första året.'), Txt('X: – Lyssna i stället efter det som går att slå upp. Jag satt i solen, sade jag. Det regnade hela dagen.')],
+        Z: [Txt('Z: – Två skrivare såg mig hela eftermiddagen. Gå och fråga dem.'), Txt('X: – Det var jag. Hon lät kall, men hon gav er något som går att kontrollera. Jag gav er en vakt, ett leende och solsken. Det regnade hela dagen.')] } },
+    { ljuger: 'Y', fraga: Txt('Be dem berätta det en gång till, från slutet'), lage: [
+      Txt('Andra varvet, och nu ljuger någon annan. Det gäller i morse, och den här gången får du ställa en fråga till alla tre.'),
+      Txt('X: – Jag åt frukost och gick hit. Jag stannade någonstans på vägen. Hos barberaren, tror jag. Det var kö.'),
+      Txt('Y: – Jag steg upp klockan sex, drack en kopp choklad med två skorpor, gick nedför Calle Ahumada på vänster sida, hälsade på en präst i brun kåpa och var här tio minuter i åtta.'),
+      Txt('Z: – Jag kom sent. Min syster är sjuk. Vilken väg jag gick minns jag inte.')],
       svar: [
-      'X: – Från slutet? Jag kom hit. Före det barberaren, och det var kö. Före det frukost. Ägg, tror jag.',
-      'Y: – Jag steg upp klockan sex, drack en kopp choklad med ... Från slutet, ja. Tio i åtta var jag här. Och före det ... steg jag upp klockan sex.',
-      'Z: – Jag kom sent. Före det satt jag hos min syster. Mer var det inte.'],
-      ratt: ['Y: – Rätt, och det var bakvägen som fällde mig. Den som har varit med om något har ett minne att gå omkring i, åt vilket håll som helst. Jag hade en ramsa, och den går bara framåt.',
-        'Y: – Och två skorpor. Den som talar sanning minns inte skorporna. Sanningen har hål i sig. En lögn är färdigövad.'],
-      fel: { X: ['X: – Jag vet inte ens om det var ägg. Det är så ett minne ser ut.', 'Y: – Det var jag. Hans berättelse hade hål, och det har sanningen alltid. Min var färdigövad: klockslag, skorpor och en präst i brun kåpa. Och baklänges kunde jag den inte.'],
-        Z: ['Z: – Jag sade nästan ingenting. Det gör den som inte har något att dölja.', 'Y: – Det var jag. Hon mindes lite och stod för det. Jag mindes allt, i ordning, och baklänges kunde jag det inte.'] } },
+      Txt('X: – Från slutet? Jag kom hit. Före det barberaren, och det var kö. Före det frukost. Ägg, tror jag.'),
+      Txt('Y: – Jag steg upp klockan sex, drack en kopp choklad med ... Från slutet, ja. Tio i åtta var jag här. Och före det ... steg jag upp klockan sex.'),
+      Txt('Z: – Jag kom sent. Före det satt jag hos min syster. Mer var det inte.')],
+      ratt: [Txt('Y: – Rätt, och det var bakvägen som fällde mig. Den som har varit med om något har ett minne att gå omkring i, åt vilket håll som helst. Jag hade en ramsa, och den går bara framåt.'),
+        Txt('Y: – Och två skorpor. Den som talar sanning minns inte skorporna. Sanningen har hål i sig. En lögn är färdigövad.')],
+      fel: { X: [Txt('X: – Jag vet inte ens om det var ägg. Det är så ett minne ser ut.'), Txt('Y: – Det var jag. Hans berättelse hade hål, och det har sanningen alltid. Min var färdigövad: klockslag, skorpor och en präst i brun kåpa. Och baklänges kunde jag den inte.')],
+        Z: [Txt('Z: – Jag sade nästan ingenting. Det gör den som inte har något att dölja.'), Txt('Y: – Det var jag. Hon mindes lite och stod för det. Jag mindes allt, i ordning, och baklänges kunde jag det inte.')] } },
     { ljuger: 'Z', lage: [
-      'Tredje varvet. En enda fråga, rakt ut: tog ni presidentens snusdosa?',
-      'X: – Nej. Och hade jag gjort det hade ingen märkt att den var borta.',
-      'Y: – Nej! Nej, nej. Jag rör ingenting här inne. Jag vågar knappt låna en penna.',
-      'Z: – Jag har fört den här republikens böcker i sex år utan en anmärkning. Frågar ni verkligen mig det?'],
-      ratt: ['Señora Recabarren skjuter snusdosan över bordet.', 'Z: – Rätt. Jag sade aldrig nej. Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.',
-        'Z: – Den som inte har gjort det säger nej först. Förnärmad blir han sedan.'],
-      fel: { X: ['X: – Jag skröt, men jag sade nej först.', 'Señora Recabarren skjuter snusdosan över bordet.', 'Z: – Det var jag. Hörde ni att jag aldrig svarade? Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.'],
-        Y: ['Y: – Jag sade nej tre gånger!', 'Señora Recabarren skjuter snusdosan över bordet.', 'Z: – Det var jag. Han var rädd, men han svarade. Jag svarade inte alls. Jag frågade tillbaka.'] } }
+      Txt('Tredje varvet. En enda fråga, rakt ut: tog ni presidentens snusdosa?'),
+      Txt('X: – Nej. Och hade jag gjort det hade ingen märkt att den var borta.'),
+      Txt('Y: – Nej! Nej, nej. Jag rör ingenting här inne. Jag vågar knappt låna en penna.'),
+      Txt('Z: – Jag har fört den här republikens böcker i sex år utan en anmärkning. Frågar ni verkligen mig det?')],
+      ratt: [Txt('Señora Recabarren skjuter snusdosan över bordet.'), Txt('Z: – Rätt. Jag sade aldrig nej. Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.'),
+        Txt('Z: – Den som inte har gjort det säger nej först. Förnärmad blir han sedan.')],
+      fel: { X: [Txt('X: – Jag skröt, men jag sade nej först.'), Txt('Señora Recabarren skjuter snusdosan över bordet.'), Txt('Z: – Det var jag. Hörde ni att jag aldrig svarade? Jag blev förnärmad i stället, och då brukar folk be om ursäkt och gå vidare.')],
+        Y: [Txt('Y: – Jag sade nej tre gånger!'), Txt('Señora Recabarren skjuter snusdosan över bordet.'), Txt('Z: – Det var jag. Han var rädd, men han svarade. Jag svarade inte alls. Jag frågade tillbaka.')] } }
   ],
-  namn: { X: 'Lagos', Y: 'Machuca', Z: 'Señora Recabarren' },
+  namn: { X: Txt('Lagos'), Y: Txt('Machuca'), Z: 'Señora Recabarren' },
   slut: {
-    alla: ['P: – Tre av tre. Dem brukar det ta en vecka att genomskåda, och då har de redan sålt mig något.'],
-    nagon: ['P: – Inte illa. Mig lurade de i ett halvår, och då har jag ändå varit sändebud i tre länder.'],
-    ingen: ['Presidenten skrattar så att han får sätta sig.', 'P: – Ni är en ärlig människa, och det är det enda fel jag har hittat hos er. Tur att de förklarade efteråt.'],
-    rad: 'P: – Tre saker att ta med sig. Lita inte på ögonen, lyssna efter det som går att slå upp. Sanningen har hål, och en lögn är färdigövad. Och den som inte svarar nej har redan svarat.',
-    sist: 'P: – Inget av det är säkert. Det är bara bättre än att stirra folk i ögonen. Och de ni möter förklarar ingenting efteråt.' }
+    alla: [Txt('P: – Tre av tre. Dem brukar det ta en vecka att genomskåda, och då har de redan sålt mig något.')],
+    nagon: [Txt('P: – Inte illa. Mig lurade de i ett halvår, och då har jag ändå varit sändebud i tre länder.')],
+    ingen: [Txt('Presidenten skrattar så att han får sätta sig.'), Txt('P: – Ni är en ärlig människa, och det är det enda fel jag har hittat hos er. Tur att de förklarade efteråt.')],
+    rad: Txt('P: – Tre saker att ta med sig. Lita inte på ögonen, lyssna efter det som går att slå upp. Sanningen har hål, och en lögn är färdigövad. Och den som inte svarar nej har redan svarat.'),
+    sist: Txt('P: – Inget av det är säkert. Det är bara bättre än att stirra folk i ögonen. Och de ni möter förklarar ingenting efteråt.') }
 };
 
 // ═════════ Myntvalven under La Moneda ═════════

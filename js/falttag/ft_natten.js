@@ -11,8 +11,8 @@ var FT = window.FT, Mo = FT.Mo, U = Mo.U;
 
 function brott(S, vad) { if (S.brott.indexOf(vad) < 0) S.brott.push(vad); }
 function gavor(S) { return ['tobak', 'cana', 'honung'].filter(function (g) { return S[g]; }); }
-var GNAMN = { tobak: 'tobaken', cana: 'kalebassen med caña', honung: 'honungen' };
-function rakna(l) { return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1]; }
+var GNAMN = { tobak: Txt('tobaken'), cana: Txt('kalebassen med caña'), honung: Txt('honungen') };
+function rakna(l) { return l.length === 1 ? l[0] : Txt('{0} och {1}', l.slice(0, -1).join(', '), l[l.length - 1]); }
 function vissla(M, S, sida) { S.vis = { sida: sida, t: 0 }; M.ljud.ton(760, 560, 1.5, 'sine', 0.07, 0, 0.25); M.ljud.ton(764, 566, 1.5, 'sine', 0.03, 0.02, 0.25); }
 function steg_(M, n) { for (var i = 0; i < n; i++) M.ljud.brus(0.09, 160, 0.8, 0.16, i * 0.42, 'lowpass'); }
 function ga(S, hur) { S.gang += hur == null ? 1 : hur; }
@@ -20,117 +20,117 @@ function ga(S, hur) { S.gang += hur == null ? 1 : hur; }
 var NODER = {
   bryn: {
     vid: function (S) { S.plats = 'bryn'; },
-    text: function (S) { return ['Skogen börjar där lägrets sista eld slutar lysa. Korpral Ayala stannar vid brynet. Han tänker inte gå ett steg till, och han skäms inte för det.',
-      '– Patrullen var fyra man, säger han. Sergeant Benítez och tre pojkar från Caazapá. De skulle hämta ved.',
-      'En gammal soldat räcker dig lyktan. – Tre saker, teniente. Svara aldrig när det visslar. Säg aldrig hans namn efter mörkrets inbrott. Och den som tar något ur skogen lämnar något kvar.',
-      S.tobak ? 'Tobakspungen från Entre Ríos ligger redan i rockfickan. Du har en hand fri till en sak till.' : 'Du har lyktan i ena handen. Den andra är fri till en enda sak.']; },
+    text: function (S) { return [Txt('Skogen börjar där lägrets sista eld slutar lysa. Korpral Ayala stannar vid brynet. Han tänker inte gå ett steg till, och han skäms inte för det.'),
+      Txt('– Patrullen var fyra man, säger han. Sergeant Benítez och tre pojkar från Caazapá. De skulle hämta ved.'),
+      Txt('En gammal soldat räcker dig lyktan. – Tre saker, teniente. Svara aldrig när det visslar. Säg aldrig hans namn efter mörkrets inbrott. Och den som tar något ur skogen lämnar något kvar.'),
+      S.tobak ? Txt('Tobakspungen från Entre Ríos ligger redan i rockfickan. Du har en hand fri till en sak till.') : Txt('Du har lyktan i ena handen. Den andra är fri till en enda sak.')]; },
     val: function (S) { return [
-      S.tobak ? { t: 'En kalebass caña', liten: 'De gamla säger att han tycker om det.', gor: function (S) { S.cana = true; }, till: 'in' } : { t: 'Tobak och en kalebass caña', liten: 'De gamla säger att han tycker om det.', gor: function (S) { S.tobak = true; S.cana = true; }, till: 'in' },
-      { t: 'En flaska lampolja', liten: 'Lyktan räcker längre.', gor: function (S) { S.olja = 1.5; }, till: 'in' },
-      { t: 'Geväret', liten: 'Mot det som finns i skogen.', gor: function (S) { S.gevar = true; }, till: 'in' }]; }
+      S.tobak ? { t: Txt('En kalebass caña'), liten: Txt('De gamla säger att han tycker om det.'), gor: function (S) { S.cana = true; }, till: 'in' } : { t: Txt('Tobak och en kalebass caña'), liten: Txt('De gamla säger att han tycker om det.'), gor: function (S) { S.tobak = true; S.cana = true; }, till: 'in' },
+      { t: Txt('En flaska lampolja'), liten: Txt('Lyktan räcker längre.'), gor: function (S) { S.olja = 1.5; }, till: 'in' },
+      { t: Txt('Geväret'), liten: Txt('Mot det som finns i skogen.'), gor: function (S) { S.gevar = true; }, till: 'in' }]; }
   },
   'in': {
     vid: function (S, M) { S.plats = 'skog'; ga(S, 2); steg_(M, 4); S.syrsor = 1; S.visVid = 2; S.visSida = -1; },
-    text: ['Du går in. Efter tjugo steg syns inte elden längre. Efter fyrtio hörs den inte.', 'Lyktan räcker tre steg åt varje håll. Utanför finns stammar, och mellan stammarna något som är svartare än natten.',
-      'Då kommer den. En vissling, lång och låg, från vänster. Den låter inte som en fågel, och inte som en människa som vill låta som en fågel.'],
-    val: [{ t: 'Gå mot visslingen', till: 'mot1' }, { t: 'Gå åt andra hållet', till: 'bort1' }, { t: 'Stå still och lyssna', till: 'lyssna' }]
+    text: [Txt('Du går in. Efter tjugo steg syns inte elden längre. Efter fyrtio hörs den inte.'), Txt('Lyktan räcker tre steg åt varje håll. Utanför finns stammar, och mellan stammarna något som är svartare än natten.'),
+      Txt('Då kommer den. En vissling, lång och låg, från vänster. Den låter inte som en fågel, och inte som en människa som vill låta som en fågel.')],
+    val: [{ t: Txt('Gå mot visslingen'), till: 'mot1' }, { t: Txt('Gå åt andra hållet'), till: 'bort1' }, { t: Txt('Stå still och lyssna'), till: 'lyssna' }]
   },
   lyssna: {
     vid: function (S) { S.ledtrad = true; S.tyst = 0.6; },
-    text: function (S) { return [S.vilse ? 'Du tvingar dig att stå still tills ditt eget hjärta har lugnat sig. Lyktan sjunger svagt. Runt omkring filar syrsorna, tusentals, överallt.' : 'Du står still. Lyktan sjunger svagt. Runt omkring dig filar syrsorna, tusentals, överallt.',
-      'Överallt utom rakt fram, lite åt höger. Där är det tyst, som runt en sten i en bäck.']; },
-    val: [{ t: 'Gå mot tystnaden', till: 'mossan' }, { t: 'Gå mot visslingen', till: 'mot1', om: function (S) { return S.vilse < 2; } }]
+    text: function (S) { return [S.vilse ? Txt('Du tvingar dig att stå still tills ditt eget hjärta har lugnat sig. Lyktan sjunger svagt. Runt omkring filar syrsorna, tusentals, överallt.') : Txt('Du står still. Lyktan sjunger svagt. Runt omkring dig filar syrsorna, tusentals, överallt.'),
+      Txt('Överallt utom rakt fram, lite åt höger. Där är det tyst, som runt en sten i en bäck.')]; },
+    val: [{ t: Txt('Gå mot tystnaden'), till: 'mossan' }, { t: Txt('Gå mot visslingen'), till: 'mot1', om: function (S) { return S.vilse < 2; } }]
   },
   mot1: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.18; ga(S, 3); steg_(M, 5); S.visVid = 0; S.visSida = -1; },
-    text: ['Du går mot ljudet. Det flyttar sig lika fort som du, alltid lika långt bort, alltid lite till vänster.', 'Efter en stund känner du igen ett träd med en kluven gren. Du har gått förbi det förut. Två gånger.'],
-    val: [{ t: 'Stanna och lyssna', till: 'lyssna' }, { t: 'Fortsätt efter visslingen', till: 'mot2' }]
+    text: [Txt('Du går mot ljudet. Det flyttar sig lika fort som du, alltid lika långt bort, alltid lite till vänster.'), Txt('Efter en stund känner du igen ett träd med en kluven gren. Du har gått förbi det förut. Två gånger.')],
+    val: [{ t: Txt('Stanna och lyssna'), till: 'lyssna' }, { t: Txt('Fortsätt efter visslingen'), till: 'mot2' }]
   },
   mot2: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.22; S.plats = 'trask'; ga(S, 3); steg_(M, 5); S.visVid = 0; S.visSida = 1; },
-    text: ['Marken blir mjuk. Lyktan speglar sig i svart vatten mellan rötterna, och visslingen kommer nu från andra sidan träsket, glad, nästan som en visa.', 'Det är då du förstår att den aldrig har tänkt låta sig hittas. Den leder.'],
-    val: [{ t: 'Vänd om, och lyssna efter något annat än visslingen', till: 'lyssna' }]
+    text: [Txt('Marken blir mjuk. Lyktan speglar sig i svart vatten mellan rötterna, och visslingen kommer nu från andra sidan träsket, glad, nästan som en visa.'), Txt('Det är då du förstår att den aldrig har tänkt låta sig hittas. Den leder.')],
+    val: [{ t: Txt('Vänd om, och lyssna efter något annat än visslingen'), till: 'lyssna' }]
   },
   bort1: {
     vid: function (S, M) { ga(S, 2); steg_(M, 4); M.ljud.brus(0.09, 160, 0.8, 0.2, 2.3, 'lowpass'); S.syrsor = 1; },
-    text: ['Du vänder ryggen åt ljudet och går. Tre steg, fyra. Visslingen tystnar.', 'När du stannar tar något ett steg till bakom dig.', 'Du vänder dig om med lyktan. Stammar. En ormbunke som rör sig, fast det inte blåser.'],
-    val: [{ t: 'Stå still och lyssna', till: 'lyssna' }, { t: 'Ropa: vem där?', till: 'ropa' }, { t: 'Gå vidare, fortare', till: 'mot1' }]
+    text: [Txt('Du vänder ryggen åt ljudet och går. Tre steg, fyra. Visslingen tystnar.'), Txt('När du stannar tar något ett steg till bakom dig.'), Txt('Du vänder dig om med lyktan. Stammar. En ormbunke som rör sig, fast det inte blåser.')],
+    val: [{ t: Txt('Stå still och lyssna'), till: 'lyssna' }, { t: Txt('Ropa: vem där?'), till: 'ropa' }, { t: Txt('Gå vidare, fortare'), till: 'mot1' }]
   },
   ropa: {
     vid: function (S, M) { S.syrsor = 0; M.ljud.ton(190, 150, 0.5, 'triangle', 0.05, 2.6); },
-    text: ['– Vem där? Din röst låter liten. Skogen svarar inte.', 'Sedan, mycket nära, säger någon samma sak. Vem där. Det är din egen röst, tonfallet också. Men den kommer nerifrån, i knähöjd.'],
-    val: [{ t: 'Stå alldeles still och lyssna', till: 'lyssna' }]
+    text: [Txt('– Vem där? Din röst låter liten. Skogen svarar inte.'), Txt('Sedan, mycket nära, säger någon samma sak. Vem där. Det är din egen röst, tonfallet också. Men den kommer nerifrån, i knähöjd.')],
+    val: [{ t: Txt('Stå alldeles still och lyssna'), till: 'lyssna' }]
   },
   mossan: {
     vid: function (S, M) { S.plats = 'mossan'; S.tyst = 1; S.syrsor = 0.15; ga(S, 2); steg_(M, 4); S.visVid = 2; S.visSida = 0; },
-    text: ['I tystnaden hittar du det första. En soldatmössa hänger på en gren i ögonhöjd. Den är inte tappad. Någon har hängt den där.', 'Under den, på marken, ligger en tändsticksask och en halvrökt cigarr, prydligt bredvid varandra.',
-      'Visslingen kommer tillbaka, bakom dig nu, och närmare. Den slutar på en ton som låter som en fråga.'],
-    val: [{ t: 'Vissla tillbaka', till: 'visslat' }, { t: 'Gå vidare utan att röra något', till: 'rosten' }, { t: 'Ta mössan med dig till pojken som äger den', gor: function (S) { S.mossa = true; }, till: 'rosten' }]
+    text: [Txt('I tystnaden hittar du det första. En soldatmössa hänger på en gren i ögonhöjd. Den är inte tappad. Någon har hängt den där.'), Txt('Under den, på marken, ligger en tändsticksask och en halvrökt cigarr, prydligt bredvid varandra.'),
+      Txt('Visslingen kommer tillbaka, bakom dig nu, och närmare. Den slutar på en ton som låter som en fråga.')],
+    val: [{ t: Txt('Vissla tillbaka'), till: 'visslat' }, { t: Txt('Gå vidare utan att röra något'), till: 'rosten' }, { t: Txt('Ta mössan med dig till pojken som äger den'), gor: function (S) { S.mossa = true; }, till: 'rosten' }]
   },
   visslat: {
     vid: function (S, M) { brott(S, 'vissla'); S.syrsor = 0; S.hand = true; M.ljud.ton(700, 540, 1.1, 'sine', 0.06, 0, 0.2); [0, 0.13, 0.26, 0.39].forEach(function (d, i) { M.ljud.ton(520 - i * 50, 470 - i * 50, 0.11, 'triangle', 0.05, 4.2 + d); }); },
-    text: ['Du spetsar läpparna och svarar, samma ton. Det går av sig självt, som att nicka åt någon som hälsar.', 'Det blir tyst. Syrsorna, lövverket, din egen lykta. Allt.',
-      'Sedan skrattar någon till, lågt och förtjust, alldeles bakom din vänstra axel. När du snurrar runt står där ingen. Men lyktglaset har fått ett litet handavtryck i soten, inte större än ett barns.'],
-    val: [{ t: 'Gå vidare', till: 'rosten' }]
+    text: [Txt('Du spetsar läpparna och svarar, samma ton. Det går av sig självt, som att nicka åt någon som hälsar.'), Txt('Det blir tyst. Syrsorna, lövverket, din egen lykta. Allt.'),
+      Txt('Sedan skrattar någon till, lågt och förtjust, alldeles bakom din vänstra axel. När du snurrar runt står där ingen. Men lyktglaset har fått ett litet handavtryck i soten, inte större än ett barns.')],
+    val: [{ t: Txt('Gå vidare'), till: 'rosten' }]
   },
   rosten: {
     vid: function (S, M) { S.plats = 'gevar'; ga(S, 2); steg_(M, 4); S.syrsor = 0.15; },
-    text: function (S) { return [(S.mossa ? 'Du stoppar mössan innanför rocken. ' : '') + 'Längre in hänger ett gevär i sin rem på en kvist. Sedan ett till. De är putsade.',
-      '– Teniente. Rösten kommer från vänster, där marken sluttar mot träsket. Det är sergeant Benítez, du känner igen det hesa stället i rösten. – Teniente, hitåt. Vi är här allihop.']; },
-    val: [{ t: 'Gå mot rösten', till: 'trask' }, { t: 'Fråga: vad heter din mor, sergeant?', till: 'mor' }, { t: 'Säg ingenting. Gå dit där syrsorna tiger', om: function (S) { return S.ledtrad; }, till: 'bitradet' }]
+    text: function (S) { return [Txt('{0}Längre in hänger ett gevär i sin rem på en kvist. Sedan ett till. De är putsade.', S.mossa ? Txt('Du stoppar mössan innanför rocken. ') : ''),
+      Txt('– Teniente. Rösten kommer från vänster, där marken sluttar mot träsket. Det är sergeant Benítez, du känner igen det hesa stället i rösten. – Teniente, hitåt. Vi är här allihop.')]; },
+    val: [{ t: Txt('Gå mot rösten'), till: 'trask' }, { t: Txt('Fråga: vad heter din mor, sergeant?'), till: 'mor' }, { t: Txt('Säg ingenting. Gå dit där syrsorna tiger'), om: function (S) { return S.ledtrad; }, till: 'bitradet' }]
   },
   mor: {
-    text: ['– Vad heter din mor, sergeant?', 'Det dröjer. – Teniente, hitåt, säger rösten igen, precis likadant. Samma hesa ställe i samma ord, som en papegoja som bara har lärt sig en mening.', 'Du går inte dit.'],
-    val: [{ t: 'Gå dit där syrsorna tiger', gor: function (S) { S.ledtrad = true; S.klok = true; }, till: 'bitradet' }]
+    text: [Txt('– Vad heter din mor, sergeant?'), Txt('Det dröjer. – Teniente, hitåt, säger rösten igen, precis likadant. Samma hesa ställe i samma ord, som en papegoja som bara har lärt sig en mening.'), Txt('Du går inte dit.')],
+    val: [{ t: Txt('Gå dit där syrsorna tiger'), gor: function (S) { S.ledtrad = true; S.klok = true; }, till: 'bitradet' }]
   },
   trask: {
     vid: function (S, M) { S.vilse++; S.olja -= 0.3; S.plats = 'trask'; ga(S, 3); M.ljud.plask(0.7); M.ljud.plask(0.5); },
-    text: ['Du går mot rösten. Efter tio steg står du i vatten till knäna, och lyktan visar bara sitt eget sken i ytan. – Hitåt, säger sergeanten, från ett ställe där ingen kan stå.', 'Det tar lång tid att ta sig upp igen. Oljan räcker inte hur länge som helst.'],
-    val: [{ t: 'Gå tillbaka, dit där syrsorna tiger', gor: function (S) { S.ledtrad = true; }, till: 'bitradet' }]
+    text: [Txt('Du går mot rösten. Efter tio steg står du i vatten till knäna, och lyktan visar bara sitt eget sken i ytan. – Hitåt, säger sergeanten, från ett ställe där ingen kan stå.'), Txt('Det tar lång tid att ta sig upp igen. Oljan räcker inte hur länge som helst.')],
+    val: [{ t: Txt('Gå tillbaka, dit där syrsorna tiger'), gor: function (S) { S.ledtrad = true; }, till: 'bitradet' }]
   },
   bitradet: {
     vid: function (S, M) { S.plats = 'bi'; ga(S, 2); steg_(M, 4); S.syrsor = 0.1; M.ljud.slinga('bin', 210, 6); M.ljud.styrka('bin', 0.03, 1.5); },
-    text: ['Fyra par kängor står på rad vid en stor stam, med tårna åt samma håll. Snörena är knutna.', 'Det luktar sött. Högt upp i stammen surrar ett bisamhälle i sömnen, och ur en spricka i barken har honung runnit och stelnat som bärnsten.'],
-    val: [{ t: 'Ta en bit honung, och lämna något i stället', liten: 'En mässingsknapp ur uniformen.', gor: function (S) { S.honung = true; S.bytt = true; }, till: 'glantan' },
-      { t: 'Ta en bit honung', gor: function (S) { S.honung = true; brott(S, 'tog'); }, till: 'glantan' }, { t: 'Låt den vara', till: 'glantan' }]
+    text: [Txt('Fyra par kängor står på rad vid en stor stam, med tårna åt samma håll. Snörena är knutna.'), Txt('Det luktar sött. Högt upp i stammen surrar ett bisamhälle i sömnen, och ur en spricka i barken har honung runnit och stelnat som bärnsten.')],
+    val: [{ t: Txt('Ta en bit honung, och lämna något i stället'), liten: Txt('En mässingsknapp ur uniformen.'), gor: function (S) { S.honung = true; S.bytt = true; }, till: 'glantan' },
+      { t: Txt('Ta en bit honung'), gor: function (S) { S.honung = true; brott(S, 'tog'); }, till: 'glantan' }, { t: Txt('Låt den vara'), till: 'glantan' }]
   },
   glantan: {
     vid: function (S, M) { S.plats = 'glanta'; ga(S, 2); steg_(M, 4); S.syrsor = 0; S.glod = 1; M.ljud.styrka('bin', 0, 1); },
-    text: function (S) { return [(S.bytt ? 'Du bryter loss en bit med kniven och lägger en knapp i sprickan. Det känns fånigt. Det känns också som om någon ser på, och nickar. ' : S.honung ? 'Du bryter loss en bit med kniven. Bina vaknar inte. Något annat gör det. ' : '') + 'Sedan öppnar sig skogen i en glänta, inte större än ett rum. Mitt i den står en stubbe, och på stubben ligger torra tobaksblad och en tom kalebass. Någon har lämnat saker här förut.',
-      'På andra sidan stubben, precis där lyktskenet tar slut, glöder en cigarr. Under glöden anar du en hattkant av halm, i midjehöjd.', 'Visslingen har tystnat. Det har allt annat också.']; },
-    val: [{ t: 'Lägg gåvorna på stubben, och tacka', liten: function (S) { return 'Du har ' + rakna(gavor(S).map(function (g) { return GNAMN[g]; })) + '.'; }, om: function (S) { return gavor(S).length > 0; }, till: 'gava' },
-      { t: 'Säg: jag har ingenting med mig. Men jag ber om mina män', om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
-      { t: 'Håna honom: kom fram, din lille tjuv', gor: function (S) { brott(S, 'hana'); }, till: 'morker' },
-      { t: 'Säg hans namn, och befall honom att lämna tillbaka patrullen', gor: function (S) { brott(S, 'namn'); }, till: 'morker' },
-      { t: 'Lyft geväret', om: function (S) { return S.gevar; }, gor: function (S) { brott(S, 'gevar'); }, till: 'morker' }]
+    text: function (S) { return [Txt('{0}Sedan öppnar sig skogen i en glänta, inte större än ett rum. Mitt i den står en stubbe, och på stubben ligger torra tobaksblad och en tom kalebass. Någon har lämnat saker här förut.', S.bytt ? Txt('Du bryter loss en bit med kniven och lägger en knapp i sprickan. Det känns fånigt. Det känns också som om någon ser på, och nickar. ') : S.honung ? Txt('Du bryter loss en bit med kniven. Bina vaknar inte. Något annat gör det. ') : ''),
+      Txt('På andra sidan stubben, precis där lyktskenet tar slut, glöder en cigarr. Under glöden anar du en hattkant av halm, i midjehöjd.'), Txt('Visslingen har tystnat. Det har allt annat också.')]; },
+    val: [{ t: Txt('Lägg gåvorna på stubben, och tacka'), liten: function (S) { return Txt('Du har {0}.', rakna(gavor(S).map(function (g) { return GNAMN[g]; }))); }, om: function (S) { return gavor(S).length > 0; }, till: 'gava' },
+      { t: Txt('Säg: jag har ingenting med mig. Men jag ber om mina män'), om: function (S) { return gavor(S).length === 0; }, till: 'tomhant' },
+      { t: Txt('Håna honom: kom fram, din lille tjuv'), gor: function (S) { brott(S, 'hana'); }, till: 'morker' },
+      { t: Txt('Säg hans namn, och befall honom att lämna tillbaka patrullen'), gor: function (S) { brott(S, 'namn'); }, till: 'morker' },
+      { t: Txt('Lyft geväret'), om: function (S) { return S.gevar; }, gor: function (S) { brott(S, 'gevar'); }, till: 'morker' }]
   },
   gava: {
     vid: function (S) { S.gett = true; S.handT = 0.001; },
-    text: function (S) { var g = gavor(S).map(function (x) { return GNAMN[x]; }); return ['Du lägger ' + rakna(g) + ' på stubben, backar tre steg och säger tack. Du säger inte till vem.',
-      'Glöden rör sig. En liten hand, mörk och hårig som en apas, kommer in i ljuset och tar ' + g[0] + (g.length > 1 ? ' först. Sedan ' + rakna(g.slice(1)) + '.' : '.') + (S.honung ? ' Honungen luktar den länge på.' : ''),
-      S.brott.length ? 'Sedan pekar handen på dig, en gång, långsamt. Den har inte glömt.' : 'Sedan knackar den två gånger på stubben, lätt, som man gör när man är nöjd med en affär.']; },
-    val: [{ t: 'Vänta på gryningen', till: 'gryning' }]
+    text: function (S) { var g = gavor(S).map(function (x) { return GNAMN[x]; }); return [Txt('Du lägger {0} på stubben, backar tre steg och säger tack. Du säger inte till vem.', rakna(g)),
+      Txt('Glöden rör sig. En liten hand, mörk och hårig som en apas, kommer in i ljuset och tar {0}{1}{2}', g[0], g.length > 1 ? Txt(' först. Sedan {0}.', rakna(g.slice(1))) : '.', S.honung ? Txt(' Honungen luktar den länge på.') : ''),
+      S.brott.length ? Txt('Sedan pekar handen på dig, en gång, långsamt. Den har inte glömt.') : Txt('Sedan knackar den två gånger på stubben, lätt, som man gör när man är nöjd med en affär.')]; },
+    val: [{ t: Txt('Vänta på gryningen'), till: 'gryning' }]
   },
   tomhant: {
     vid: function (S) { S.tomt = true; S.handT = 0.001; },
-    text: ['– Jag har ingenting med mig. Men jag ber om mina män.', 'Det är tyst länge. Sedan knackar något tre gånger på stubben, otåligt, som en krögare som vill ha betalt.', 'Du tömmer fickorna. En kam. En bit snöre. Den sista knappen i rocken. Handen som tar knappen är inte större än ett barns.'],
-    val: [{ t: 'Vänta på gryningen', till: 'gryning' }]
+    text: [Txt('– Jag har ingenting med mig. Men jag ber om mina män.'), Txt('Det är tyst länge. Sedan knackar något tre gånger på stubben, otåligt, som en krögare som vill ha betalt.'), Txt('Du tömmer fickorna. En kam. En bit snöre. Den sista knappen i rocken. Handen som tar knappen är inte större än ett barns.')],
+    val: [{ t: Txt('Vänta på gryningen'), till: 'gryning' }]
   },
   morker: {
     vid: function (S, M) { S.glod = 0; S.slackt = 0.001; M.ljud.ton(300, 60, 0.9, 'sawtooth', 0.05, 1.2); },
-    text: function (S) { return [S.brott.indexOf('gevar') >= 0 ? 'Du lyfter geväret mot glöden. Hanen klickar. Det gör ingenting annat.' : S.brott.indexOf('namn') >= 0 ? 'Du säger hans namn, högt, och befaller. Det sista ordet kommer aldrig ut.' : '– Kom fram, din lille tjuv. Det låter modigare i huvudet än i skogen.',
-      'Glöden slocknar. Sedan slocknar lyktan, fast det finns olja kvar.', 'Något litet och mycket starkt tar tag i din rem bakifrån. Resten av natten minns du inte i rätt ordning.']; },
-    val: function (S) { return S.slass ? [] : [{ t: 'Slå dig fri', liten: 'Närstrid. Grovt, tecknat och inget för barn', gor: slass }, { t: 'Låt mörkret ta natten', till: 'gryning' }]; }
+    text: function (S) { return [S.brott.indexOf('gevar') >= 0 ? Txt('Du lyfter geväret mot glöden. Hanen klickar. Det gör ingenting annat.') : S.brott.indexOf('namn') >= 0 ? Txt('Du säger hans namn, högt, och befaller. Det sista ordet kommer aldrig ut.') : Txt('– Kom fram, din lille tjuv. Det låter modigare i huvudet än i skogen.'),
+      Txt('Glöden slocknar. Sedan slocknar lyktan, fast det finns olja kvar.'), Txt('Något litet och mycket starkt tar tag i din rem bakifrån. Resten av natten minns du inte i rätt ordning.')]; },
+    val: function (S) { return S.slass ? [] : [{ t: Txt('Slå dig fri'), liten: Txt('Närstrid. Grovt, tecknat och inget för barn'), gor: slass }, { t: Txt('Låt mörkret ta natten'), till: 'gryning' }]; }
   },
   gryning: {
     vid: function (S) { S.plats = 'gryning'; S.syrsor = 0; },
     slut: function (S, M) {
       var g = gavor(S).length, stort = S.brott.some(function (b) { return b === 'hana' || b === 'namn' || b === 'gevar'; }), litet = S.brott.length && !stort, grad, rader;
-      if (S.slogs) return { grad: 'taktisk', rubrik: 'Gryning', rader: ['Du kommer ut ur skogen i gryningen med fyra sovande man på en bår av grenar, en tom sakeflaska som inte är din och ett blåmärke i formen av en mycket liten hand.', 'Ingen frågar. Men du har brutit mot reglerna och betalat med knogarna, och han som bor där inne glömmer inte ett ansikte.'], data: { xp: 1, skadad: 'rojas' } };
-      if (stort || (!S.gett && !S.tomt)) { grad = 'nederlag'; rader = ['Du hittas i skogsbrynet i gryningen med rocken bakfram och alla knappar borta. Du säger att du har ramlat.', 'Patrullen kommer tillbaka av sig själv två dagar senare, en mil därifrån, barfota och utan att kunna säga var de har varit. I lägret viskas det mer än förut.']; }
-      else if (S.gett && g >= 2 && !litet) { grad = g === 3 && !S.vilse ? 'lysande' : 'seger'; rader = ['När det ljusnar sitter fyra man mot var sin stam i gläntans kant och sover som barn. Kängorna står bredvid dem. De minns ingenting, utom att någon har bjudit dem på honung.', 'Du berättar aldrig vad som hände. Men efter den natten ligger det alltid lite tobak på en stubbe utanför lägret, och ingen patrull går vilse igen.']; }
-      else { grad = 'taktisk'; rader = ['När det ljusnar sitter fyra man i gläntans kant och sover. Kängorna står bredvid dem, och den yngste saknar sin mössa.', litet ? 'Du får dem med dig hem. Men något följde efter er till brynet, och i tre nätter visslar det utanför ditt tält. Du sover inte mycket.' : 'Du får dem med dig hem. Det du lämnade räckte, men inte mer än precis, och det tar dagar innan händerna slutar skaka.']; }
-      return { grad: grad, rubrik: grad === 'nederlag' ? 'Skogen behöll natten' : 'Gryning', rader: rader, data: { xp: S.bytt ? 1 : 0, skadad: 'rojas' } };
+      if (S.slogs) return { grad: 'taktisk', rubrik: Txt('Gryning'), rader: [Txt('Du kommer ut ur skogen i gryningen med fyra sovande man på en bår av grenar, en tom sakeflaska som inte är din och ett blåmärke i formen av en mycket liten hand.'), Txt('Ingen frågar. Men du har brutit mot reglerna och betalat med knogarna, och han som bor där inne glömmer inte ett ansikte.')], data: { xp: 1, skadad: 'rojas' } };
+      if (stort || (!S.gett && !S.tomt)) { grad = 'nederlag'; rader = [Txt('Du hittas i skogsbrynet i gryningen med rocken bakfram och alla knappar borta. Du säger att du har ramlat.'), Txt('Patrullen kommer tillbaka av sig själv två dagar senare, en mil därifrån, barfota och utan att kunna säga var de har varit. I lägret viskas det mer än förut.')]; }
+      else if (S.gett && g >= 2 && !litet) { grad = g === 3 && !S.vilse ? 'lysande' : 'seger'; rader = [Txt('När det ljusnar sitter fyra man mot var sin stam i gläntans kant och sover som barn. Kängorna står bredvid dem. De minns ingenting, utom att någon har bjudit dem på honung.'), Txt('Du berättar aldrig vad som hände. Men efter den natten ligger det alltid lite tobak på en stubbe utanför lägret, och ingen patrull går vilse igen.')]; }
+      else { grad = 'taktisk'; rader = [Txt('När det ljusnar sitter fyra man i gläntans kant och sover. Kängorna står bredvid dem, och den yngste saknar sin mössa.'), litet ? Txt('Du får dem med dig hem. Men något följde efter er till brynet, och i tre nätter visslar det utanför ditt tält. Du sover inte mycket.') : Txt('Du får dem med dig hem. Det du lämnade räckte, men inte mer än precis, och det tar dagar innan händerna slutar skaka.')]; }
+      return { grad: grad, rubrik: grad === 'nederlag' ? Txt('Skogen behöll natten') : Txt('Gryning'), rader: rader, data: { xp: S.bytt ? 1 : 0, skadad: 'rojas' } };
     }
   }
 };
@@ -140,8 +140,8 @@ var NODER = {
 function slass(S, M) {
   if (!window.AV) { S.slass = false; M.sg.ga('gryning'); return; }
   S.slass = true; if (FT.Tal) FT.Tal.tyst(); M.paus = true;
-  AV.starta({ strid: true, hjalte: 'rojas', stridText: 'Något litet och mycket starkt har tagit din rem. Mellan dig och honom står först två soldater som också har gått vilse, och två som har varit döda sedan spanjorernas tid.',
-    stridSlut: ['El Pombero tar saken, luktar på den och släpper din rem.', 'Fyra man ligger och sover i gläntans kant. Du får bära dem själv.'],
+  AV.starta({ strid: true, hjalte: 'rojas', stridText: Txt('Något litet och mycket starkt har tagit din rem. Mellan dig och honom står först två soldater som också har gått vilse, och två som har varit döda sedan spanjorernas tid.'),
+    stridSlut: [Txt('El Pombero tar saken, luktar på den och släpper din rem.'), Txt('Fyra man ligger och sover i gläntans kant. Du får bära dem själv.')],
     klar: function (res) { M.paus = false; S.slogs = !!(res && res.lyckat); M.sg.ga('gryning'); } });
 }
 
@@ -325,7 +325,7 @@ function rita(M, c, S) {
 }
 
 var SAGA = {
-  id: 'natten', titel: 'Natten i Chacoskogen',
+  id: 'natten', titel: Txt('Natten i Chacoskogen'),
   intro: ['En patrull kom inte tillbaka från skogen. De som stod på post hörde bara en vissling, lång och låg, och sedan ingenting.', 'Teniente Rojas går in för att hämta dem. Han går ensam, för ingen annan vill.'],
   hjalp: ['Läs och välj. Ingenting har bråttom, utom lyktan.', 'Lyssna gärna med ljudet på. Allt som hörs står också i texten.', 'Det finns regler i den här skogen. Den som håller dem får sina män tillbaka.'],
   start: 'bryn',
@@ -336,7 +336,7 @@ var SAGA = {
     S.stammar.sort(function (a, b) { return a.d - b.d; });
     M.ljud.slinga('syrsor', 4300, 9); M.ljud.slinga('natt', 300, 0.5, 'lowpass');
   },
-  rad: function (S) { return S.plats === 'bryn' || S.plats === 'gryning' ? '' : S.olja < 0.45 ? 'Lyktan brinner lågt.' : ''; },
+  rad: function (S) { return S.plats === 'bryn' || S.plats === 'gryning' ? '' : S.olja < 0.45 ? Txt('Lyktan brinner lågt.') : ''; },
   steg: function (M, dt, S) {
     S.gangNu += (S.gang - S.gangNu) * Math.min(1, dt * 1.4);
     if (S.vis) { S.vis.t += dt; if (S.vis.t > 2.4) S.vis = null; }

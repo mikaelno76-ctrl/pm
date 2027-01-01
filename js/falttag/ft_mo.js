@@ -31,13 +31,13 @@ Mo.finns = function (spel) { return !!Mo.FILER[spel]; };
 Mo.starta = function (spel, opt) {
   opt = opt || {};
   if (FT.Tal) FT.Tal.tyst();
-  var vanta = document.createElement('div'); vanta.id = 'mo-vanta'; vanta.textContent = Mo.NAMN[spel] || ''; document.body.appendChild(vanta);
-  return Mo.ladda(spel).then(function () { vanta.remove(); if (!Mo.spel[spel]) throw new Error('Momentet ' + spel + ' saknas'); return Mo.spel[spel](opt); })
+  var vanta = document.createElement('div'); vanta.id = 'mo-vanta'; vanta.textContent = (window.PM && PM.nuNamn && PM.nuNamn()) || Mo.NAMN[spel] || ''; document.body.appendChild(vanta);
+  return Mo.ladda(spel).then(function () { vanta.remove(); if (!Mo.spel[spel]) throw new Error(Txt('Momentet {0} saknas', spel)); return Mo.spel[spel](opt); })
     .catch(function (e) {
       vanta.remove(); if (window.console) console.error(e);
       // dålig täckning eller en fil som saknas: säg det, och låt spelaren försöka igen
       var d = document.createElement('div'); d.id = 'mo-vanta'; d.setAttribute('role', 'alertdialog');
-      d.innerHTML = '<div class="mo-kort" style="font-style:normal"><h2>' + U.esc(Mo.NAMN[spel] || 'Momentet') + '</h2><p>Momentet gick inte att ladda. Det brukar bero på dålig täckning.</p><div class="mo-rad"><button class="mo-b gron" data-a="igen">Försök igen</button><button class="mo-b" data-a="bak">Tillbaka</button></div></div>';
+      d.innerHTML = Txt('<div class="mo-kort" style="font-style:normal"><h2>{0}</h2><p>Momentet gick inte att ladda. Det brukar bero på dålig täckning.</p><div class="mo-rad"><button class="mo-b gron" data-a="igen">Försök igen</button><button class="mo-b" data-a="bak">Tillbaka</button></div></div>', U.esc(Mo.NAMN[spel] || Txt('Momentet')));
       document.body.appendChild(d);
       d.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; d.remove(); if (b.getAttribute('data-a') === 'igen') Mo.starta(spel, opt); else if (opt.klar) opt.klar(null); });
     });
@@ -133,7 +133,7 @@ Mo.blad = function (titel, opt) {
   opt = opt || {};
   var gammal = document.getElementById('mo'); if (gammal) gammal.remove();
   var el = document.createElement('div'); el.id = 'mo'; el.className = 'mo-blad' + (opt.klass ? ' ' + opt.klass : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', titel);
-  el.innerHTML = '<div class="mo-bladtopp"><b></b><button class="mo-b liten" data-mo="ljud" aria-label="Ljud av eller på"></button><button class="mo-b liten" data-mo="stang">' + U.esc(opt.stangText || 'Lämna') + '</button></div><div class="mo-bladinne"></div>';
+  el.innerHTML = Txt('<div class="mo-bladtopp"><b></b><button class="mo-b liten" data-mo="ljud" aria-label="Ljud av eller på"></button><button class="mo-b liten" data-mo="stang">{0}</button></div><div class="mo-bladinne"></div>', U.esc(opt.stangText || Txt('Lämna')));
   el.querySelector('b').textContent = titel; document.body.appendChild(el);
   var B = { el: el, inne: el.querySelector('.mo-bladinne'), stangd: false, ljud: Mo.Ljud() }, lk = el.querySelector('[data-mo=ljud]');
   function ljudKn() { lk.textContent = B.ljud.pa ? '🔊' : '🔇'; } ljudKn();
@@ -142,8 +142,8 @@ Mo.blad = function (titel, opt) {
   el.querySelector('[data-mo=stang]').addEventListener('click', function () { if (opt.lamna) opt.lamna(); else B.stang(); });
   return B;
 };
-var UPPGRAD = { lysande: 'Uppdraget lyckades', seger: 'Uppdraget lyckades', taktisk: 'Lyckat, men dyrt', nederlag: 'Uppdraget misslyckades' };
-var GRAD = { lysande: 'Lysande seger', seger: 'Seger', taktisk: 'Taktisk seger', nederlag: 'Nederlag' }, RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 };
+var UPPGRAD = { lysande: Txt('Uppdraget lyckades'), seger: Txt('Uppdraget lyckades'), taktisk: Txt('Lyckat, men dyrt'), nederlag: Txt('Uppdraget misslyckades') };
+var GRAD = { lysande: Txt('Lysande seger'), seger: Txt('Seger'), taktisk: Txt('Taktisk seger'), nederlag: Txt('Nederlag') }, RANG = { nederlag: 0, taktisk: 1, seger: 2, lysande: 3 };
 Mo.GRAD = GRAD; Mo.RANG = RANG;
 Mo.marg = function (krig, vem) { var e = krig && krig.elit; if (!e) return 1; return 1 + 0.08 * (((e.niva || {})[vem] || 1) - 1) - (e.skadad ? 0.12 : 0); };
 Mo.harSak = function (krig, sak) { return !!(krig && krig.elit && krig.elit.saker && krig.elit.saker.indexOf(sak) >= 0); };
@@ -167,7 +167,7 @@ Mo.scen = function (def, opt) {
   opt = opt || {};
   var gammal = document.getElementById('mo'); if (gammal) gammal.remove();
   var el = document.createElement('div'); el.id = 'mo'; el.setAttribute('role', 'application'); el.setAttribute('aria-label', def.titel);
-  el.innerHTML = '<canvas class="mo-duk"></canvas><div class="mo-topp"><b></b><span></span><button data-mo="ljud" aria-label="Ljud"></button><button data-mo="paus" aria-label="Paus och hjälp">☰</button></div><div class="mo-under"></div>' + (def.liggande ? '<div class="mo-vrid">Vrid telefonen för större bild</div>' : '');
+  el.innerHTML = Txt('<canvas class="mo-duk"></canvas><div class="mo-topp"><b></b><span></span><button data-mo="ljud" aria-label="Ljud"></button><button data-mo="paus" aria-label="Paus och hjälp">☰</button></div><div class="mo-under"></div>{0}', def.liggande ? Txt('<div class="mo-vrid">Vrid telefonen för större bild</div>') : '');
   document.body.appendChild(el);
   var cv = el.querySelector('canvas'), c = cv.getContext('2d'), under = el.querySelector('.mo-under'), status = el.querySelector('.mo-topp span'), raf = 0, sist = 0, stangd = false, lager = null, toastEl = null, toastT = 0, bast = null, forsok = 0, fors = 0;
   el.querySelector('.mo-topp b').textContent = def.titel;
@@ -206,11 +206,11 @@ Mo.scen = function (def, opt) {
   function hjalpHtml() { return (def.hjalp && def.hjalp.length ? '<ul>' + def.hjalp.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' : ''); }
   function intro() {
     if (FT.Tal && !TEST) { var inl = (def.intro || []).map(function (x, i) { return 'inl_' + def.id + '_' + (i + 1); }).filter(FT.Tal.finnsNu); if (inl.length) FT.Tal.foljd(inl); else if (FT.Tal.sagText) (def.intro || []).forEach(function (x) { FT.Tal.sagText(x); }); }
-    M.kort(window.PM ? PM.startkort(def, U.esc, hjalpHtml()) : '<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [['Börja ›', function () { if (window.PM) PM.vakna(); if (FT.Tal) FT.Tal.tyst(); M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');
+    M.kort(window.PM ? PM.startkort(def, U.esc, hjalpHtml()) : '<h2>' + U.esc(def.titel) + '</h2>' + (def.intro || []).map(function (s) { return '<p>' + U.esc(s) + '</p>'; }).join('') + hjalpHtml(), [[Txt('Börja ›'), function () { if (window.PM) PM.vakna(); if (FT.Tal) FT.Tal.tyst(); M.fortsatt(); if (def.borja) def.borja(M); }, 'gron']].concat(opt.fritt || !opt.klar ? [] : []), opt.etikett || '');
   }
   function pausa() {
     if (M.slut || lager) return;
-    M.kort('<h2>Paus</h2>' + (window.PM ? PM.gor(def.id) : hjalpHtml()), [['Fortsätt', M.fortsatt, 'gron'], ['Börja om', function () { borjaOm(); }], [opt.lamnaText || 'Lämna', function () { lamna(); }]]);
+    M.kort(Txt('<h2>Paus</h2>{0}', window.PM ? PM.gor(def.id) : hjalpHtml()), [[Txt('Fortsätt'), M.fortsatt, 'gron'], [Txt('Börja om'), function () { borjaOm(); }], [opt.lamnaText || Txt('Lämna'), function () { lamna(); }]]);
   }
   function borjaOm() { stangLager(); forsok++; M.forsok = forsok; M.t = 0; M.slut = false; M.dom(''); M.status(''); def.init(M); if (def.direkt || opt.direkt) { M.fortsatt(); if (def.borja) def.borja(M); } else intro(); }
   function lamna() { stang(); if (bast) bast.fors = fors; if (opt.klar) opt.klar(bast || (fors ? { grad: null, fors: fors } : null)); }
@@ -219,17 +219,17 @@ Mo.scen = function (def, opt) {
     if (M.slut) return; M.slut = true; M.paus = true;
     if (res.grad === 'nederlag') fors++;
     // ett uppdrag får göras om, men då blir det som bäst "lyckat, men dyrt"
-    if (opt.uppdrag && forsok > 0 && res.grad && RANG[res.grad] > RANG.taktisk) { res.grad = 'taktisk'; res.rader = (res.rader || []).concat(['Ni fick göra om det, och det tar på krafterna: lyckat, men dyrt.']); }
+    if (opt.uppdrag && forsok > 0 && res.grad && RANG[res.grad] > RANG.taktisk) { res.grad = 'taktisk'; res.rader = (res.rader || []).concat([Txt('Ni fick göra om det, och det tar på krafterna: lyckat, men dyrt.')]); }
     if (res.grad && (!bast || RANG[res.grad] > RANG[bast.grad])) bast = { grad: res.grad, data: res.data || null };
     else if (!res.grad && !bast) bast = { grad: null, data: res.data || null };
     if (res.grad && M.ljud.pa && !res.tyst) { if (RANG[res.grad] >= 2) M.ljud.bra(); }
-    var kn = [[opt.knapp || res.knapp || (opt.fritt ? 'Klar' : 'Tillbaka till kriget ›'), lamna, 'gron']];
-    if (res.igen !== false && def.igen !== false) kn.push([opt.uppdrag && !forsok && res.grad !== 'taktisk' && res.grad !== 'nederlag' ? 'Försök igen' : opt.uppdrag ? 'Gör om (som bäst lyckat, men dyrt)' : 'En gång till', borjaOm]); if (window.PM) kn.push(['Alla spel', function () { stang(); PM.hem(); }]);
+    var kn = [[opt.knapp || res.knapp || (opt.fritt ? Txt('Klar') : Txt('Tillbaka till kriget ›')), lamna, 'gron']];
+    if (res.igen !== false && def.igen !== false) kn.push([opt.uppdrag && !forsok && res.grad !== 'taktisk' && res.grad !== 'nederlag' ? Txt('Försök igen') : opt.uppdrag ? Txt('Gör om (som bäst lyckat, men dyrt)') : Txt('En gång till'), borjaOm]); if (window.PM) kn.push([Txt('Alla spel'), function () { stang(); PM.hem(); }]);
     setTimeout(function () {
       if (stangd) return;
       if (!res.tyst) Mo.lasFlera((res.rader || []).slice(0, 2));
-      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + (opt.uppdrag ? UPPGRAD[res.grad] : GRAD[res.grad]) + '</div>' : '') + (res.rader || []).slice(0, 2).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') + ((res.rader || []).length > 2 ? '<details class="pm-mer"><summary>Läs mer</summary>' + res.rader.slice(2).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') + '</details>' : '') +
-        (bast && res.grad && bast.grad !== res.grad ? '<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: ' + (opt.uppdrag ? UPPGRAD : GRAD)[bast.grad].toLowerCase() + '.</p>' : ''), kn, '');
+      M.kort('<h2>' + U.esc(res.rubrik || def.titel) + '</h2>' + (res.grad && !res.tyst ? '<div class="mo-medalj ' + res.grad + '">' + (opt.uppdrag ? UPPGRAD[res.grad] : GRAD[res.grad]) + '</div>' : '') + (res.rader || []).slice(0, 2).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('') + ((res.rader || []).length > 2 ? Txt('<details class="pm-mer"><summary>Läs mer</summary>{0}</details>', res.rader.slice(2).map(function (r) { return '<p>' + U.esc(r) + '</p>'; }).join('')) : '') +
+        (bast && res.grad && bast.grad !== res.grad ? Txt('<p style="font-style:italic;color:#c9b98e">Ditt bästa försök räknas: {0}.</p>', (opt.uppdrag ? UPPGRAD : GRAD)[bast.grad].toLowerCase()) : ''), kn, '');
     }, TEST ? 0 : (res.vanta == null ? 900 : res.vanta));
   };
   function stang() { if (stangd) return; stangd = true; cancelAnimationFrame(raf); removeEventListener('resize', matt); removeEventListener('keydown', tned, true); removeEventListener('keyup', tupp, true); document.removeEventListener('visibilitychange', syns); if (def.stang) def.stang(M); M.ljud.stang(); el.remove(); if (Mo._test && Mo._test.M === M) Mo._test = null; }
