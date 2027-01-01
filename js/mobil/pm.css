@@ -40,8 +40,9 @@ button { font-family: inherit; }
 .pm-stopp { font-size: 16px; color: #b9c99a; margin: 0; }
 /* betyget, längst ner när ett spel är slut (js/mobil/betyg.js) */
 #pm-mellan .bt { border-top: 1px solid #54452a; padding-top: 14px; } #pm-mellan .bt .bt-rubrik { font-size: 18px; margin: 0 0 4px; } #pm-mellan .bt .bt-not { font-size: 16px; margin: 8px 0 0; }
+#pm-mellan .rp { --rp-kant: #54452a; } #pm-mellan .rp .rp-fraga { font-size: 20px; margin: 0 auto 12px; } #pm-mellan .rp .rp-om, #pm-mellan .rp .rp-svar { font-size: 16px; margin: 12px 0 0; } .rp a.pm-knapp { display: flex; align-items: center; justify-content: center; } .rp .rp-knappar .pm-knapp { flex: 1 1 200px; width: auto; min-height: 54px; font-size: 18px; } .rp .rp-knappar { gap: 10px; }
 .pm-tva { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .pm-tva .pm-knapp { font-size: 17px; text-align: center; padding: 12px 8px; min-height: 54px; }
-#pm-mellan .pm-gor { margin: 0 0 16px; } #pm-mellan.berattar .pm-gor, #pm-mellan.berattar .bt, #pm-mellan.berattar .pm-tva, #pm-mellan.berattar .pm-stopp { display: none; } #pm-mellan.berattar .pm-ett { font-size: 21px; line-height: 1.4; min-height: 8.4em; }
+#pm-mellan .pm-gor { margin: 0 0 16px; } #pm-mellan.berattar .pm-gor, #pm-mellan.berattar .bt, #pm-mellan.berattar .rp, #pm-mellan.berattar .pm-tva, #pm-mellan.berattar .pm-stopp { display: none; } #pm-mellan.berattar .pm-ett { font-size: 21px; line-height: 1.4; min-height: 8.4em; }
 .pm-tva.tre { grid-template-columns: 1fr 1fr 1fr; } .pm-tva.tre .pm-knapp { font-size: 16px; padding: 10px 4px; }
 .pm-prickar { display: flex; gap: 7px; margin: 0 0 8px; } .pm-prickar i { width: 100%; max-width: 44px; height: 5px; border-radius: 3px; background: #46381f; } .pm-prickar i.klar { background: #8fbf73; } .pm-prickar i.nu { background: var(--guld); }
 #pm-vrid { position: fixed; inset: 0; z-index: 99999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(12,9,5,.96); text-align: center; padding: 24px; font-size: 22px; line-height: 1.35; }
