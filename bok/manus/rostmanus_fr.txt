@@ -1,0 +1,298 @@
+Texte à lire en français. Tomasa Cabrera a soixante ans, assise sur un quai. Elle parle calmement, un peu pince-sans-rire, sans jamais se presser.
+Chaque paragraphe est un fichier : bok/rost/fr/<nom>.mp3.
+
+[titel]
+En attendant le train
+
+[s01]
+Le banc.
+Le train est en retard. Il est toujours en retard. Asseyez-vous là, à côté de moi, j’aurai le temps de vous raconter. Je m’appelle Tomasa Cabrera et j’ai vendu de la chipa sur ce quai toute ma vie. La chipa, c’est du pain au fromage. Ça vous garde en vie.
+
+[s02]
+Guettez les signes. L’œil : je l’ai vu moi-même. La lettre : l’un de nous y était et l’a raconté. L’oreille : ce qu’on dit. Pas de signe : c’est dans les livres. L’oreille ment parfois. L’œil aussi, mais pas exprès.
+
+[s03]
+Le four à pain qui s’était enfui.
+J’avais sept ans quand le premier train est arrivé à Luque. J’ai cru que c’était un four à pain qui s’était enfui. Tout le village dansait, et mon petit frère Pablino pleurait. Il avait pitié du train. Il était si essoufflé.
+
+[s04]
+Voici ma famille. Maman, Ña Dolores, qui avait compté la monnaie avant que le client se décide. Julián, vingt ans, qui réparait tout. Cirilo, seize ans, qui sculptait des bonshommes dans tout ce qui était en bois, même la table. Pablino, huit ans. Et moi, dix ans, au milieu. À la maison, on parlait guarani. L’espagnol, c’était pour les prêtres et les papiers.
+
+[s05]
+Et le chemin de fer est arrivé, et chaque traverse était payée. Souvenez-vous de votre voie. Nous la reverrons.
+
+[s05_o]
+Et le chemin de fer est arrivé, et chaque traverse était payée. Souvenez-vous de cette voie. Nous la reverrons.
+
+[s06]
+Le pays avait un chemin de fer, un télégraphe et une fonderie, et aucun emprunt à l’étranger. Au bord du fleuve vivaient les Payaguás, qui y pagayaient depuis toujours. La famille López décidait de tout, le père d’abord, puis le fils. Et dans les maisons riches, il y avait des gens qui n’avaient pas le droit de partir.
+
+[s07]
+Les voisins.
+Nous avions deux très grands voisins, le Brésil et l’Argentine. En bas, près de la mer, il y avait le petit Uruguay, où deux partis se battaient pour le pouvoir. Le Brésil y envoya des soldats. Alors notre président, Francisco Solano López, déclara que cela nous regardait.
+
+[s08]
+En novembre 1864, López s’empara d’un navire brésilien. Puis ses soldats entrèrent dans une province brésilienne, et en avril 1865 dans une ville argentine. Le premier mai, les trois pays s’allièrent contre nous. Plusieurs auraient pu reculer. Personne ne l’a fait.
+
+[s09]
+Cirilo devint soldat et écrivit à la maison : « Chère maman. Envoie du sucre. Et un peu d’eau-de-vie, c’est pour un camarade. » Le prêtre nous l’a lu à voix haute. Il n’y avait pas de camarade. Mais à Cerro León, des milliers moururent de rougeole et de dysenterie, avant d’avoir vu un seul ennemi.
+
+[s10]
+La machine qui s’arrêta.
+Julián devint chauffeur sur le vapeur Yberá. Une nuit de juin 1865, notre flotte descendit le fleuve, feux éteints, sans un bruit, pour surprendre la flotte du Brésil. Tout dépendait d’une chose : arriver avant le jour.
+
+[s11]
+La machine tournait de nouveau. Mais le soleil était levé, et du sud venait le bruit des canons. Les autres vapeurs arrivèrent en plein jour, et nous avons perdu le chemin de la mer. Peut-être Julián n’a-t-il vécu que parce qu’une petite clavette s’était cassée. Il en avait honte.
+
+[s12]
+Semer au clair de lune.
+En avril 1866, la guerre entra dans notre pays. Le 24 mai, presque toute notre armée attaqua à Tuyutí. Six mille des nôtres tombèrent. Toute la nuit, López fit jouer les orchestres, pour nous faire croire que nous avions gagné.
+
+[s13]
+Il s’appelait Ramón, et il a gardé son bras. Il m’a demandé ce que je voulais pour la peine. Trois oranges, ai-je dit. Il en a apporté cinq, quand il a eu deux bras pour les cueillir.
+
+[s14]
+Les hommes étaient partis, puis l’armée prit aussi les garçons et les esclaves. Un ordre arriva : il fallait semer à toute heure, même au clair de lune. Alors nous avons semé au clair de lune. Pablino marchait derrière et enfonçait les graines avec son gros orteil.
+
+[s15]
+Ceux qui traversèrent le champ.
+Maintenant, le livre doit changer de camp. Mariano Grandoli, d’Argentine, avait dix-sept ans et portait le drapeau de son bataillon. Le capitaine Domingo Sarmiento écrivit à sa mère ce matin-là. Maria Francisca da Conceição, du Brésil, s’était habillée en soldat. Le colonel Palleja, d’Uruguay, n’est pas sur l’image. Son journal s’arrête en juillet.
+
+[s16]
+Le 22 septembre 1866, vingt mille hommes traversèrent un champ détrempé, à découvert, en portant des échelles. Ils marchèrent plus d’une heure. Ils ne disaient rien. Devant eux, il y avait Curupayty, et derrière le rempart, mon frère.
+
+[s17]
+Quatre mille d’entre eux furent tués ou blessés ce jour-là. Chez nous, à peine cent. « Nous avons crié de joie », dit Cirilo bien plus tard. « Puis nous sommes sortis sur le champ, et nous avons vu qu’ils étaient comme nous. » Ces choses-là, on ne les écrivait pas dans les lettres.
+
+[s18]
+L’un d’eux était Cándido López, soldat et photographe de Buenos Aires. Un obus lui broya la main droite. Alors il apprit à peindre de la gauche, et il peignit la guerre pendant des années. Ses personnages sont tout petits, tout petits, et tous sont en route vers quelque part.
+
+[s19]
+L’eau et la guêpe.
+En 1867 vint un ennemi qui ne prenait pas parti. Le choléra était dans tous les camps, chez eux comme chez nous. Les médecins n’avaient pas le droit de dire son nom. Mais ils soupçonnaient l’eau, et défendirent aux malades de la boire sans la bouillir. Il est facile d’interdire la soif.
+
+[s20_ja]
+Dans la compagnie de Cirilo, tout le monde se réveilla le lendemain. Mais dans tout le camp, une cinquantaine d’hommes mouraient chaque jour. Chez les Brésiliens et les Argentins, cela avait commencé plus tôt, et ce fut au moins aussi terrible.
+
+[s20_nej]
+Neuf hommes de la compagnie de Cirilo ne se réveillèrent pas le lendemain. Dans tout le camp, une cinquantaine d’hommes mouraient chaque jour. Chez les Brésiliens et les Argentins, cela avait commencé plus tôt, et ce fut au moins aussi terrible.
+
+[s20_o]
+Dans tout le camp, une cinquantaine d’hommes mouraient chaque jour. Chez les Brésiliens et les Argentins, cela avait commencé plus tôt, et ce fut au moins aussi terrible.
+
+[s21]
+En mai de la même année, le camp eut un journal. Il s’appelait Cabichuí, la petite guêpe noire. Des soldats gravaient les images dans le bois au canif, et l’encre, ils la faisaient avec des haricots et de la cendre. Cirilo, qui avait abîmé notre table, avait enfin trouvé son métier.
+
+[s22]
+C’était maman. Le rédacteur ne l’a pas imprimée. La plupart des images du journal se moquaient de l’ennemi. Le papier était fait d’une plante à épines. Les plaisanteries aussi.
+
+[s23]
+Six navires dans la nuit.
+À Humaitá se trouvait notre grande forteresse, dans un coude du fleuve. En travers de l’eau, une chaîne devait arrêter tous les navires. Mais les canons coulèrent les barges qui la portaient. En février 1868, elle gisait dans la vase, et le fleuve était haut.
+
+[s24_ja]
+L’amarre céda. Le navire partit à la dérive et reçut l’ordre de renoncer. Son capitaine n’obéit pas. Ils passèrent, tous les six. Une forteresse qu’on peut dépasser n’est qu’une maison avec des canons. Et des gens.
+
+[s24_nej]
+Vous avez manqué, mais un autre tir a touché. L’amarre céda. Le navire partit à la dérive et reçut l’ordre de renoncer. Son capitaine n’obéit pas. Ils passèrent, tous les six. Une forteresse qu’on peut dépasser n’est qu’une maison avec des canons. Et des gens.
+
+[s24_o]
+Un tir toucha, et une amarre céda. Le navire partit à la dérive et reçut l’ordre de renoncer. Son capitaine n’obéit pas. Ils passèrent, tous les six. Une forteresse qu’on peut dépasser n’est qu’une maison avec des canons. Et des gens.
+
+[s25]
+Trois jours plus tard, tous les habitants d’Asunción reçurent l’ordre de quitter la ville sur-le-champ. Debout à Luque, j’ai vu arriver à pied toute une capitale, ses poules sous le bras. Beaucoup dormirent à la belle étoile. Le gouvernement s’installa aussi. Les œufs devinrent rares.
+
+[s26]
+La fête qui n’existait pas.
+À Humaitá, Cirilo était enfermé avec des soldats, des femmes et des enfants, et il n’y avait plus rien à manger. Il fallait traverser le fleuve la nuit, en pirogue, sans que les assiégeants s’en aperçoivent. Alors ils ont fait la fête.
+
+[s27_ja]
+Tous ceux de la pirogue de Cirilo ont traversé. Mais sur l’autre rive, ils furent encerclés de nouveau. Le 5 août, le colonel Martínez se rendit, pour sauver ceux qui tenaient encore debout. Les Argentins laissèrent leurs épées aux officiers. Cirilo fut fait prisonnier. Cela lui sauva la vie.
+
+[s27_nej]
+Un feu s’est éteint. En face, personne ne l’a remarqué. Mais sur l’autre rive, ils furent encerclés de nouveau. Le 5 août, le colonel Martínez se rendit, pour sauver ceux qui tenaient encore debout. Les Argentins laissèrent leurs épées aux officiers. Cirilo fut fait prisonnier. Cela lui sauva la vie.
+
+[s27_o]
+Pirogue après pirogue, ils ont traversé. Mais sur l’autre rive, ils furent encerclés de nouveau. Le 5 août, le colonel Martínez se rendit, pour sauver ceux qui tenaient encore debout. Les Argentins laissèrent leurs épées aux officiers. Cirilo fut fait prisonnier. Cela lui sauva la vie.
+
+[s28]
+La femme du colonel, Juliana Insfrán, le paya de sa vie. De juin à décembre, López vit des traîtres partout. Des centaines des nôtres furent tués sur son ordre. Des femmes de leurs familles furent chassées dans la forêt. Ici, vous ne pouvez pas aider.
+
+[s29]
+La marche.
+En décembre 1868, l’armée fut écrasée. De Julián, il ne vint plus de lettres. En janvier, des soldats brésiliens pillèrent Asunción déserte, comme les nôtres avaient pillé chez eux. Nous qui restions, on nous poussa vers l’est, sur ordre de López, sans nous dire où.
+
+[s30]
+Voici votre voie. Les nôtres l’ont arrachée, pour que personne d’autre ne puisse y rouler. Nous avons marché à côté tant que le remblai durait. Ensuite, nous avons marché quand même.
+
+[s30_o]
+Voici la voie. Les nôtres l’ont arrachée, pour que personne d’autre ne puisse y rouler. Nous avons marché à côté tant que le remblai durait. Ensuite, nous avons marché quand même.
+
+[s31]
+La nuit, ça sifflait dans la forêt. « El Pombero », chuchotait maman. « Il prend les enfants qui parlent. » Je ne sais pas si elle y croyait. Mais nous marchions en silence, et aucune patrouille ne nous a entendus.
+
+[s32]
+Nous mangions des oranges amères, posées dans la cendre chaude jusqu’à ce qu’elles soient molles. Une vieille femme donna à Pablino le plus gros morceau, en disant qu’elle n’avait pas faim. Tout le monde disait ça.
+
+[s33]
+À Piribebuy, un rouleau de lin resta sur un banc. Le 12 août 1869, l’hôpital y brûla, avec les blessés dedans. Beaucoup disent que c’était un ordre. D’autres pensent que le feu venait des canons. Je sais seulement qu’il a brûlé.
+
+[s34]
+Notre propre armée était déjà venue chercher Pablino. Il allait avoir treize ans. Le képi était si grand qu’il devait le tenir à deux mains, et il riait, parce qu’il savait de quoi il avait l’air.
+
+[s35]
+Acosta Ñu, le 16 août 1869. Ici se tenaient des garçons, beaucoup de douze, treize, quatorze ans. Personne n’aurait dû laisser faire cela.
+
+[s37]
+Le 1er mars 1870, des soldats brésiliens rattrapèrent López près d’un ruisseau, à Cerro Corá, loin au nord. Il y fut tué. On dit qu’il parla de la patrie. Ceux qui étaient là se souviennent des mots différemment. Puis ce fut fini.
+
+[s39]
+D’abord vint une femme. Puis une autre. Enfin un homme arriva et demanda le prix de la chipa. Maman dit un prix. Il dit que c’était beaucoup trop cher. Alors nous avons su que c’était la paix.
+
+[s38]
+Personne ne sait combien sont morts. À la fin de 1870, on a compté les gens de Luque : quatre mille femmes entre douze et cinquante ans, deux cent sept hommes. Chez nous, le juge de paix écrivit : une mère, une fille. Puis il attendit un moment avant de tirer le trait.
+
+[s40]
+Un soir, un homme maigre arriva en marchant le long des rails, dans une veste argentine bleue avec un trou raccommodé. C’était Cirilo. « Tu es en retard », dit maman. Puis elle lui donna une chipa. Et puis encore une.
+
+[s41]
+Notre pays est devenu plus petit, et des soldats étrangers sont restés six ans. Mais ceux qui avaient gagné avaient perdu aussi. En Argentine et en Uruguay, des mères attendaient, comme la mienne. Au Brésil, des esclaves affranchis rentrèrent libres, dans un pays où leurs sœurs pouvaient encore appartenir à quelqu’un.
+
+[s42]
+C’est Cirilo qui a gravé les images de ce livre, avec le même couteau. Je lui ai demandé pourquoi il donnait à tous les visages la même lumière, même à ceux de l’ennemi. « C’était comme ça, dit-il, quand la fumée est retombée. »
+
+[s43]
+Le monsieur là-bas lit un journal d’Europe. Il dit qu’il ne peut pas y avoir de guerre là-bas, parce que tout le monde y perdrait. Je hoche la tête poliment. Nous aussi, nous savions compter.
+
+[s44]
+Vous entendez ? Le voilà. Prenez une chipa pour la route. Non, vous ne payez pas. Racontez tout ça à quelqu’un, et nous serons quittes.
+
+[rals_in]
+La voie fut posée bout par bout, d’Asunción à Luque, puis vers Cerro León. Des ingénieurs anglais dessinaient. Des soldats paraguayens portaient. À vous de porter, maintenant.
+
+[rals_gor]
+Tracez la voie jusqu’à Luque avec le doigt.
+
+[rals_mitt]
+Le train est à Luque. Continuez jusqu’à Cerro León.
+
+[rals_sjo]
+Pas dans l’eau. Faites le tour.
+
+[rals_kulle]
+La colline est trop raide. Faites le tour.
+
+[rals_lund]
+Ce sont les orangers de quelqu’un. Faites le tour.
+
+[rals_ja]
+Arrivé. Presque droite. L’ingénieur en fut ému.
+
+[rals_nej]
+Arrivé. Un peu tordue. Depuis, le train est toujours en retard.
+
+[maskin_in]
+Au milieu de la nuit, la machine se mit à faire un drôle de bruit. Les mains de Julián cherchaient dans le noir. Maintenant, ce sont les vôtres.
+
+[maskin_gor]
+Appuyez là où ça grince, et restez jusqu’au silence.
+
+[maskin_olja]
+C’était juste sec. Un peu d’huile. Mais écoutez, la vapeur fuit.
+
+[maskin_kil]
+Elle s’est arrêtée. La clavette de l’hélice a cassé. Enfoncez-en une neuve, cinq coups.
+
+[maskin_slut]
+Voilà, elle tient. La machine tourne. Mais regardez la fenêtre.
+
+[band_in]
+Maman et moi devions seulement laver des draps à l’hôpital d’Asunción. Quelqu’un me tendit alors un rouleau de lin et dit : « Tu as de petites mains. C’est bien. » J’avais douze ans.
+
+[band_gor]
+Enroulez le bandage autour du bras, en cercles lents.
+
+[band_ja]
+Le bandage tenait. Il a soufflé, et moi aussi.
+
+[band_nej]
+C’était un peu de travers. Maman l’a remis droit sans rien dire.
+
+[vatten_in]
+Trois huttes du camp de Cirilo sont malades. Les autres vont bien. Trouvez pourquoi.
+
+[vatten_gor]
+Posez le doigt sur la hutte au chiffon noir et suivez le sentier.
+
+[vatten_en]
+Au puits. Maintenant, la hutte malade suivante.
+
+[vatten_tva]
+Le même puits. Encore une.
+
+[vatten_lock]
+Toutes les trois boivent la même eau. Mettez-y le couvercle.
+
+[vatten_fel]
+Là, ce sont les bien portants qui boivent. Essayez l’autre eau.
+
+[vatten_slut]
+Le couvercle est mis. Maintenant, ils devront tout bouillir.
+
+[tryck_in]
+Le rédacteur voulait un monstre casqué. Frottez le papier avec le doigt, et vous verrez ce que Cirilo a gravé.
+
+[tross_in]
+Dans la nuit du 18 au 19 février vinrent six cuirassés, attachés deux par deux. Les boulets rebondissaient sur le fer. La seule chose qui n’était pas en fer, c’étaient les cordes.
+
+[tross_gor]
+Touchez l’anneau.
+
+[tross_jarn]
+Du fer. Le boulet a rebondi. Visez la corde, là où est l’anneau.
+
+[tross_en]
+Touché. La corde s’effiloche. Encore une fois.
+
+[tross_ja]
+L’amarre a cédé.
+
+[tross_nej]
+Un autre tir a touché. L’amarre a cédé.
+
+[fest_in]
+Tant que les feux brûlent et que la musique joue, les assiégeants croient que tout le monde est encore là. Entretenez les feux pendant que les pirogues traversent.
+
+[fest_gor]
+Gardez le doigt sur le feu qui s’éteint.
+
+[fest_borja]
+Voilà. La première pirogue part.
+
+[fest_fyra]
+Deux musiciens sont partis vers la rive. Les autres ont joué plus fort.
+
+[fest_tva]
+Ils ne sont plus que deux.
+
+[fest_en]
+Un seul homme joue pour toute une forteresse.
+
+[fest_slut]
+Le tambour s’est tu. La dernière pirogue est pour vous.
+
+[torg_in]
+La place.
+Quand nous sommes rentrées à Luque, l’herbe était haute sur la place. Maman voulait poser son panier, mais il n’y avait nulle part où le poser. Elle m’a tendu le balai.
+
+[torg_gor]
+Balayez avec le doigt.
+
+[torg_en]
+Voilà, une place pour le panier de maman. Continuez.
+
+[torg_slut]
+Quatre paniers. C’est de nouveau une place.
+
+[saja]
+Voilà.

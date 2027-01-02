@@ -1,0 +1,298 @@
+Guion de voz en español. Tomasa Cabrera tiene sesenta años y está sentada en un andén. Habla con calma, con humor seco, y nunca se apura.
+Cada párrafo es un archivo: bok/rost/es/<nombre>.mp3.
+
+[titel]
+Mientras esperamos el tren
+
+[s01]
+El banco.
+El tren viene tarde. Siempre viene tarde. Siéntate aquí a mi lado, así me da tiempo de contarte. Me llamo Tomasa Cabrera y he vendido chipa en este andén toda la vida. La chipa es pan de queso. Con eso una vive.
+
+[s02]
+Fíjate en las señales. El ojo: lo vi yo misma. La carta: uno de nosotros estuvo allí y lo contó. La oreja: lo que dice la gente. Sin señal: está en los libros. La oreja a veces miente. El ojo también, pero sin querer.
+
+[s03]
+El horno de pan que se escapó.
+Yo tenía siete años cuando llegó el primer tren a Luque. Creí que era un horno de pan que se había escapado. Todo el pueblo bailaba, y mi hermanito Pablino lloraba. Le daba pena el tren. Jadeaba tanto.
+
+[s04]
+Estos somos nosotros. Mamá, Ña Dolores, que ya tenía el vuelto listo antes de que el cliente se decidiera. Julián, veinte años, que lo arreglaba todo. Cirilo, dieciséis, que tallaba muñecos en todo lo que fuera de madera, también en la mesa. Pablino, ocho. Y yo, diez, en el medio. En casa hablábamos guaraní. El español era para los curas y los papeles.
+
+[s05]
+Y así llegó el ferrocarril, y cada durmiente estaba pagado. Acuérdate de tu vía. La volveremos a ver.
+
+[s05_o]
+Y así llegó el ferrocarril, y cada durmiente estaba pagado. Acuérdate de esta vía. La volveremos a ver.
+
+[s06]
+El país tenía ferrocarril, telégrafo y fundición de hierro, y ningún préstamo en el extranjero. Junto al río vivían los payaguá, que remaban allí desde siempre. La familia López lo decidía todo, primero el padre, después el hijo. Y en las casas ricas había personas que no podían irse.
+
+[s07]
+Los vecinos.
+Teníamos dos vecinos muy grandes, Brasil y Argentina. Abajo, junto al mar, estaba el pequeño Uruguay, donde dos partidos se peleaban por el poder. Brasil mandó soldados. Entonces nuestro presidente, Francisco Solano López, dijo que eso era asunto nuestro.
+
+[s08]
+En noviembre de 1864 López tomó un barco brasileño. Luego sus soldados entraron en una provincia brasileña, y en abril de 1865 en una ciudad argentina. El primero de mayo los tres países se aliaron contra nosotros. Varios pudieron haber dado un paso atrás. Nadie lo dio.
+
+[s09]
+Cirilo se hizo soldado y escribió a casa: «Querida mamá. Mándeme azúcar. Y un poco de caña, es para un compañero.» El cura nos lo leyó en voz alta. No había ningún compañero. Pero en Cerro León murieron miles, de sarampión y disentería, antes de haber visto a un solo enemigo.
+
+[s10]
+La máquina que se paró.
+Julián fue fogonero en el vapor Yberá. Una noche de junio de 1865 nuestra flota bajó por el río, a oscuras y en silencio, para sorprender a la flota de Brasil. Todo dependía de llegar antes de que amaneciera.
+
+[s11]
+La máquina volvió a andar. Pero el sol ya había salido, y desde el sur se oían los cañones. Los otros vapores llegaron a plena luz del día, y perdimos el camino al mar. Quizá Julián vivió solo porque se había roto una pequeña chaveta. Eso le daba vergüenza.
+
+[s12]
+Sembrar a la luz de la luna.
+En abril de 1866 la guerra entró en nuestro país. El 24 de mayo casi todo nuestro ejército atacó en Tuyutí. Cayeron seis mil de los nuestros. López hizo tocar a las bandas toda la noche, para que creyéramos que habíamos ganado.
+
+[s13]
+Se llamaba Ramón, y conservó el brazo. Me preguntó qué quería por la molestia. Tres naranjas, le dije. Vino con cinco, cuando ya tenía dos brazos para recogerlas.
+
+[s14]
+Los hombres no estaban, y después el ejército se llevó también a los muchachos y a los esclavos. Llegó una orden: había que sembrar a toda hora, también a la luz de la luna. Así que sembramos a la luz de la luna. Pablino iba detrás y hundía las semillas con el dedo gordo del pie.
+
+[s15]
+Los que cruzaron el campo.
+Ahora el libro tiene que cambiar de lado. Mariano Grandoli, de Argentina, tenía diecisiete años y llevaba la bandera de su batallón. El capitán Domingo Sarmiento le escribió a su madre esa misma mañana. Maria Francisca da Conceição, de Brasil, se había vestido de soldado. El coronel Palleja, de Uruguay, no está en la imagen. Su diario termina en julio.
+
+[s16]
+El 22 de septiembre de 1866, veinte mil hombres cruzaron un campo mojado y abierto cargando escaleras. Caminaron más de una hora. No decían nada. Delante de ellos estaba Curupayty, y detrás del terraplén estaba mi hermano.
+
+[s17]
+Cuatro mil de ellos murieron o quedaron heridos ese día. De los nuestros, apenas cien. «Gritamos de alegría», dijo Cirilo mucho después. «Luego salimos al campo y vimos que eran como nosotros.» Esas cosas no se escribían en las cartas.
+
+[s18]
+Uno de ellos era Cándido López, soldado y fotógrafo de Buenos Aires. Una granada le destrozó la mano derecha. Entonces aprendió a pintar con la izquierda, y pintó la guerra durante muchos años. Su gente es pequeña, pequeñita, y todos van camino de algún lugar.
+
+[s19]
+El agua y la avispa.
+En 1867 llegó un enemigo que no tomaba partido. El cólera estaba en todos los campamentos, en los de ellos y en los nuestros. Los médicos no podían decir su nombre. Pero sospechaban del agua, y prohibieron a los enfermos beberla sin hervir. Es fácil prohibir la sed.
+
+[s20_ja]
+En la compañía de Cirilo todos despertaron a la mañana siguiente. Pero en todo el campamento morían unos cincuenta al día. Entre los brasileños y los argentinos había empezado antes, y allí fue por lo menos igual de malo.
+
+[s20_nej]
+Nueve de la compañía de Cirilo no despertaron a la mañana siguiente. En todo el campamento morían unos cincuenta al día. Entre los brasileños y los argentinos había empezado antes, y allí fue por lo menos igual de malo.
+
+[s20_o]
+En todo el campamento morían unos cincuenta al día. Entre los brasileños y los argentinos había empezado antes, y allí fue por lo menos igual de malo.
+
+[s21]
+En mayo de ese año el campamento tuvo un periódico. Se llamaba Cabichuí, la avispita negra. Los soldados tallaban las imágenes en madera con cortaplumas, y la tinta la hacían de porotos y ceniza. Cirilo, que había estropeado nuestra mesa, por fin tenía el oficio que le tocaba.
+
+[s22]
+Era mamá. El redactor no la publicó. La mayoría de las imágenes del periódico se burlaban del enemigo. El papel estaba hecho de una planta con espinas. Los chistes también.
+
+[s23]
+Seis barcos en la oscuridad.
+En Humaitá estaba nuestra gran fortaleza, en un recodo del río. De orilla a orilla había una cadena que debía parar a todos los barcos. Pero los cañones hundieron las barcazas que la sostenían. En febrero de 1868 estaba en el lodo, y el río venía alto.
+
+[s24_ja]
+La amarra se cortó. El barco se fue a la deriva y recibió la orden de desistir. Su capitán no obedeció. Pasaron los seis. Una fortaleza que se puede dejar atrás es solo una casa con cañones. Y gente.
+
+[s24_nej]
+Fallaste, pero otro disparo acertó. La amarra se cortó. El barco se fue a la deriva y recibió la orden de desistir. Su capitán no obedeció. Pasaron los seis. Una fortaleza que se puede dejar atrás es solo una casa con cañones. Y gente.
+
+[s24_o]
+Un disparo acertó, y una amarra se cortó. El barco se fue a la deriva y recibió la orden de desistir. Su capitán no obedeció. Pasaron los seis. Una fortaleza que se puede dejar atrás es solo una casa con cañones. Y gente.
+
+[s25]
+Tres días después, todos en Asunción recibieron la orden de dejar la ciudad en el acto. Yo estaba en Luque y vi llegar a pie a una capital entera con las gallinas bajo el brazo. Muchos durmieron a cielo abierto. El gobierno también se mudó. Se hizo difícil conseguir huevos.
+
+[s26]
+La fiesta que no existía.
+En Humaitá, Cirilo estaba encerrado con soldados, mujeres y niños, y se había acabado la comida. Tenían que cruzar el río de noche, en canoas, sin que los sitiadores se dieran cuenta. Así que hicieron una fiesta.
+
+[s27_ja]
+Todos los de la canoa de Cirilo cruzaron. Pero en la otra orilla quedaron encerrados de nuevo. El 5 de agosto el coronel Martínez se rindió, para salvar a los que aún se tenían en pie. Los argentinos dejaron que los oficiales conservaran sus espadas. Cirilo cayó prisionero. Eso le salvó la vida.
+
+[s27_nej]
+Un fuego se apagó. Nadie en el otro lado lo notó. Pero en la otra orilla quedaron encerrados de nuevo. El 5 de agosto el coronel Martínez se rindió, para salvar a los que aún se tenían en pie. Los argentinos dejaron que los oficiales conservaran sus espadas. Cirilo cayó prisionero. Eso le salvó la vida.
+
+[s27_o]
+Canoa tras canoa, cruzaron. Pero en la otra orilla quedaron encerrados de nuevo. El 5 de agosto el coronel Martínez se rindió, para salvar a los que aún se tenían en pie. Los argentinos dejaron que los oficiales conservaran sus espadas. Cirilo cayó prisionero. Eso le salvó la vida.
+
+[s28]
+La esposa del coronel, Juliana Insfrán, lo pagó con la vida. De junio a diciembre López vio traidores por todas partes. Cientos de los nuestros murieron por orden suya. A mujeres de sus familias las echaron al monte. Aquí no puedes ayudar.
+
+[s29]
+La caminata.
+En diciembre de 1868 el ejército fue aplastado. De Julián no llegaron más cartas. En enero, soldados brasileños saquearon la Asunción vacía, como los nuestros habían saqueado en su tierra. A los que quedábamos nos llevaron hacia el este, por orden de López, sin decirnos adónde.
+
+[s30]
+Aquí está tu vía. Los nuestros la arrancaron, para que nadie más pudiera viajar en ella. Caminamos al lado mientras duró el terraplén. Después caminamos igual.
+
+[s30_o]
+Aquí está la vía. Los nuestros la arrancaron, para que nadie más pudiera viajar en ella. Caminamos al lado mientras duró el terraplén. Después caminamos igual.
+
+[s31]
+Por las noches algo silbaba en el monte. «El Pombero», susurraba mamá. «Se lleva a los niños que hablan.» No sé si creía en él. Pero caminábamos callados, y ninguna patrulla nos oyó.
+
+[s32]
+Comíamos naranjas agrias que habíamos puesto en ceniza caliente hasta que se ablandaban. Una anciana le dio a Pablino el trozo más grande y dijo que no tenía hambre. Todos decían eso.
+
+[s33]
+En Piribebuy quedó un rollo de lienzo sobre un banco. El 12 de agosto de 1869 ardió allí el hospital, con los heridos dentro. Muchos dicen que fue una orden. Otros creen que el fuego vino de los cañones. Yo solo sé que ardió.
+
+[s34]
+Para entonces nuestro propio ejército ya se había llevado a Pablino. Iba a cumplir trece años. La gorra era tan grande que tenía que sujetarla con las dos manos, y se reía, porque sabía cómo se veía.
+
+[s35]
+Acosta Ñu, 16 de agosto de 1869. Aquí había niños de pie, muchos de doce, trece, catorce años. Nadie debió permitir que pasara.
+
+[s37]
+El primero de marzo de 1870 soldados brasileños alcanzaron a López junto a un arroyo, en Cerro Corá, muy al norte. Allí lo mataron. Dicen que habló de la patria. Los que estaban allí recuerdan las palabras de distinta manera. Y después se acabó.
+
+[s39]
+Primero vino una mujer. Luego otra. Al final vino un hombre y preguntó cuánto costaba la chipa. Mamá dijo un precio. Él dijo que era carísimo. Entonces supimos que había llegado la paz.
+
+[s38]
+Nadie sabe cuántos murieron. A finales de 1870 contaron a la gente de Luque: cuatro mil mujeres de entre doce y cincuenta años, doscientos siete hombres. En nuestra casa el juez de paz escribió: una madre, una hija. Después esperó un rato antes de trazar la línea.
+
+[s40]
+Una tarde llegó un hombre flaco caminando por la vía, con una chaqueta argentina azul que tenía un agujero remendado. Era Cirilo. «Llegas tarde», dijo mamá. Luego le dio una chipa. Y luego otra.
+
+[s41]
+Nuestro país quedó más pequeño, y los soldados extranjeros se quedaron seis años. Pero los que ganaron también habían perdido. En Argentina y Uruguay esperaban madres como la mía. En Brasil, esclavos liberados volvieron a casa como hombres libres, a un país donde sus hermanas todavía podían tener dueño.
+
+[s42]
+Cirilo talló las imágenes de este libro, con el mismo cuchillo. Le pregunté por qué les daba a todas las caras la misma luz, también a las del enemigo. «Así se veía», dijo, «cuando se fue el humo.»
+
+[s43]
+El señor de allá lee un periódico de Europa. Dice que allí nunca puede haber guerra, porque todos saldrían perdiendo. Yo asiento con educación. Nosotros también sabíamos contar.
+
+[s44]
+¿Oyes? Ahí está. Llévate una chipa. No, no me pagues. Cuéntale esto a alguien, y estamos en paz.
+
+[rals_in]
+La vía se puso tramo a tramo, de Asunción a Luque y luego hacia Cerro León. Ingenieros ingleses hacían los planos. Soldados paraguayos cargaban. Ahora te toca cargar a ti.
+
+[rals_gor]
+Lleva la vía hasta Luque con el dedo.
+
+[rals_mitt]
+El tren llegó a Luque. Sigue hasta Cerro León.
+
+[rals_sjo]
+Por el agua no. Da la vuelta.
+
+[rals_kulle]
+El cerro es muy empinado. Da la vuelta.
+
+[rals_lund]
+Son los naranjos de alguien. Da la vuelta.
+
+[rals_ja]
+Llegó. Casi recta. El ingeniero se emocionó.
+
+[rals_nej]
+Llegó. Un poco torcida. Desde entonces el tren viene tarde.
+
+[maskin_in]
+En mitad de la noche la máquina empezó a sonar mal. Las manos de Julián tuvieron que buscar a oscuras. Ahora son las tuyas.
+
+[maskin_gor]
+Aprieta donde suena, y mantén hasta que se calle.
+
+[maskin_olja]
+Solo estaba seca. Un poco de aceite. Pero oye, se escapa vapor.
+
+[maskin_kil]
+Ahora se paró. Se rompió la chaveta de la hélice. Clava una nueva, cinco golpes.
+
+[maskin_slut]
+Ahí quedó. La máquina anda. Pero mira la ventana.
+
+[band_in]
+Mamá y yo solo íbamos a lavar sábanas en el hospital de Asunción. Entonces alguien me dio un rollo de lienzo y dijo: «Tienes las manos pequeñas. Eso es bueno.» Yo tenía doce años.
+
+[band_gor]
+Venda el brazo con el dedo, en círculos lentos.
+
+[band_ja]
+La venda quedó firme. Él respiró, y yo también.
+
+[band_nej]
+Quedó un poco torcida. Mamá la arregló sin decir nada.
+
+[vatten_in]
+Tres chozas del campamento de Cirilo han enfermado. Las demás están sanas. Averigua por qué.
+
+[vatten_gor]
+Pon el dedo en la choza del trapo negro y sigue el sendero.
+
+[vatten_en]
+Al pozo. Ahora la siguiente choza enferma.
+
+[vatten_tva]
+El mismo pozo. Falta una.
+
+[vatten_lock]
+Las tres beben la misma agua. Lleva la tapa allí.
+
+[vatten_fel]
+Allí beben los sanos. Prueba la otra agua.
+
+[vatten_slut]
+La tapa está puesta. Ahora tienen que hervir todo lo que beben.
+
+[tryck_in]
+El redactor quería un monstruo con casco. Frota el papel con el dedo y verás lo que talló Cirilo.
+
+[tross_in]
+La noche antes del 19 de febrero llegaron seis acorazados, atados de dos en dos. Las balas rebotaban en el hierro. Lo único que no era de hierro eran las sogas.
+
+[tross_gor]
+Toca el anillo.
+
+[tross_jarn]
+Hierro. La bala rebotó. Dale a la soga, donde está el anillo.
+
+[tross_en]
+Acertaste. La soga se deshilacha. Otra vez.
+
+[tross_ja]
+La amarra se cortó.
+
+[tross_nej]
+Otro disparo acertó. La amarra se cortó.
+
+[fest_in]
+Mientras ardan los fuegos y suene la música, los sitiadores creen que todos siguen allí. Mantén vivos los fuegos mientras cruzan las canoas.
+
+[fest_gor]
+Mantén el dedo sobre el fuego que se apaga.
+
+[fest_borja]
+Eso es. Sale la primera canoa.
+
+[fest_fyra]
+Dos músicos se fueron a la orilla. Los otros tocaron más fuerte.
+
+[fest_tva]
+Ahora son dos.
+
+[fest_en]
+Ahora un hombre toca por toda una fortaleza.
+
+[fest_slut]
+El tambor calló. La última canoa es la tuya.
+
+[torg_in]
+La plaza.
+Cuando volvimos a Luque, el pasto estaba alto en la plaza. Mamá quería dejar su canasto en el suelo, pero no había dónde. Me dio la escoba.
+
+[torg_gor]
+Barre con el dedo.
+
+[torg_en]
+Ahí cupo el canasto de mamá. Sigue.
+
+[torg_slut]
+Cuatro canastos. Ya es una plaza otra vez.
+
+[saja]
+Eso es.

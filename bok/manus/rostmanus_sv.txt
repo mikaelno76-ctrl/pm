@@ -1,0 +1,298 @@
+Röstmanus på svenska. Tomasa Cabrera är sextio år och sitter på en perrong. Hon talar lugnt, lite torrt, och skyndar sig aldrig.
+Varje stycke är en fil: bok/rost/sv/<namn>.mp3. Chipa sägs ”tjipa”, Luque ”lókke”, Ña ”nja”, Cirilo ”sirílo”, Cabichuí ”kabitjoí”.
+
+[titel]
+Medan vi väntar på tåget
+
+[s01]
+Bänken.
+Tåget är sent. Det är alltid sent. Sätt dig här bredvid mig, så hinner jag berätta. Jag heter Tomasa Cabrera och har sålt chipa på den här perrongen i hela mitt liv. Chipa är ostbröd. Det håller en vid liv.
+
+[s02]
+Håll utkik efter märkena. Ögat: jag såg det själv. Brevet: någon av oss var där och berättade. Örat: sånt man säger. Inget märke: det står i böckerna. Örat ljuger ibland. Ögat också, men inte med flit.
+
+[s03]
+Brödugnen som rymde.
+Jag var sju år när det första tåget kom till Luque. Jag trodde att det var en brödugn som hade rymt. Hela byn dansade, och min lillebror Pablino grät. Han tyckte synd om tåget. Det flåsade så.
+
+[s04]
+Det här är vi. Mamma, Ña Dolores, som räknade ut växeln innan kunden hade bestämt sig. Julián, tjugo år, som lagade allt. Cirilo, sexton, som skar gubbar i allt av trä, också i matbordet. Pablino, åtta. Och jag, tio, i mitten. Hemma talade vi guaraní. Spanska var till för präster och papper.
+
+[s05]
+Så kom järnvägen fram, och varenda sliper var betald. Kom ihåg din räls. Vi ska se den igen.
+
+[s05_o]
+Så kom järnvägen fram, och varenda sliper var betald. Kom ihåg rälsen. Vi ska se den igen.
+
+[s06]
+Landet hade järnväg, telegraf och järnbruk, och inga lån i utlandet. Vid floden bodde payaguá, som hade paddlat där i alla tider. Familjen López bestämde allt, först fadern, sedan sonen. Och i de rika husen fanns människor som inte fick gå därifrån.
+
+[s07]
+Grannarna.
+Vi hade två mycket stora grannar, Brasilien och Argentina. Nere vid havet låg lilla Uruguay, där två partier slogs om makten. Brasilien skickade dit soldater. Då sa vår president, Francisco Solano López, att det angick oss.
+
+[s08]
+I november 1864 tog López ett brasilianskt fartyg. Sedan gick hans soldater in i en brasiliansk provins, och i april 1865 i en argentinsk stad. Den första maj slöt de tre länderna förbund mot oss. Flera kunde ha backat. Ingen gjorde det.
+
+[s09]
+Cirilo blev soldat och skrev hem: ”Kära mamma. Skicka socker. Och lite brännvin, det är till en kamrat.” Prästen läste högt för oss. Det fanns ingen kamrat. Men i Cerro León dog tusentals av mässling och magsjuka, innan de hade sett en enda fiende.
+
+[s10]
+Maskinen som stannade.
+Julián blev eldare på ångaren Yberá. En natt i juni 1865 gick vår flotta nerför floden, släckt och tyst, för att överraska Brasiliens flotta. Allt hängde på att komma fram innan det blev ljust.
+
+[s11]
+Maskinen gick igen. Men solen var uppe, och söderifrån hördes kanonerna. De andra ångarna kom fram i fullt dagsljus, och vi förlorade vägen till havet. Kanske levde Julián bara för att en liten kil hade gått av. Det skämdes han för.
+
+[s12]
+Så i månljus.
+I april 1866 kom kriget in i vårt eget land. Den 24 maj gick nästan hela vår armé till anfall vid Tuyutí. Sex tusen av våra stupade. Hela natten lät López orkestrarna spela, så att vi skulle tro att vi hade vunnit.
+
+[s13]
+Han hette Ramón, och han fick behålla armen. Han frågade vad jag ville ha för besväret. Tre apelsiner, sa jag. Han kom med fem, när han hade två armar att plocka med.
+
+[s14]
+Männen var borta, och sedan tog armén pojkarna och slavarna också. Det kom en order att vi skulle så alla tider på dygnet, även i månljus. Så vi sådde i månljus. Pablino gick bakom och petade ner fröna med stortån.
+
+[s15]
+De som gick över fältet.
+Nu måste boken byta sida. Mariano Grandoli från Argentina var sjutton år och bar sin bataljons fana. Kapten Domingo Sarmiento skrev till sin mamma samma förmiddag. Maria Francisca da Conceição från Brasilien hade klätt sig till soldat. Uruguays överste Palleja är inte med på bilden. Hans dagbok tar slut i juli.
+
+[s16]
+Den 22 september 1866 gick tjugo tusen över ett blött, öppet fält och bar på stegar. De gick i mer än en timme. De sa ingenting. Framför dem låg Curupayty, och bakom vallen låg min bror.
+
+[s17]
+Fyra tusen av dem dödades eller sårades den dagen. Hos oss var det knappt hundra. ”Vi skrek av glädje”, sa Cirilo långt senare. ”Sedan gick vi ut på fältet och såg att de var som vi.” Sånt skrev man inte i brev.
+
+[s18]
+En av dem var Cándido López, soldat och fotograf från Buenos Aires. En granat krossade hans högra hand. Då lärde han sig måla med den vänstra, och målade kriget i många år. Hans människor är små, små, och alla är på väg någonstans.
+
+[s19]
+Vattnet och getingen.
+1867 kom en fiende som inte tog parti. Koleran fanns i alla läger, hos dem och hos oss. Läkarna fick inte säga dess namn. Men de anade vattnet, och förbjöd de sjuka att dricka det okokt. Det är lätt att förbjuda törst.
+
+[s20_ja]
+I Cirilos kompani vaknade alla nästa morgon. Men i hela lägret dog omkring femtio om dagen. Hos brasilianarna och argentinarna hade den börjat tidigare, och där gick det minst lika illa.
+
+[s20_nej]
+Nio i Cirilos kompani vaknade inte nästa morgon. I hela lägret dog omkring femtio om dagen. Hos brasilianarna och argentinarna hade den börjat tidigare, och där gick det minst lika illa.
+
+[s20_o]
+I hela lägret dog omkring femtio om dagen. Hos brasilianarna och argentinarna hade den börjat tidigare, och där gick det minst lika illa.
+
+[s21]
+I maj samma år fick lägret en tidning. Den hette Cabichuí, den lilla svarta getingen. Soldater skar bilderna i trä med pennkniv, och svärtan gjorde de av bönor och aska. Cirilo, som hade förstört vårt matbord, hade äntligen fått rätt yrke.
+
+[s22]
+Det blev mamma. Redaktören tryckte det inte. De flesta bilderna i tidningen hånade fienden. Papperet var gjort av en taggig växt. Skämten också.
+
+[s23]
+Sex skepp i mörkret.
+Vid Humaitá låg vår stora fästning, i en krök av floden. Tvärs över vattnet låg en kedja som skulle stoppa alla skepp. Men kanonerna sänkte pråmarna som bar upp den. I februari 1868 låg den i dyn, och floden stod högt.
+
+[s24_ja]
+Trossen gick av. Skeppet drev iväg och fick order att ge upp. Kaptenen lydde inte. De kom förbi, alla sex. En fästning som man kan gå förbi är bara ett hus med kanoner. Och folk.
+
+[s24_nej]
+Du missade, men ett annat skott tog. Trossen gick av. Skeppet drev iväg och fick order att ge upp. Kaptenen lydde inte. De kom förbi, alla sex. En fästning som man kan gå förbi är bara ett hus med kanoner. Och folk.
+
+[s24_o]
+Ett skott tog, och en tross gick av. Skeppet drev iväg och fick order att ge upp. Kaptenen lydde inte. De kom förbi, alla sex. En fästning som man kan gå förbi är bara ett hus med kanoner. Och folk.
+
+[s25]
+Tre dagar senare fick alla i Asunción order att genast lämna staden. Jag stod i Luque och såg en hel huvudstad komma gående med hönsen under armen. Många fick sova under bar himmel. Regeringen flyttade också in. Det blev svårt att få tag i ägg.
+
+[s26]
+Festen som inte fanns.
+I Humaitá var Cirilo instängd med soldater, kvinnor och barn, och maten var slut. De måste över floden på natten, i kanoter, utan att belägrarna märkte det. Så de ställde till med fest.
+
+[s27_ja]
+Alla i Cirilos kanot kom över. Men på andra stranden blev de instängda igen. Den 5 augusti gav överste Martínez upp, för att rädda dem som ännu kunde stå. Argentinarna lät officerarna behålla sina värjor. Cirilo blev fånge. Det räddade hans liv.
+
+[s27_nej]
+En eld slocknade. Ingen på andra sidan märkte det. Men på andra stranden blev de instängda igen. Den 5 augusti gav överste Martínez upp, för att rädda dem som ännu kunde stå. Argentinarna lät officerarna behålla sina värjor. Cirilo blev fånge. Det räddade hans liv.
+
+[s27_o]
+Kanot efter kanot kom över. Men på andra stranden blev de instängda igen. Den 5 augusti gav överste Martínez upp, för att rädda dem som ännu kunde stå. Argentinarna lät officerarna behålla sina värjor. Cirilo blev fånge. Det räddade hans liv.
+
+[s28]
+Överstens hustru, Juliana Insfrán, fick betala för det med livet. Från juni till december såg López förrädare överallt. Hundratals av våra egna dödades på hans order. Kvinnor i deras familjer drevs ut i skogen. Här kan du inte hjälpa till.
+
+[s29]
+Vandringen.
+I december 1868 krossades armén. Från Julián kom inga fler brev. I januari plundrade brasilianska soldater det tomma Asunción, så som våra hade plundrat hos dem. Vi som var kvar drevs österut på López order, utan att få veta vart.
+
+[s30]
+Här är din räls. Våra egna rev upp den, så att ingen annan skulle få åka. Vi gick bredvid så länge banvallen räckte. Sedan gick vi ändå.
+
+[s30_o]
+Här är rälsen. Våra egna rev upp den, så att ingen annan skulle få åka. Vi gick bredvid så länge banvallen räckte. Sedan gick vi ändå.
+
+[s31]
+Om nätterna visslade det i skogen. ”El Pombero”, viskade mamma. ”Han tar barn som pratar.” Jag vet inte om hon trodde på honom. Men vi gick tysta, och ingen patrull hörde oss.
+
+[s32]
+Vi åt sura apelsiner som vi hade lagt i het aska tills de blev mjuka. En gammal kvinna gav Pablino den största biten och sa att hon inte var hungrig. Alla sa det.
+
+[s33]
+I Piribebuy låg en linnerulle kvar på en bänk. Den 12 augusti 1869 brann sjukhuset där, med de sårade inne. Många säger att det var en order. Andra tror att elden kom av kanonerna. Jag vet bara att det brann.
+
+[s34]
+Då hade vår egen armé redan hämtat Pablino. Han skulle fylla tretton. Mössan var så stor att han fick hålla i den med båda händerna, och han skrattade, för han förstod hur det såg ut.
+
+[s35]
+Acosta Ñu, den 16 augusti 1869. Här stod pojkar, många av dem tolv, tretton, fjorton år. Det borde ingen ha låtit hända.
+
+[s37]
+Den 1 mars 1870 hann brasilianska soldater ifatt López vid en bäck i Cerro Corá, långt i norr. Han dödades där. Man säger att han talade om fosterlandet. De som var med minns orden olika. Sedan var det slut.
+
+[s39]
+Först kom en kvinna. Sedan en till. Till slut kom en karl och frågade vad chipan kostade. Mamma sa ett pris. Han sa att det var på tok för dyrt. Då visste vi att det var fred.
+
+[s38]
+Ingen vet hur många som dog. I slutet av 1870 räknade de folket i Luque: fyra tusen kvinnor mellan tolv och femtio, tvåhundrasju män. Hos oss skrev domaren: en mor, en dotter. Sedan väntade han en stund, innan han drog strecket.
+
+[s40]
+En kväll kom en mager man gående längs rälsen, i en blå argentinsk jacka med ett lagat hål. Det var Cirilo. ”Du är sen”, sa mamma. Sedan gav hon honom en chipa. Och sedan en till.
+
+[s41]
+Vårt land blev mindre, och främmande soldater stannade i sex år. Men de som vann hade också förlorat. I Argentina och Uruguay väntade mammor som min. I Brasilien kom frigivna slavar hem som fria män, till ett land där deras systrar ännu kunde ägas.
+
+[s42]
+Cirilo skar bilderna i den här boken, med samma kniv. Jag frågade varför han gav alla ansikten lika mycket ljus, också fiendens. ”Det var så det såg ut”, sa han, ”när röken hade lagt sig.”
+
+[s43]
+Herrn där borta läser en tidning från Europa. Han säger att det aldrig kan bli krig där, för alla skulle förlora på det. Jag nickar artigt. Räkna kunde vi också.
+
+[s44]
+Hör du? Där är det. Ta en chipa med dig. Nej, du ska inte betala. Berätta det här för någon, så är vi kvitt.
+
+[rals_in]
+Rälsen lades bit för bit, från Asunción till Luque och vidare mot Cerro León. Engelska ingenjörer ritade. Paraguayanska soldater bar. Nu är det din tur att bära.
+
+[rals_gor]
+Dra rälsen med fingret till Luque.
+
+[rals_mitt]
+Tåget är framme i Luque. Dra vidare till Cerro León.
+
+[rals_sjo]
+Inte genom vattnet. Gå runt.
+
+[rals_kulle]
+Kullen är för brant. Gå runt.
+
+[rals_lund]
+Där står någons apelsinträd. Gå runt.
+
+[rals_ja]
+Framme. Nästan rak. Ingenjören blev rörd.
+
+[rals_nej]
+Framme. Lite krokig. Tåget har varit sent sedan dess.
+
+[maskin_in]
+Mitt i natten började maskinen låta fel. Juliáns händer fick leta i mörkret. Nu är de dina.
+
+[maskin_gor]
+Tryck där det låter, och håll kvar tills det tystnar.
+
+[maskin_olja]
+Det var bara torrt. Lite olja. Men hör, ångan pyser.
+
+[maskin_kil]
+Nu stannade den. Kilen vid propellern har gått av. Slå in en ny, fem slag.
+
+[maskin_slut]
+Där satt den. Maskinen går. Men titta på fönstret.
+
+[band_in]
+Mamma och jag skulle bara tvätta lakan på sjukhuset i Asunción. Då räckte någon mig en rulle linne och sa: ”Du har små händer. Det är bra.” Jag var tolv år.
+
+[band_gor]
+Linda runt armen med fingret, i lugna cirklar.
+
+[band_ja]
+Bandaget satt. Han andades ut, och jag med.
+
+[band_nej]
+Det satt lite snett. Mamma rättade till det utan att säga något.
+
+[vatten_in]
+Tre hyddor i Cirilos läger har blivit sjuka. De andra är friska. Ta reda på varför.
+
+[vatten_gor]
+Sätt fingret på hyddan med den svarta trasan och följ stigen.
+
+[vatten_en]
+Till brunnen. Följ nästa sjuka hydda.
+
+[vatten_tva]
+Samma brunn. En kvar.
+
+[vatten_lock]
+Alla tre dricker samma vatten. Dra locket dit.
+
+[vatten_fel]
+Där dricker de friska. Ta det andra vattnet.
+
+[vatten_slut]
+Locket ligger på. Nu får de koka allt de dricker.
+
+[tryck_in]
+Redaktören ville ha ett monster med hjälm. Gnid på pappret med fingret, så får du se vad Cirilo skar.
+
+[tross_in]
+Natten till den 19 februari kom sex pansarskepp, hopbundna två och två. Kulorna studsade mot järnet. Det enda som inte var av järn var repen.
+
+[tross_gor]
+Tryck på ringen.
+
+[tross_jarn]
+Järn. Kulan studsade. Ta repet i stället, där ringen är nu.
+
+[tross_en]
+Träff. Repet fransar sig. En gång till.
+
+[tross_ja]
+Trossen gick av.
+
+[tross_nej]
+Ett annat skott tog. Trossen gick av.
+
+[fest_in]
+Så länge eldarna brinner och musiken spelar tror belägrarna att alla är kvar. Håll liv i eldarna medan kanoterna går.
+
+[fest_gor]
+Håll fingret på elden som slocknar.
+
+[fest_borja]
+Så ja. Den första kanoten går.
+
+[fest_fyra]
+Två musiker gick till stranden. De andra spelade högre.
+
+[fest_tva]
+Nu är de två.
+
+[fest_en]
+Nu spelar en man för en hel fästning.
+
+[fest_slut]
+Trumman tystnade. Den sista kanoten är din.
+
+[torg_in]
+Torget.
+När vi kom hem till Luque växte gräset högt på torget. Mamma ville ställa ner sin korg, men det fanns ingenstans att ställa den. Hon räckte mig kvasten.
+
+[torg_gor]
+Sopa med fingret.
+
+[torg_en]
+Där fick mammas korg plats. Fortsätt.
+
+[torg_slut]
+Fyra korgar. Nu är det ett torg igen.
+
+[saja]
+Så ja.

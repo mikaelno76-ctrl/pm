@@ -2,6 +2,8 @@
    Engelskan och spanskan kommer till stor del från den stora versionen (sprak/en.json och sprak/es.json i Paraguay). */
 Sprak.texter([
 ['Alla spel','All games','Tous les jeux','Todos los juegos','Tutti i giochi'],
+['Bilderboken','The picture book','Le livre d’images','El libro ilustrado','Il libro illustrato'],
+['Hela kriget som berättelse, med sju små spel','The whole war as a story, with seven small games','Toute la guerre en récit, avec sept petits jeux','Toda la guerra como relato, con siete juegos pequeños','Tutta la guerra come racconto, con sette piccoli giochi'],
 ['Kasta lazon','Throw the lasso','Lancer le lasso','Tirar el lazo','Lancia il lazo'],
 ['En gång till','Once more','Encore une fois','Otra vez','Ancora una volta'],
 ['Vrid telefonen på sidan','Turn your phone sideways','Tournez le téléphone sur le côté','Gira el teléfono de lado','Gira il telefono di lato'],

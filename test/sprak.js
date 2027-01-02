@@ -1,4 +1,4 @@
-// Kollar översättningarna: varje Txt('…') i koden och varje text i index.html och arkad.html ska finnas på alla fem språken, med samma {0}, {1} …
+// Kollar översättningarna: varje Txt('…') i koden och varje text i spel.html och arkad.html ska finnas på alla fem språken, med samma {0}, {1} …
 //   node test/sprak.js
 const fs=require('fs'),path=require('path'),ROT=path.join(__dirname,'..');
 const TABELLER=['js/mobil/sprak_texter.js'],MAPPAR=['js/mobil','js/falttag','js/aventyr','js/narstrid'],EGNA=/^(Paraguay 1864|Sangre, Barro y Caña|II|Sargento "Bloom"|Capitana Gómez|Cabo Villalba|Teniente Rojas|Payé Arandú|"Sensei" Takeda)$/;
@@ -23,5 +23,14 @@ for(const mapp of MAPPAR)for(const f of fs.readdirSync(path.join(ROT,mapp)).filt
   const src=fs.readFileSync(path.join(ROT,mapp,f),'utf8').replace(/^\s*(\/\/|\*).*$/gm,'');
   for(const m of src.matchAll(/\bTxt\((?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")/g)){n++;kolla((m[1]===undefined?m[2]:m[1]).replace(/\\(.)/g,(_,c)=>c==='n'?'\n':c),f)}
 }
-for(const f of ['index.html','arkad.html'])kolla(fs.readFileSync(path.join(ROT,f),'utf8').replace(/<!--[\s\S]*?-->|<(script|style|svg|head)[\s\S]*?<\/\1>|<!DOCTYPE[^>]*>/gi,''),f);
+for(const f of ['spel.html','arkad.html'])kolla(fs.readFileSync(path.join(ROT,f),'utf8').replace(/<!--[\s\S]*?-->|<(script|style|svg|head)[\s\S]*?<\/\1>|<!DOCTYPE[^>]*>/gi,''),f);
+// Bilderboken har sina texter i js/bok/text_<språk>.js. Alla fem ska ha samma rader, och varje rad ska ha en röst i bok/rost/<språk>/.
+{
+  const L=['sv','en','fr','es','it'],alla={};for(const l of L){const BOK={};new Function('BOK',fs.readFileSync(path.join(ROT,'js/bok/text_'+l+'.js'),'utf8'))(BOK);alla[l]=BOK}
+  const w={};new Function('window',fs.readFileSync(path.join(ROT,'js/bok/bok_data.js'),'utf8').replace(/^BOK\./gm,'window.BOK.'))(w);
+  for(const del of ['T','U'])for(const l of L){for(const k in alla.sv[del])if(!alla[l][del][k])miss('boken, '+l+' saknar '+k);for(const k in alla[l][del])if(!alla.sv[del][k])miss('boken, sv saknar '+k)}
+  for(const l of L)for(const k in alla.sv.T)if(!/^(k\d+|v\d|titel|undertitel)$/.test(k)){const f='bok/rost/'+l+'/'+k.replace(/[:.]/g,'_')+'.mp3';if(!fs.existsSync(path.join(ROT,f)))miss('rösten saknas: '+f);if(!alla[l].R[k])miss('röstens tider saknas: '+l+' '+k)}
+  for(const s of w.BOK.SIDOR){if(s.typ!=='sant'&&s.typ!=='tom'&&!alla.sv.T[s.id]&&!alla.sv.T[s.id+':o'])miss('boken, sidan '+s.id+' har ingen text');const b=s.typ==='spel'?'bok/spel/'+s.bild:'bok/bild/'+(s.bild||s.id);if(s.typ!=='sant'&&!s.rals&&!fs.existsSync(path.join(ROT,b+'.webp')))miss('bilden saknas: '+b);if(s.film&&!fs.existsSync(path.join(ROT,'bok/film/'+s.id+'.mp4')))miss('filmen saknas: '+s.id)}
+  console.log('Bilderboken: '+w.BOK.SIDOR.length+' sidor, '+Object.keys(alla.sv.T).length+' texter');
+}
 console.log(n+' texter i koden, '+tabell.size+' rader i tabellen, '+fel+' fel');process.exit(fel?1:0);

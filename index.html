@@ -3,47 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0c08">
+<meta name="theme-color" content="#efe5cf">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="description" content="Korta äventyr ur Paraguays krig 1864 till 1870, gjorda för telefonen.">
-<title>Paraguay 1864</title>
-<link rel="icon" href="bild/ikon.png">
-<link rel="apple-touch-icon" href="bild/ikon.png">
-<meta property="og:title" content="Paraguay 1864">
-<meta property="og:description" content="Korta spel ur ett krig som få har hört talas om.">
-<meta property="og:image" content="https://mikaelno76-ctrl.github.io/pm/bild/duellen.jpg">
-<link rel="stylesheet" href="js/mobil/krita.css">
-<link rel="stylesheet" href="js/mobil/pm.css">
+<meta name="description" content="En bilderbok med små spel om Paraguays krig 1864 till 1870. A picture book with small games.">
+<title>Medan vi väntar på tåget</title>
+<link rel="icon" href="bok/ikon.png">
+<link rel="apple-touch-icon" href="bok/ikon.png">
+<meta property="og:title" content="Medan vi väntar på tåget">
+<meta property="og:description" content="En bilderbok med sju små spel om Paraguay 1861–1870.">
+<meta property="og:image" content="https://mikaelno76-ctrl.github.io/pm/bok/dela.jpg">
+<script>/* Gamla länkar rakt in i ett spel går vidare till spelsidan */ if (/[?&]spel=/.test(location.search)) location.replace('spel.html' + location.search);</script>
+<link rel="preload" href="bok/typsnitt/vollkorn-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/bok/bok.css">
 </head>
 <body>
-<main id="pm"></main>
-<div id="s-jakt" style="display:none">
-  <div id="j-box"><canvas id="j-duk"></canvas><button id="j-ut" class="pm-ikon" aria-label="Alla spel">✕</button></div>
-  <div id="j-under"><div id="j-text" role="status"></div><button id="j-stor" class="pm-knapp gron stor">Kasta lazon</button></div>
-  <div id="j-slut" style="display:none"><div id="j-res"></div><button id="j-klar" class="pm-knapp gron stor"></button><div class="pm-tva"><button id="j-igen" class="pm-knapp">En gång till</button><button id="j-alla" class="pm-knapp">Alla spel</button></div></div>
-</div>
-<div id="pm-vrid" role="status"><div class="tel"></div><div>Vrid telefonen på sidan</div></div>
+<main id="bok" aria-live="off"></main>
 <script src="js/mobil/sprak.js"></script>
-<script>if (Sprak.kod !== 'sv') document.write('<script src="js/mobil/sprak_texter.js"><\/script>');</script>
-<script>Sprak.sida(document.body);</script>
-<script src="js/falttag/ft_tal_data.js"></script>
-<script src="js/ljudbas.js"></script>
-<script src="js/falttag/ft_ljud.js"></script>
-<script src="js/falttag/ft_tal.js"></script>
-<script src="js/falttag/ft_krig.js"></script>
-<script src="js/falttag/ft_krita.js"></script>
-<script src="js/falttag/ft_krita_scener.js"></script>
-<script src="js/falttag/ft_krita_ui.js"></script>
-<script src="js/falttag/ft_mo.js"></script>
-<script src="js/falttag/ft_jakt.js"></script>
-<script src="js/aventyr/av_bas.js"></script>
-<script src="js/mobil/pm_data.js"></script>
-<script src="js/mobil/pm_intro.js"></script>
+<script src="js/bok/bok_data.js"></script>
+<script>document.write('<script src="js/bok/text_' + Sprak.kod + '.js"><\/script>');</script>
 <script src="js/mobil/tratt.js"></script>
-<script src="js/mobil/betyg.js"></script>
-<script src="js/mobil/relationspiloten.js"></script>
-<script src="js/mobil/pm.js"></script>
+<script src="js/ljudbas.js"></script>
+<script src="js/bok/bok_ljud.js"></script>
+<script src="js/bok/bok_spel.js"></script>
+<script src="js/bok/bok_spel2.js"></script>
+<script src="js/bok/bok.js"></script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+MAT={'hud':(.50,5),'vit':(.66,0),'ljus':(.72,3),'svart':(.05,0),'mork':(.16,0),'rod':(.34,1),'bla':(.20,2),'ockra':(.55,3),'tra':(.34,3),'jarn':(.12,0),'massing':(.55,3),'sten':(.55,0),'tegel':(.36,1),'mark':(.42,3),'vatten':(.20,2),'blad':(.20,4),'halm':(.52,3),'himmel':(.9,0),'eld':(1,6),'rok':(.75,0),'orange':(.50,6),'lera':(.30,3),'papper':(.9,0),'linne':(.70,0),'hud2':(.42,5),'hud3':(.44,7),'ljusvatten':(.60,2),'ljusmark':(.62,3),'jord':(.66,8)}
+MATL={i+1:MAT[n] for i,n in enumerate(MAT)}

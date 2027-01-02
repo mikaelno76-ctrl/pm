@@ -1,0 +1,298 @@
+Voice script in English. Tomasa Cabrera is sixty and sits on a station platform. She speaks calmly, a little dryly, and never hurries.
+Each paragraph is one file: bok/rost/en/<name>.mp3.
+
+[titel]
+While We Wait for the Train
+
+[s01]
+The Bench.
+The train is late. It is always late. Sit down here beside me, and I’ll have time to tell you a story. My name is Tomasa Cabrera, and I have sold chipa on this platform all my life. Chipa is cheese bread. It keeps you alive.
+
+[s02]
+Look out for the marks. The eye: I saw it myself. The letter: one of us was there and told me. The ear: what people say. No mark: it is in the history books. The ear lies sometimes. So does the eye, but not on purpose.
+
+[s03]
+The Bread Oven That Ran Away.
+I was seven when the first train came to Luque. I thought it was a bread oven that had run away. The whole village danced, and my little brother Pablino cried. He felt sorry for the train. It was so out of breath.
+
+[s04]
+This is us. Mama, Ña Dolores, who had the change ready before the customer had decided. Julián, twenty, who could mend anything. Cirilo, sixteen, who carved little men into everything made of wood, the kitchen table too. Pablino, eight. And me, ten, in the middle. At home we spoke Guaraní. Spanish was for priests and paperwork.
+
+[s05]
+And so the railway got there, and every single sleeper was paid for. Remember your track. We will see it again.
+
+[s05_o]
+And so the railway got there, and every single sleeper was paid for. Remember this track. We will see it again.
+
+[s06]
+The country had a railway, a telegraph and an ironworks, and no loans from abroad. By the river lived the Payaguá, who had paddled there since time began. The López family decided everything, first the father, then the son. And in the rich houses there were people who were not allowed to leave.
+
+[s07]
+The Neighbours.
+We had two very big neighbours, Brazil and Argentina. Down by the sea lay little Uruguay, where two parties were fighting for power. Brazil sent soldiers there. Then our president, Francisco Solano López, said that this was our business.
+
+[s08]
+In November 1864 López seized a Brazilian ship. Then his soldiers marched into a Brazilian province, and in April 1865 into an Argentine town. On the first of May the three countries made an alliance against us. Several of them could have backed down. Nobody did.
+
+[s09]
+Cirilo became a soldier and wrote home: “Dear Mama. Send sugar. And a little cane brandy, it’s for a friend.” The priest read it out to us. There was no friend. But at Cerro León thousands died of measles and dysentery before they had seen a single enemy.
+
+[s10]
+The Engine That Stopped.
+Julián became a stoker on the steamer Yberá. One night in June 1865 our fleet went down the river, dark and silent, to surprise the Brazilian fleet. Everything depended on getting there before daylight.
+
+[s11]
+The engine was running again. But the sun was up, and from the south we could hear the guns. The other steamers arrived in broad daylight, and we lost our way to the sea. Perhaps Julián was alive only because a little wedge had snapped. He was ashamed of that.
+
+[s12]
+Sowing by Moonlight.
+In April 1866 the war came into our own country. On the 24th of May almost our whole army attacked at Tuyutí. Six thousand of our men fell. All night long López had the bands play, so that we would think we had won.
+
+[s13]
+His name was Ramón, and he got to keep his arm. He asked what I wanted for my trouble. Three oranges, I said. He brought five, once he had two arms to pick them with.
+
+[s14]
+The men were gone, and then the army took the boys and the slaves as well. An order came that we should sow at all hours, even by moonlight. So we sowed by moonlight. Pablino walked behind and poked the seeds down with his big toe.
+
+[s15]
+Those Who Crossed the Field.
+Now the book has to change sides. Mariano Grandoli from Argentina was seventeen and carried his battalion’s flag. Captain Domingo Sarmiento wrote to his mother that same morning. Maria Francisca da Conceição from Brazil had dressed as a soldier. Uruguay’s Colonel Palleja is not in the picture. His diary ends in July.
+
+[s16]
+On the 22nd of September 1866, twenty thousand men crossed a wet, open field, carrying ladders. They walked for more than an hour. They said nothing. Ahead of them lay Curupayty, and behind the earth wall lay my brother.
+
+[s17]
+Four thousand of them were killed or wounded that day. On our side it was barely a hundred. “We shouted for joy,” Cirilo said long afterwards. “Then we went out on the field and saw that they were like us.” That was not something you wrote in a letter.
+
+[s18]
+One of them was Cándido López, a soldier and photographer from Buenos Aires. A shell crushed his right hand. So he learned to paint with his left, and he painted the war for many years. His people are tiny, tiny, and all of them are on their way somewhere.
+
+[s19]
+The Water and the Wasp.
+In 1867 came an enemy that did not take sides. Cholera was in every camp, theirs and ours. The doctors were not allowed to say its name. But they suspected the water, and forbade the sick to drink it unboiled. It is easy to forbid thirst.
+
+[s20_ja]
+In Cirilo’s company everyone woke up the next morning. But in the whole camp about fifty died every day. Among the Brazilians and the Argentines it had started earlier, and there it went at least as badly.
+
+[s20_nej]
+Nine in Cirilo’s company did not wake up the next morning. In the whole camp about fifty died every day. Among the Brazilians and the Argentines it had started earlier, and there it went at least as badly.
+
+[s20_o]
+In the whole camp about fifty died every day. Among the Brazilians and the Argentines it had started earlier, and there it went at least as badly.
+
+[s21]
+In May that year the camp got a newspaper. It was called Cabichuí, the little black wasp. Soldiers cut the pictures in wood with penknives, and made the ink from beans and ashes. Cirilo, who had ruined our kitchen table, had found his trade at last.
+
+[s22]
+It was Mama. The editor did not print it. Most of the pictures in the paper mocked the enemy. The paper was made from a prickly plant. So were the jokes.
+
+[s23]
+Six Ships in the Dark.
+At Humaitá lay our great fortress, in a bend of the river. Across the water lay a chain that was to stop every ship. But the guns sank the barges that held it up. In February 1868 it lay in the mud, and the river was high.
+
+[s24_ja]
+The rope parted. The ship drifted off and was ordered to give up. Her captain did not obey. They got past, all six. A fortress you can sail past is only a house with guns. And people.
+
+[s24_nej]
+You missed, but another shot hit. The rope parted. The ship drifted off and was ordered to give up. Her captain did not obey. They got past, all six. A fortress you can sail past is only a house with guns. And people.
+
+[s24_o]
+One shot hit, and a rope parted. The ship drifted off and was ordered to give up. Her captain did not obey. They got past, all six. A fortress you can sail past is only a house with guns. And people.
+
+[s25]
+Three days later everyone in Asunción was ordered to leave the city at once. I stood in Luque and watched a whole capital come walking with its hens under its arm. Many had to sleep under the open sky. The government moved in too. Eggs became hard to find.
+
+[s26]
+The Party That Wasn’t.
+In Humaitá Cirilo was shut in with soldiers, women and children, and the food was gone. They had to cross the river at night, in canoes, without the besiegers noticing. So they threw a party.
+
+[s27_ja]
+Everyone in Cirilo’s canoe got across. But on the other bank they were shut in again. On the 5th of August Colonel Martínez surrendered, to save those who could still stand. The Argentines let the officers keep their swords. Cirilo was taken prisoner. It saved his life.
+
+[s27_nej]
+One fire went out. Nobody on the other side noticed. But on the other bank they were shut in again. On the 5th of August Colonel Martínez surrendered, to save those who could still stand. The Argentines let the officers keep their swords. Cirilo was taken prisoner. It saved his life.
+
+[s27_o]
+Canoe after canoe got across. But on the other bank they were shut in again. On the 5th of August Colonel Martínez surrendered, to save those who could still stand. The Argentines let the officers keep their swords. Cirilo was taken prisoner. It saved his life.
+
+[s28]
+The colonel’s wife, Juliana Insfrán, paid for it with her life. From June to December López saw traitors everywhere. Hundreds of our own were killed on his orders. Women of their families were driven out into the forest. Here you cannot help.
+
+[s29]
+The Long Walk.
+In December 1868 the army was crushed. No more letters came from Julián. In January Brazilian soldiers looted empty Asunción, as ours had looted in their country. Those of us who were left were driven east on López’s orders, without being told where.
+
+[s30]
+Here is your track. Our own side tore it up, so that nobody else could ride on it. We walked beside it as long as it lasted. Then we walked on anyway.
+
+[s30_o]
+Here is the track. Our own side tore it up, so that nobody else could ride on it. We walked beside it as long as it lasted. Then we walked on anyway.
+
+[s31]
+At night something whistled in the forest. “El Pombero,” Mama whispered. “He takes children who talk.” I don’t know if she believed in him. But we walked in silence, and no patrol heard us.
+
+[s32]
+We ate sour oranges that we had laid in hot ashes until they went soft. An old woman gave Pablino the biggest piece and said she wasn’t hungry. Everyone said that.
+
+[s33]
+In Piribebuy a roll of linen was left on a bench. On the 12th of August 1869 the hospital there burned, with the wounded inside. Many say it was an order. Others think the fire came from the guns. I only know that it burned.
+
+[s34]
+By then our own army had already come for Pablino. He was about to turn thirteen. The cap was so big that he had to hold it with both hands, and he laughed, because he knew how it looked.
+
+[s35]
+Acosta Ñu, the 16th of August 1869. Here stood boys, many of them twelve, thirteen, fourteen years old. Nobody should have let it happen.
+
+[s37]
+On the 1st of March 1870 Brazilian soldiers caught up with López by a stream at Cerro Corá, far to the north. He was killed there. They say he spoke of his country. Those who were there remember the words differently. Then it was over.
+
+[s39]
+First one woman came. Then another. At last a man came and asked what the chipa cost. Mama named a price. He said it was far too much. Then we knew that it was peace.
+
+[s38]
+Nobody knows how many died. At the end of 1870 they counted the people of Luque: four thousand women between twelve and fifty, two hundred and seven men. At our house the justice of the peace wrote: one mother, one daughter. Then he waited a while before he drew the line.
+
+[s40]
+One evening a thin man came walking along the track, in a blue Argentine jacket with a mended hole. It was Cirilo. “You’re late,” said Mama. Then she gave him a chipa. And then another one.
+
+[s41]
+Our country became smaller, and foreign soldiers stayed for six years. But those who won had lost as well. In Argentina and Uruguay there were mothers waiting, like mine. In Brazil freed slaves came home as free men, to a country where their sisters could still be owned.
+
+[s42]
+Cirilo cut the pictures in this book, with the same knife. I asked him why he gave every face the same light, the enemy’s too. “That’s how it looked,” he said, “when the smoke had cleared.”
+
+[s43]
+The gentleman over there is reading a newspaper from Europe. He says there can never be a war there, because everyone would lose by it. I nod politely. We could count, too.
+
+[s44]
+Do you hear? There it is. Take a chipa with you. No, you’re not paying. Tell this to somebody, and we’re even.
+
+[rals_in]
+The track was laid piece by piece, from Asunción to Luque and on towards Cerro León. English engineers drew the plans. Paraguayan soldiers did the carrying. Now it is your turn to carry.
+
+[rals_gor]
+Draw the track to Luque with your finger.
+
+[rals_mitt]
+The train has reached Luque. Now on to Cerro León.
+
+[rals_sjo]
+Not through the water. Go around.
+
+[rals_kulle]
+The hill is too steep. Go around.
+
+[rals_lund]
+Those are somebody’s orange trees. Go around.
+
+[rals_ja]
+There. Almost straight. The engineer was moved.
+
+[rals_nej]
+There. A little crooked. The train has been late ever since.
+
+[maskin_in]
+In the middle of the night the engine began to sound wrong. Julián’s hands had to search in the dark. Now they are yours.
+
+[maskin_gor]
+Press where the noise is, and hold until it stops.
+
+[maskin_olja]
+It was only dry. A little oil. But listen, steam is leaking.
+
+[maskin_kil]
+Now it has stopped. The wedge by the propeller has snapped. Hammer in a new one, five blows.
+
+[maskin_slut]
+There it sits. The engine is running. But look at the window.
+
+[band_in]
+Mama and I had only come to wash sheets at the hospital in Asunción. Then somebody handed me a roll of linen and said: “You have small hands. That’s good.” I was twelve.
+
+[band_gor]
+Wind the bandage round the arm, in calm circles.
+
+[band_ja]
+The bandage held. He breathed out, and so did I.
+
+[band_nej]
+It sat a little crooked. Mama put it right without a word.
+
+[vatten_in]
+Three huts in Cirilo’s camp have fallen ill. The others are well. Find out why.
+
+[vatten_gor]
+Put your finger on the hut with the black rag and follow the path.
+
+[vatten_en]
+To the well. Now the next sick hut.
+
+[vatten_tva]
+The same well. One left.
+
+[vatten_lock]
+All three drink the same water. Drag the lid there.
+
+[vatten_fel]
+The healthy ones drink there. Try the other water.
+
+[vatten_slut]
+The lid is on. Now they must boil all they drink.
+
+[tryck_in]
+The editor wanted a monster with a helmet. Rub the paper with your finger, and you will see what Cirilo carved.
+
+[tross_in]
+On the night before the 19th of February came six ironclads, tied together two by two. The cannonballs bounced off the iron. The only thing not made of iron was the rope.
+
+[tross_gor]
+Tap the ring.
+
+[tross_jarn]
+Iron. The ball bounced. Go for the rope, where the ring is now.
+
+[tross_en]
+A hit. The rope is fraying. Once more.
+
+[tross_ja]
+The rope parted.
+
+[tross_nej]
+Another shot hit. The rope parted.
+
+[fest_in]
+As long as the fires burn and the music plays, the besiegers think everyone is still there. Keep the fires alive while the canoes cross.
+
+[fest_gor]
+Hold your finger on the fire that is dying.
+
+[fest_borja]
+That’s it. The first canoe is off.
+
+[fest_fyra]
+Two musicians went down to the river. The others played louder.
+
+[fest_tva]
+Now there are two.
+
+[fest_en]
+Now one man is playing for a whole fortress.
+
+[fest_slut]
+The drum fell silent. The last canoe is yours.
+
+[torg_in]
+The Square.
+When we came home to Luque the grass stood high in the square. Mama wanted to put down her basket, but there was nowhere to put it. She handed me the broom.
+
+[torg_gor]
+Sweep with your finger.
+
+[torg_en]
+There, room for Mama’s basket. Keep going.
+
+[torg_slut]
+Four baskets. Now it is a square again.
+
+[saja]
+That’s it.

@@ -12,8 +12,10 @@ try { var sp = JSON.parse(localStorage.getItem(NYCKEL)); if (sp && sp.klara) L =
 function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(L)); } catch (e) {} }
 // Anonym statistik till adminappen: hur långt ett besök kommer. klaraNu = hur många spel som spelats klart under besöket.
 var klaraNu = 0;
-function steg(namn) { if (!TEST && window.Tratt) window.Tratt.steg(namn); }
-function nyttBesok() { klaraNu = 0; if (!TEST && window.Tratt) { window.Tratt.start('pm'); steg('oppnad'); } }
+// Den som kommer från bilderboken är redan räknad där.
+var FRANBOK = /[?&]fran=bok/.test(q);
+function steg(namn) { if (!TEST && !FRANBOK && window.Tratt) window.Tratt.steg(namn); }
+function nyttBesok() { klaraNu = 0; if (!TEST && !FRANBOK && window.Tratt) { window.Tratt.start('pm'); steg('oppnad'); } }
 nyttBesok();
 function ljudPa() { try { return localStorage.getItem('falttag_resa_ljud') !== 'av'; } catch (e) { return true; } }
 // nästa spel som inte är spelat, i resans ordning efter det senaste
@@ -64,13 +66,14 @@ function kort(id) {
 PM.hem = function () {
   nu = null; ligg(false); var m = $('pm-mellan'); if (m) m.remove(); if (FT.Tal) FT.Tal.tyst();
   var n = Object.keys(L.klara).length, id = n ? nasta(L.sist) : PM.RESA[0], s = id && PM.STOPP[id];
-  $('pm').innerHTML = Txt('<header class="pm-hjalte"><div id="pm-sprak"></div><h1>Paraguay 1864</h1><p>Korta spel ur ett krig som få har hört talas om. Rösterna talar spanska, texten är svensk.</p></header><div class="pm-inne">{0}<div class="pm-ljudrad"><button class="pm-knapp mitt" data-a="ljud">{1}</button></div><h2>Alla spel</h2><div class="pm-rutnat">{2}</div><p class="pm-fot">Kriget pågick 1864 till 1870, och Paraguay miste en stor del av sitt folk. Personerna i elitstyrkan är påhittade.</p><p class="pm-fot">Anonym statistik: sidan räknar bara hur långt man kommer och om man trycker på länken till Relationspiloten. Inga kakor, inget namn, inget klockslag.</p><div class="pm-lankar">{3}{4}</div></div>', s ? '<button class="pm-knapp gron stor" data-a="spela" data-id="' + id + '">' + (n ? Txt('Fortsätt') : Txt('Spela')) + '<small>' + esc(s.namn) + ', ' + s.min + ' min</small></button>' : Txt('<p class="pm-alla">Du har spelat allihop. Välj en favorit och slå dig själv.</p>'), ljudPa() ? Txt('🔊 Ljudet är på') : Txt('🔇 Ljudet är av'), PM.LISTA.map(kort).join(''), navigator.share ? Txt('<button class="pm-lank" data-a="dela">Skicka länken till mig själv</button>') : '', n ? Txt('<button class="pm-lank" data-a="ny">Ny spelare, börja om</button>') : '');
+  $('pm').innerHTML = Txt('<header class="pm-hjalte"><div id="pm-sprak"></div><h1>Paraguay 1864</h1><p>Korta spel ur ett krig som få har hört talas om. Rösterna talar spanska, texten är svensk.</p></header><div class="pm-inne">{0}<div class="pm-ljudrad"><button class="pm-knapp mitt" data-a="ljud">{1}</button></div><button class="pm-knapp pm-bok" data-a="bok"><img src="bok/mini/k1.webp" alt="" width="64" height="64"><span>Bilderboken<small>Hela kriget som berättelse, med sju små spel</small></span></button><h2>Alla spel</h2><div class="pm-rutnat">{2}</div><p class="pm-fot">Kriget pågick 1864 till 1870, och Paraguay miste en stor del av sitt folk. Personerna i elitstyrkan är påhittade.</p><p class="pm-fot">Anonym statistik: sidan räknar bara hur långt man kommer och om man trycker på länken till Relationspiloten. Inga kakor, inget namn, inget klockslag.</p><div class="pm-lankar">{3}{4}</div></div>', s ? '<button class="pm-knapp gron stor" data-a="spela" data-id="' + id + '">' + (n ? Txt('Fortsätt') : Txt('Spela')) + '<small>' + esc(s.namn) + ', ' + s.min + ' min</small></button>' : Txt('<p class="pm-alla">Du har spelat allihop. Välj en favorit och slå dig själv.</p>'), ljudPa() ? Txt('🔊 Ljudet är på') : Txt('🔇 Ljudet är av'), PM.LISTA.map(kort).join(''), navigator.share ? Txt('<button class="pm-lank" data-a="dela">Skicka länken till mig själv</button>') : '', n ? Txt('<button class="pm-lank" data-a="ny">Ny spelare, börja om</button>') : '');
   $('pm-sprak').appendChild(window.Sprak.flaggor());
   $('pm').style.display = ''; scrollTo(0, 0);
 };
 $('pm').addEventListener('click', function (ev) {
   var b = ev.target.closest('button'), a; if (!b) return; a = b.dataset.a;
   if (a === 'ljud') { try { localStorage.setItem('falttag_resa_ljud', ljudPa() ? 'av' : 'pa'); } catch (e) {} b.textContent = ljudPa() ? Txt('🔊 Ljudet är på') : Txt('🔇 Ljudet är av'); return; }
+  if (a === 'bok') { location.href = './'; return; }
   if (a === 'dela') { try { navigator.share({ title: 'Paraguay 1864', url: location.href.split('?')[0] }).catch(function () {}); } catch (e) {} return; }
   PM.vakna();
   if (a === 'ny') { L = { klara: {}, sist: null }; spara(); try { localStorage.removeItem('pm_betyg'); } catch (e) {} nyttBesok(); PM.hem(); } else PM.stopp(a === 'spela' ? b.dataset.id : b.dataset.stopp);
