@@ -31,7 +31,7 @@ def s01(t):
     N=Nat(); N.svarv((1.2,-.95,2.45),[(.02,.40),(.10,.34),(.12,.05),(.08,0),(0,0)],'massing',12); N.ut(); hona((1.02,-.15,0),215,s=1.25); sol((-3,-7,2.6),2.7); sol((3,-6,2),.9); kamera((.20,-3.0,1.10),(.28,.5,.98),42)
 @scen('s02',900,620,ram=True,himmelton=(.97,.97),mitt=.40)
 def s02(t):
-    oga(-1.32); brev(0); ora(1.30); sol((-3,-6,4),2.6); kamera((.10,-7,.06),(.10,0,.06),60)
+    oga(-1.32); brev(0); ora(1.30); sol((-3,-6,4),2.6); kamera((.10,-7,.06),(.10,0,.06),52)
 def oga(x0):
     sdfobj(snitt(ell((x0,0,0),(.52,.25,.31)),plan((0,0,0),(0,1,0)),.02),'vit',.014); sdfobj(ell((x0,-.14,0),(.19,.14,.19)),'tra',.01); sdfobj(ell((x0,-.265,0),(.085,.05,.085)),'svart',.008); sdfobj(ell((x0+.04,-.315,.045),(.024,.02,.024)),'vit',.005)
     N=Nat(); q=[(x0+.57*math.cos(a),-.12,(.37*math.sin(a) if math.sin(a)>0 else .31*math.sin(a))) for a in np.linspace(0,pi2,40)]; N.ror(q,.045,'hud',8); [N.ror([(x0+x*.47,-.14,.31-.55*x*x),(x0+x*.66,-.16,.56-.44*x*x)],[.020,.006],'svart',5) for x in np.linspace(-1,1,9)]; N.ror([(x0+x*.66,-.10,.74-.28*x*x) for x in np.linspace(-1,1,14)],[.02+.040*(1-abs(x)) for x in np.linspace(-1,1,14)],'svart',6); N.ut()
@@ -501,3 +501,6 @@ def g_hand(t):   # handen som visar: pekfingret rakt upp, spetsen nära bildens 
     L+=[k((-.22,-.06,-.12),(-.36,-.20,.14),.100,.086),k((-.36,-.20,.14),(-.20,-.30,.30),.084,.066),k((.06,0,-.30),(.10,.02,-.72),.19,.20)]
     nasta(); v=nat(union(L,.035),.012); natobj(v[0],v[1],'hud'); nasta(); v=nat(veck(k((.09,.02,-.62),(.16,.05,-1.4),.27,.34),.02,lambda P:np.sin(P[:,2]*16+np.sin(P[:,0]*7))),.016); natobj(v[0],v[1],'vit')
     sol((-3,-5,4),2.6); kamera((.05,-7,.3),(.03,0,-.06),122)
+
+@scen('prov_hona',500,400)
+def prov_hona(t): mark(vag); hona((0,0,0),200,'vit',1.2); hona((.6,.2,0),20,'ockra',1.2); sol((-4,-4,5),2.6); kamera((.25,-2.0,.5),(.25,0,.24),50)
